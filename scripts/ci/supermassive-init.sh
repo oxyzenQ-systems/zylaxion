@@ -538,6 +538,92 @@ else
 	echo "MASS-RESULT: PROOF 10 latency ledger — SKIP (the harness binary is not in the payload)"
 fi
 
+# ── PROOF 11: the energy ledger (night-frontier-Z9) ──────────────────
+# The ENERGY axis entry 50 left implicit: the C-state witness proved
+# the cores REST through a silent session (residency rows) and PROOF
+# 7 priced the tap's cost in NANOSECONDS — neither priced the
+# physical consequence in JOULES. This lane does, in the two regimes
+# the residency witness named (parked vs storm), on the two axes the
+# deployment owns (tap attached vs detached):
+#   - the userland legs: the REAL production loop parks and storms
+#     (synthetic presses through the same crossbeam channel the
+#     kernel bridge feeds, one every 4 ms), the windows bracketed
+#     by the package energy counter the kernel exposes through
+#     /sys/class/powercap (RAPL, x86-64) — idle watts, storm watts,
+#     and the marginal uJ per keystroke (the render path's share),
+#     with the parked-frames-zero witness gating the Z4 park law.
+#   - the attached/detached axis: the production tap rides the
+#     input chain around the attached run and detaches around the
+#     other — the axis is the CALLER's statement on the row, so the
+#     attached-vs-detached idle delta is a deployment fact, never a
+#     harness guess. The synthetic userland storm does not cross
+#     the kernel input path (an attached tap fires zero times
+#     during it — the honest tier boundary the row states).
+#   - the kernel leg: the tap's OWN share — the production body
+#     through the PROOF 7 lane, a TEST_RUN storm with the ring
+#     drained (the production posture), the marginal uJ per
+#     execution, the STATS_TOTAL witness moving by exactly the
+#     storm count.
+# The tier label rides every row: a guest without the powercap
+# sysfs (KVM does not surface the package counter) reads the honest
+# PROVENANCE note and the everywhere-real CPU-time rows (uS per
+# press) — the windows still run, no row is ever fabricated. The
+# taps-or-sysfs override (ZYLAXION_POWERCAP_SYSFS) rides the
+# synthetic-counter tier through the same plumbing, labeled
+# synthetic, never physics.
+if [ -x "$Z/zactrix-audit" ]; then
+	if /usr/bin/zylaxion attach >/dev/null 2>&1; then
+		if "$Z/zactrix-audit" --energy-ledger --energy-label tap-attached; then
+			note "PROOF 11 energy ledger userland legs (tap-attached axis, tier on every row)" PASS
+		else
+			note "PROOF 11 energy ledger userland legs (tap-attached axis)" FAIL
+		fi
+		/usr/bin/zylaxion detach >/dev/null 2>&1 || true
+	else
+		note "PROOF 11 setup: attach for the attached axis" FAIL
+	fi
+	if "$Z/zactrix-audit" --energy-ledger --energy-label tap-detached; then
+		note "PROOF 11 energy ledger userland legs (tap-detached axis, parked-frames-zero witness)" PASS
+	else
+		note "PROOF 11 energy ledger userland legs (tap-detached axis)" FAIL
+	fi
+	if [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
+		if "$Z/zactrix-audit" --energy-kernel "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+			note "PROOF 11 energy ledger kernel leg (the tap's own uJ per execution, TEST_RUN storm)" PASS
+		else
+			note "PROOF 11 energy ledger kernel leg" FAIL
+		fi
+	else
+		echo "MASS-RESULT: PROOF 11 energy ledger kernel leg — SKIP (no tap object staged)"
+	fi
+else
+	echo "MASS-RESULT: PROOF 11 energy ledger — SKIP (the harness binary is not in the payload)"
+fi
+
+# ── PROOF 12: the verifier fingerprint (night-frontier-Z9) ────────────
+# The LTS drift tripwire: WHAT the verifier DID on this kernel, per
+# boot, committed as data — the instruction count it processed, the
+# pass count its state walk priced, the log size its words filled,
+# the load duration, and the raw summary tail verbatim. The kernel
+# matrix (entry 39) proves the tap's CONTRACT resolves on the pinned
+# BTF snapshots; PROOF 7 proves the body loads; this lane records
+# the verifier's own accounting so a future kernel that changes it
+# (insns, passes, the summary's shape) shows the delta in the NEXT
+# row the day it happens. Recorded, never gated against a golden
+# value; the lane fails only when a kernel at or above the 5.15
+# floor refuses the load outright (the tripwire firing), and the
+# below-floor legs read the at-floor classification row instead of
+# a red (the type does not exist there — recorded, never faked).
+if [ -x "$Z/zactrix-audit" ] && [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
+	if "$Z/zactrix-audit" --verifier-fingerprint "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+		note "PROOF 12 verifier fingerprint (this kernel's row, recorded — the tripwire, never a golden gate)" PASS
+	else
+		note "PROOF 12 verifier fingerprint" FAIL
+	fi
+else
+	echo "MASS-RESULT: PROOF 12 verifier fingerprint — SKIP (no payload or no tap object staged)"
+fi
+
 # ── PROOF 8: the evented control plane (night-frontier-Z2 B1) ──
 # The whole loop a control change rides, on a real kernel with a real
 # player: verb → control map write → ONE TEST_RUN on the pinned relay

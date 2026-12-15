@@ -582,7 +582,12 @@ v80.0.0-alpha.1
   parse and floor-classification laws ride the proofs package's
   `#[path]` include (`vfp_law.rs`); the e2e guest runs the lane on
   every kernel it boots (`scripts/ci/supermassive-init.sh`,
-  PROOF 12). Zero product source changed, zero risk to the freeze.
+  PROOF 12). The table's first rows are committed: the 5.15 floor
+  and the 6.1 / 6.6 / 6.8 LTS-span guests all processed 81 verified
+  insns and filled 98 log bytes on the staged tap object (77 object
+  insns, 3528 bytes), the load duration the only mover (179-294 us)
+  — the baseline the tripwire watches. Zero product source changed,
+  zero risk to the freeze.
 
 - night-frontier-Z8: PROOF 10, the keystroke-to-audible latency
   ledger (`scripts/audit/zactrix-latency.sh`, the audit harness's

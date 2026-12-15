@@ -1415,9 +1415,14 @@ own summary, the summary parsed (BOTH published shapes — the
 shape, never a hidden parse failure) and the raw tail committed
 verbatim beside the row
 (`scripts/audit/verifier-fingerprint.txt` — the table; the rows
-land from the guest lane on every kernel it boots: the 5.15 floor,
-the 6.1 / 6.6 / 6.8 LTS-span witnesses, and the below-floor
-refusal leg's classification row). The tripwire law: the row is
+land from the guest lane on every kernel it boots: the 5.15 floor
+and the 6.1 / 6.6 / 6.8 LTS-span witnesses, whose first rows are
+committed in the table — 81 verified insns and 98 log bytes on all
+four, the load duration the only mover — while the below-floor leg
+rides the refusal direction itself, doctor, attach and on naming
+the 5.15 floor before refusing, and the floor-classification law
+stays unit-pinned for any below-floor row a root host records
+later). The tripwire law: the row is
 RECORDED, never gated against a golden value — a kernel 6.x+ that
 changes the accounting changes the NEXT row, and the table shows
 the delta the day it happens; the lane fails only when a kernel at

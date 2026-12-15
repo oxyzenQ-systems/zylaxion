@@ -501,6 +501,43 @@ else
 	echo "MASS-RESULT: PROOF 9 tap-golden lane — SKIP (no payload or no tap object staged)"
 fi
 
+# ── PROOF 10: the keystroke-to-audible latency ledger (night-frontier-Z8) ──
+# The TIME axis the estate's other proofs leave open: PROOF 7 measures
+# the tap's in-kernel cost, this lane certifies the hops AROUND it, both
+# legs riding the CLOCK_MONOTONIC domain the tap itself stamps
+# (bpf_ktime_get_ns / 1000) — never a host wall-clock anchor:
+#   - the userland leg: synthetic KeyEvents through the SAME crossbeam
+#     channel the player's kernel bridge feeds, into the REAL
+#     production loop (the Z4 parked wait, the pool trigger, the
+#     batched render, the Mouth push); the certified row is the accept
+#     hop (inject stamp -> first accepted onset chunk). No root, no
+#     device required — the stub tier is labeled on its rows.
+#   - the kernel leg: the production tap body through the PROOF 7
+#     lane's own parser and raw syscalls, one TEST_RUN per synthetic
+#     press, the record read from the events ring through the
+#     persistent mmap consumer; the certified row is kernel-stamp ->
+#     first consumer-visible observation, with the anti-gimmick gates
+#     (zero negative deltas, the monotonic stamp law, the exact press
+#     tuple, the stats witness). Root; fresh maps, no attach, no state.
+if [ -x "$Z/zactrix-audit" ]; then
+	if "$Z/zactrix-audit" --latency-userland; then
+		note "PROOF 10 userland latency leg (the production loop's accept hop, sink tier labeled on the rows)" PASS
+	else
+		note "PROOF 10 userland latency leg" FAIL
+	fi
+	if [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
+		if "$Z/zactrix-audit" --latency-ledger "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+			note "PROOF 10 kernel latency leg (kernel-stamp to first-consumer-visible, one clock domain)" PASS
+		else
+			note "PROOF 10 kernel latency leg" FAIL
+		fi
+	else
+		echo "MASS-RESULT: PROOF 10 kernel latency ledger — SKIP (no tap object staged)"
+	fi
+else
+	echo "MASS-RESULT: PROOF 10 latency ledger — SKIP (the harness binary is not in the payload)"
+fi
+
 # ── PROOF 8: the evented control plane (night-frontier-Z2 B1) ──
 # The whole loop a control change rides, on a real kernel with a real
 # player: verb → control map write → ONE TEST_RUN on the pinned relay

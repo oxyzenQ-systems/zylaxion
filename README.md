@@ -235,6 +235,18 @@ its provenance manifest, which `build.rs` stages. The lane enforces
 itself twice: build-time auto-regeneration and a commit-time parity
 gate.
 
+One expectation to carry before checking provenance on a registry
+install: `zylaxion sig` there answers **TAMPERED (5/6 depths) by
+design** — the crates.io source tarball carries no `.git`, so the
+D5 commit-signature row has nothing to verify, while every
+integrity depth (D0-D4, the embedded ring-0 tap included)
+verifies green; a genuinely patched binary refuses one of those
+integrity rows instead. The 6/6 AUTHENTIC lane is the release
+tarball plus its GPG signature (or a source build from a signed
+HEAD). The contract is written once in
+[docs/VERIFY_RELEASE.md](docs/VERIFY_RELEASE.md) (the sig verdict
+contract for the registry channel).
+
 ### Install from source
 
 Building needs the pinned Rust toolchain, `pkg-config`, `libasound2-dev`,

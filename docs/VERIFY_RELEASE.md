@@ -186,6 +186,48 @@ until the night-remake-1 proton migration: zylaxion now carries the
 proton address (43 bytes, `66771e5f273b9cae`), and the sibling
 artifacts keep the retired layer until their own remake lands.
 
+### The sig verdict contract for the registry channel
+
+A registry build reports what the registry can prove, and the
+honest answer is a partial one — verified live on 2026-12-15
+against the published `zylaxion v80.6.3`:
+`cargo install zylaxion --locked` lands the full-featured binary
+on a stable toolchain, `zylaxion -V` self-reports green (`fp=
+247d2835ac8bde6a status=verified`, the commit recovered from the
+tarball's `.cargo_vcs_info.json`), and `zylaxion sig` answers
+**5/6 depths verified — TAMPERED, exit 1 — by design**, never a
+defect. The refusing row is the channel's own physics: D5
+`commit-signature` reads `refused` "built from a source snapshot
+without VCS evidence - the commit signature cannot be verified
+here", because a crates.io source tarball carries no `.git`
+directory (cargo's package walk cannot carry VCS metadata), so the
+commit-signature binding has nothing to verify at build time and
+the build stamps the honest `no-vcs` state (`build/gpg.rs` —
+stated as such, never guessed). The verdict law stays two-state,
+fail-closed: the registry build is not diluted to an "unverified"
+tier, and the report itself teaches the reader the exact missing
+evidence.
+
+TAMPERED here names the refusing depth and its reason — the
+missing-provenance shape, NOT a detected modification, and the
+ladder itself shows the difference: every integrity depth
+(D0-D4, the embedded ring-0 tap object included) verifies green
+on a pristine registry build, while a genuinely patched binary
+refuses an integrity depth instead. That contrast was proven live
+the same day with the repo's own probe
+(`scripts/audit/tamper-sig-probe.sh`): flipping one byte inside
+the embedded tap object made the D4 `tap-object` row refuse
+naming both digests (TAMPERED at D4, exit 1), the pristine
+binary beside it stayed green through D0-D4, and a source build
+from the signed HEAD read **AUTHENTIC (6/6 depths verified)**,
+exit 0 — the three verdict classes in one run. Two ways close
+the registry gap: verify through **the 6/6 lane this document
+is about** — the GitHub Release tarball plus its GPG signature
+(the checksum and signature lanes above), where D5 has the
+signed commit to bind — or rebuild from a signed checkout, where
+the build-time keyring verifies HEAD and the ladder reads
+AUTHENTIC on its own truth.
+
 ## Verifying an older release (pre-BLAKE3 archives)
 
 Releases before the blake3 checksum upgrade ship `*.b2sum` files

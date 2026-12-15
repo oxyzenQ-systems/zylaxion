@@ -70,9 +70,9 @@ pub(crate) fn parse_passes(line: &str) -> Passes {
 
 /// The floor classification: a kernel at or above 5.15 knows
 /// `BPF_PROG_TYPE_SYSCALL`; below it the type does not exist and a
-/// refusal there is the at-floor classification, never a red. An
-/// unparseable release is never classified below — the lane refuses
-/// to guess a floor it cannot read.
+/// refusal there is the at-floor classification, never a red. A
+/// release that yields no version numbers is never classified below
+/// — the lane refuses to guess a floor it cannot read.
 pub(crate) fn is_at_or_above_floor(release: &str) -> bool {
     let mut numbers = release
         .split(|c: char| !c.is_ascii_digit())

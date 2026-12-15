@@ -108,8 +108,9 @@ pub(crate) fn discover_domains(sys_root: &str) -> Vec<PowercapDomain> {
     domains
 }
 
-/// One u64 file read; unreadable or unparseable answers None (the
-/// discovery law treats that as "not a domain", never an error row).
+/// One u64 file read; unreadable or malformed content answers None
+/// (the discovery law treats that as "not a domain", never an error
+/// row).
 fn read_u64(path: &Path) -> Option<u64> {
     fs::read_to_string(path).ok()?.trim().parse().ok()
 }

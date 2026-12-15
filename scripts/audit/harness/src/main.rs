@@ -66,6 +66,9 @@ mod delta;
 mod fft;
 mod foldproof;
 mod footprint;
+mod latency;
+mod latency_kernel;
+mod latency_userland;
 mod metrics;
 mod noticedrive;
 mod progrun;
@@ -199,6 +202,32 @@ fn main() {
             .get(pos + 1)
             .unwrap_or_else(|| panic!("--tap-golden needs the tap object path"));
         tapgolden::run_tap_golden(object);
+        return;
+    }
+
+    // night-frontier-Z8, PROOF 10 (the userland leg): the keystroke-
+    // to-Mouth latency ledger on the REAL production loop — the parked
+    // wait, the pool trigger, the batched render, the Mouth push —
+    // measured with synthetic events riding the tap's own clock
+    // domain. No root, no device required (the stub tier is labeled);
+    // the CI-runnable half of the ledger.
+    if args.iter().any(|a| a == "--latency-userland") {
+        latency_userland::run_userland_ledger();
+        return;
+    }
+
+    // night-frontier-Z8, PROOF 10 (the kernel leg): the kernel-stamp
+    // to first-consumer-visible ledger — the production tap body
+    // through the PROOF 7 lane's own parser and raw syscalls, one
+    // TEST_RUN per synthetic press, the record read from the events
+    // ring through the persistent mmap consumer, both stamps in the
+    // CLOCK_MONOTONIC domain. Root; runs beside PROOF 7 and PROOF 9
+    // in the e2e guest.
+    if let Some(pos) = args.iter().position(|a| a == "--latency-ledger") {
+        let object = args
+            .get(pos + 1)
+            .unwrap_or_else(|| panic!("--latency-ledger needs the tap object path"));
+        latency_kernel::run_kernel_ledger(object);
         return;
     }
 

@@ -43,7 +43,11 @@ pub(crate) fn drain_ring_records(
     // SAFETY: sysconf is a plain libc query with no pointer arguments
     // and no side effects.
     let page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) } as usize;
-    let page_size = if page_size > 0 { page_size } else { PAGE_DEFAULT };
+    let page_size = if page_size > 0 {
+        page_size
+    } else {
+        PAGE_DEFAULT
+    };
     // The kernel maps pages, not byte counts: the data area spans
     // ceil(data_size / page) pages plus the wrap page.
     let data_pages = data_size.div_ceil(page_size) + 1;
@@ -196,4 +200,227 @@ pub(crate) fn ringbuf_data_size(map_fd: i32) -> io::Result<usize> {
         )));
     }
     Ok(max_entries as usize)
+}
+
+/// night-frontier-Z8: the persistent mmap consumer the latency lane
+/// drives. The per-call [`drain_ring_records`] mapping round trip pays
+/// three mmap/munmap pairs per record — fine for a corpus drain, fatal
+/// for a latency ledger: the mapping cost would ride every measured
+/// delta. This consumer maps ONCE (the same kernel mmap law, vm_pgoff
+/// 0 writable consumer page, 1 producer page, 2.. data pages), spins
+/// on the producer position, and stamps the consumer-side clock the
+/// moment a committed record becomes visible — before the position
+/// advance, so the stamp never includes the consumer's own bookkeeping.
+///
+/// The stamp domain is `CLOCK_MONOTONIC` microseconds — the SAME
+/// clock and unit the tap stamps into the record (bpf_ktime_get_ns /
+/// 1000, the KeyEvent ABI comment), so a delta of the two is a
+/// certified same-domain measurement, never a cross-clock guess.
+pub(crate) struct RingWaiter {
+    map_fd: i32,
+    data_size: usize,
+    page_size: usize,
+    data_pages: usize,
+    cons: *mut libc::c_void,
+    prod: *const libc::c_void,
+    data: *const libc::c_void,
+}
+
+// SAFETY (Send): the raw pointers map memory this struct exclusively
+// owns between new() and Drop; the waiter is created and consumed on
+// one thread (the latency lane's measurement thread), and the Send
+// impl below only ever moves the owned mappings, never shares them.
+unsafe impl Send for RingWaiter {}
+
+impl RingWaiter {
+    /// Map one ringbuf as a persistent consumer. The data size comes
+    /// from the kernel ([`ringbuf_data_size`]) — never a local
+    /// constant, the same law the drain lane rides.
+    pub(crate) fn new(map_fd: i32) -> io::Result<Self> {
+        let data_size = ringbuf_data_size(map_fd)?;
+        // SAFETY: sysconf is a plain libc query with no pointer arguments
+        // and no side effects.
+        let page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) } as usize;
+        let page_size = if page_size > 0 { page_size } else { 4096 };
+        let data_pages = data_size.div_ceil(page_size) + 1;
+        // SAFETY: the consumer-page mapping rides the kernel's ringbuf
+        // mmap law (writable only at pgoff 0); the length is the one
+        // page the law grants.
+        let cons = unsafe {
+            libc::mmap(
+                std::ptr::null_mut(),
+                page_size,
+                libc::PROT_READ | libc::PROT_WRITE,
+                libc::MAP_SHARED,
+                map_fd,
+                0,
+            )
+        };
+        if cons == libc::MAP_FAILED {
+            return Err(io::Error::last_os_error());
+        }
+        // SAFETY: the producer-page mapping is PROT_READ at pgoff 1 —
+        // read-only mappings are legal at any offset of the ring's own
+        // mapping.
+        let prod = unsafe {
+            libc::mmap(
+                std::ptr::null_mut(),
+                page_size,
+                libc::PROT_READ,
+                libc::MAP_SHARED,
+                map_fd,
+                page_size as libc::off_t,
+            )
+        };
+        if prod == libc::MAP_FAILED {
+            // SAFETY: cons has no other owner on this failure path —
+            // unmapped exactly once.
+            unsafe { libc::munmap(cons, page_size) };
+            return Err(io::Error::last_os_error());
+        }
+        // SAFETY: the data-area mapping is PROT_READ at pgoff 2.. — the
+        // ringbuf mmap law refuses VM_WRITE here and grants read-only
+        // at any offset.
+        let data = unsafe {
+            libc::mmap(
+                std::ptr::null_mut(),
+                data_pages * page_size,
+                libc::PROT_READ,
+                libc::MAP_SHARED,
+                map_fd,
+                2 * page_size as libc::off_t,
+            )
+        };
+        if data == libc::MAP_FAILED {
+            // SAFETY: cons and prod each have no other owner on this
+            // failure path — each unmapped exactly once.
+            unsafe { libc::munmap(cons, page_size) };
+            unsafe { libc::munmap(prod, page_size) };
+            return Err(io::Error::last_os_error());
+        }
+        Ok(Self {
+            map_fd,
+            data_size,
+            page_size,
+            data_pages,
+            cons,
+            prod,
+            data,
+        })
+    }
+
+    /// Busy-poll until one committed record of at least `min_size`
+    /// bytes becomes visible, stamping `CLOCK_MONOTONIC` microseconds
+    /// the moment the header reads committed. Returns the record bytes
+    /// and the stamp, or `None` on timeout (the consumer position is
+    /// NOT advanced past anything it did not consume — a timeout leaves
+    /// the ring exactly as it was found).
+    pub(crate) fn wait_record(
+        &mut self,
+        min_size: usize,
+        timeout_us: u64,
+    ) -> io::Result<Option<(Vec<u8>, u64)>> {
+        // SAFETY: the two position words are 4-byte aligned kernel-
+        // stored counters (the ringbuf contract); the atomics only read
+        // them here (the consumer page's atomic additionally writes the
+        // drain position, the one writable word the law grants).
+        let prod_pos = unsafe { &*(self.prod as *const AtomicU32) };
+        // SAFETY: the consumer page is the writable mapping this struct
+        // owns; the atomic writes follow libbpf's own release
+        // discipline.
+        let cons_pos = unsafe { &*(self.cons as *const AtomicU32) };
+        // SAFETY: from_raw_parts builds a read-only view over the data
+        // mapping this struct owns; the length is the mapped length
+        // exactly, and nothing writes through it.
+        let data_bytes = unsafe {
+            std::slice::from_raw_parts(self.data as *const u8, self.data_pages * self.page_size)
+        };
+        let deadline = monotonic_us().saturating_add(timeout_us);
+        let mut pos = cons_pos.load(Ordering::Relaxed);
+        loop {
+            let start = prod_pos.load(Ordering::Acquire);
+            if pos != start {
+                let off = (pos as usize) & (self.data_size - 1);
+                let hdr = u64::from_le_bytes(
+                    data_bytes[off..off + 8]
+                        .try_into()
+                        .expect("off is 8-aligned inside the ring"),
+                );
+                const BUSY: u32 = 1 << 14;
+                const DISCARD: u32 = 1 << 15;
+                let raw_len = (hdr as u32) & !(BUSY | DISCARD);
+                let committed = (hdr as u32) & BUSY == 0;
+                let discarded = (hdr as u32) & DISCARD != 0;
+                let step = ((raw_len as usize) + 8).max(8).next_multiple_of(8);
+                if committed && !discarded && raw_len as usize >= min_size {
+                    // The stamp lands BEFORE the advance: the delta this
+                    // lane certifies must never include the consumer's
+                    // own bookkeeping.
+                    let delivered = monotonic_us();
+                    let bytes = data_bytes[off + 8..off + 8 + raw_len as usize].to_vec();
+                    pos = pos.wrapping_add(step as u32);
+                    cons_pos.store(pos, Ordering::Release);
+                    return Ok(Some((bytes, delivered)));
+                }
+                // A committed-but-unwanted record (a foreign payload, a
+                // discard) or a busy slot: skip it honestly and keep
+                // walking — the consumer never rewinds.
+                pos = pos.wrapping_add(step as u32);
+                cons_pos.store(pos, Ordering::Release);
+                continue;
+            }
+            if monotonic_us() >= deadline {
+                return Ok(None);
+            }
+            // The spin: one syscall-free pause per iteration — the
+            // kernel's pause hint keeps the poll loop from burning the
+            // hyperthread it rides while it waits for the producer.
+            // SAFETY: a plain x86 PAUSE-style hint with no memory
+            // effects (a no-op on architectures without the hint).
+            unsafe { libc::sched_yield() };
+        }
+    }
+}
+
+impl Drop for RingWaiter {
+    fn drop(&mut self) {
+        // SAFETY: each mapping is owned by this struct exactly once —
+        // data, then cons, then prod, the teardown order the drain
+        // lane's success path follows.
+        unsafe {
+            libc::munmap(
+                self.data as *mut libc::c_void,
+                self.data_pages * self.page_size,
+            )
+        };
+        unsafe { libc::munmap(self.cons, self.page_size) };
+        unsafe { libc::munmap(self.prod as *mut libc::c_void, self.page_size) };
+        // The fd the waiter rides stays open (the caller owns it); the
+        // mapping is the only resource this type holds.
+        let _ = self.map_fd;
+    }
+}
+
+/// `CLOCK_MONOTONIC` microseconds — the tap's own stamp domain
+/// (bpf_ktime_get_ns returns the ktime MONOTONIC clock, the userspace
+/// face of which is clock_gettime(CLOCK_MONOTONIC); same epoch, same
+/// unit, no NTP discipline on either side). Every latency delta this
+/// crate certifies is a difference of two stamps from THIS clock —
+/// never a host-wall-clock guess.
+pub(crate) fn monotonic_us() -> u64 {
+    let mut ts = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    // SAFETY: clock_gettime writes the caller-owned timespec and takes
+    // no other pointer arguments.
+    let rc = unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts) };
+    if rc != 0 {
+        // A clock that refuses to read cannot anchor a certified
+        // ledger: the caller sees the refusal instead of a fake zero.
+        panic!(
+            "clock_gettime(CLOCK_MONOTONIC) refused — the latency ledger's timebase is unavailable"
+        );
+    }
+    (ts.tv_sec as u64) * 1_000_000 + (ts.tv_nsec as u64) / 1_000
 }

@@ -33,6 +33,16 @@ mod gain_core;
 #[path = "../../src/info/clock.rs"]
 mod clock_core;
 
+// night-frontier-Z8: the latency ledger's shared law file — the
+// nearest-rank percentile math, the 24-byte ring-record decode, and
+// the grep-stable grammar rows the PROOF 10 lanes print. Crate-path-
+// free and std-only (the timebase itself lives in the harness's
+// ringdrain lane, which rides libc), so the include law holds and
+// the file's own #[cfg(test)] unit tests run on this package's
+// standing `cargo test` lane beside the property instruments.
+#[path = "../../scripts/audit/harness/src/latency.rs"]
+mod latency_laws;
+
 // ── The instrument (cfg-gated; see the module doc).
 
 #[cfg(test)]

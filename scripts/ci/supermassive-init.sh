@@ -611,9 +611,11 @@ fi
 # (insns, passes, the summary's shape) shows the delta in the NEXT
 # row the day it happens. Recorded, never gated against a golden
 # value; the lane fails only when a kernel at or above the 5.15
-# floor refuses the load outright (the tripwire firing), and the
-# below-floor legs read the at-floor classification row instead of
-# a red (the type does not exist there — recorded, never faked).
+# floor refuses the load outright (the tripwire firing), and a
+# below-floor kernel reads the at-floor classification row instead
+# of a red when the lane runs on one (the type does not exist there
+# — recorded, never faked; the below-floor CI leg exits at its
+# refusal walk before this block, so it commits no row).
 if [ -x "$Z/zactrix-audit" ] && [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
 	if "$Z/zactrix-audit" --verifier-fingerprint "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
 		note "PROOF 12 verifier fingerprint (this kernel's row, recorded — the tripwire, never a golden gate)" PASS

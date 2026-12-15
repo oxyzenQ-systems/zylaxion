@@ -30,10 +30,13 @@
 # print their classified rows and stay skips, never fakes. The row
 # is recorded, never gated against a golden value.
 #
-# The rows below land from the e2e micro-VM guest lane (the 5.15
-# floor, the 6.1 / 6.6 / 6.8 LTS-span witnesses, and the below-floor
-# refusal leg), the same lane PROOF 7's measurements ride; a host
-# with root can add its own row through
+# The rows below land from the e2e micro-VM guest lane — the 5.15
+# floor and the 6.1 / 6.6 / 6.8 LTS-span witnesses, the same lane
+# PROOF 7's measurements ride. The below-floor leg (the 5.4 refusal
+# witness) exits at its refusal walk before this lane is reached —
+# it commits no row here; the at-floor classification row is what
+# the lane prints WHEN it runs on a below-floor kernel, and any
+# root host can record one through
 # scripts/audit/zactrix-energy.sh --fingerprint.
 #
 # ── the table (one row per booted kernel, newest first) ──

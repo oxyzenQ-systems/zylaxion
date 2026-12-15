@@ -7,9 +7,11 @@
 # = 80 x 250, the marginal lands below the noise floor because the
 # fixture's cadence is constant — the instrument says so instead of
 # inventing a joule). The CPU-time rows are REAL measurements on
-# both runs (the everywhere-real instrument). The RAPL-tier rows
-# land from the e2e micro-VM guest lane and any host that exposes
-# /sys/class/powercap (scripts/audit/zactrix-energy.sh).
+# both runs (the everywhere-real instrument). The guest lane runs
+# every leg but KVM never surfaces the package counter — its rows
+# print the provenance tier — so the RAPL-tier rows land wherever a
+# REAL counter exists: any host exposing /sys/class/powercap with
+# root (scripts/audit/zactrix-energy.sh).
 
 === run 1: the provenance tier (no package counter on this host) ===
 Z9 ENERGY TIER: provenance (0 domain(s) under /sys/class/powercap — the tier rides every row below)

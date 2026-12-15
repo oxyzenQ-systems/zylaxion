@@ -75,6 +75,14 @@ an isolated keyring, the zejtron gold standard cloned and diffed
 side by side, the family exit law (rows pass / unavailable /
 refused, TAMPERED names the refusing depth, both non-authentic
 classes exit 1) ported whole, and the re-runnable battery.
+[audit-night-depth-cleanup-Z-2.md](audit-night-depth-cleanup-Z-2.md)
+— the master depth cleaning pass over the living set (2026-12-15,
+post-night-frontier-Z9): the below-floor leg's fingerprint-row
+promise re-cut to the machine's shape across five sites plus the
+energy header's tier promise, the LTS shelf list completed with
+PROOF 8/10/11/12, entry 56's suite count re-scoped to the stable
+included-core truth, and every refused sweep finding recorded with
+its reason.
 
 ### ...license zylaxion commercially
 

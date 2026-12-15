@@ -580,8 +580,10 @@ v80.0.0-alpha.1
   tripwire firing), while below-floor and privilege-shaped refusals
   print their classified rows and stay skips, never fakes. The
   parse and floor-classification laws ride the proofs package's
-  `#[path]` include (`vfp_law.rs`); the e2e guest runs the lane on
-  every kernel it boots (`scripts/ci/supermassive-init.sh`,
+  `#[path]` include (`vfp_law.rs`); the e2e guests run the lane on
+  every kernel that reaches it — at floor and above, the below-floor
+  leg exiting at its refusal walk first
+  (`scripts/ci/supermassive-init.sh`,
   PROOF 12). The table's first rows are committed: the 5.15 floor
   and the 6.1 / 6.6 / 6.8 LTS-span guests all processed 81 verified
   insns and filled 98 log bytes on the staged tap object (77 object

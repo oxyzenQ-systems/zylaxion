@@ -1255,8 +1255,12 @@ month-length and monotone laws over the whole four-digit ISO domain.
 A red is a real counterexample with a shrunk witness; the regression
 store (`proofs/proptest-regressions/`) replays every counterexample
 ever caught on each subsequent run, so a fixed bug can never
-silently regress. Measured locally on the pinned toolchain: 11
-tests pass in 0.02 s; the lane's run step is the exact CI command
+silently regress. Measured locally on the pinned toolchain: the
+eleven included-core tests pass in 0.02 s, beside the law families
+riding the same include on the standing lane (entry 58's latency
+laws, entry 59's energy laws, entry 60's verifier-fingerprint laws
+— the suite total grows with each law family it carries); the
+lane's run step is the exact CI command
 (`cargo test --locked --manifest-path proofs/Cargo.toml`).
 
 **57. The concurrency census — the interleaving theorem weighed and
@@ -1415,10 +1419,10 @@ own summary, the summary parsed (BOTH published shapes — the
 shape, never a hidden parse failure) and the raw tail committed
 verbatim beside the row
 (`scripts/audit/verifier-fingerprint.txt` — the table; the rows
-land from the guest lane on every kernel it boots: the 5.15 floor
-and the 6.1 / 6.6 / 6.8 LTS-span witnesses, whose first rows are
-committed in the table — 81 verified insns and 98 log bytes on all
-four, the load duration the only mover — while the below-floor leg
+land from the guest lane on every kernel that reaches it: the 5.15
+floor and the 6.1 / 6.6 / 6.8 LTS-span witnesses, whose first rows
+are committed in the table — 81 verified insns and 98 log bytes on
+all four, the load duration the only mover — while the below-floor leg
 rides the refusal direction itself, doctor, attach and on naming
 the 5.15 floor before refusing, and the floor-classification law
 stays unit-pinned for any below-floor row a root host records

@@ -10,12 +10,14 @@
 //! and measures its cost. Neither commits WHAT THE VERIFIER DID on
 //! each kernel: the instruction count it processed, the pass count
 //! its state walk priced, and the log size its words filled. This
-//! lane does exactly that, on every live kernel the e2e guests
-//! boot: the production tap object through the loader's own parser
-//! and relocation order, loaded with `log_level=1` so the kernel's
-//! verifier publishes its own summary, the summary parsed by the
-//! law file (`vfp_law.rs`, the same bytes the proofs package
-//! includes) and the raw tail printed verbatim beside the row.
+//! lane does exactly that, on every kernel the e2e guests boot that
+//! reaches this lane (at floor and above — the below-floor leg exits
+//! at its refusal walk first): the production tap object through
+//! the loader's own parser and relocation order, loaded with
+//! `log_level=1` so the kernel's verifier publishes its own summary,
+//! the summary parsed by the law file (`vfp_law.rs`, the same bytes
+//! the proofs package includes) and the raw tail printed verbatim
+//! beside the row.
 //!
 //! The tripwire law: the row is RECORDED, never gated against a
 //! golden value — a kernel 6.x+ that changes the accounting changes

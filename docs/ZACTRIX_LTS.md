@@ -26,6 +26,12 @@ scripts/audit/zactrix-footprint.sh     # PROOF 6 (resource footprint: states A/B
 scripts/audit/zactrix-golden.sh        # the golden render corpus gate (night-frontier-Z1: the freeze as a byte gate; night-frontier-Z5: strict on every lane)
 scripts/audit/zactrix-prog-run.sh      # PROOF 7 (BPF_PROG_TEST_RUN — the e2e micro-VM lane: root, a real kernel, bpftool)
 scripts/audit/zactrix-tap-golden.sh    # PROOF 9 (the tap-behavior golden corpus — the kernel side pinned as bytes; the e2e micro-VM lane, no attach needed)
+# PROOF 8 (night-frontier-Z2 B1: the evented control plane) rides the same e2e
+# battery — its walk lives inside scripts/ci/supermassive-init.sh beside PROOF
+# 7's lane: a real kernel, a real player, the whole verb -> write -> one wake ->
+# apply loop.
+scripts/audit/zactrix-latency.sh       # PROOF 10 (night-frontier-Z8: the keystroke-to-audible latency ledger — the userland leg everywhere, the kernel leg on the e2e micro-VM lane)
+scripts/audit/zactrix-energy.sh        # PROOF 11 (night-frontier-Z9: the energy ledger — idle and storm watts, the marginal uJ per keystroke, the tier label on every row; `--fingerprint` is PROOF 12's host door, the e2e guest lane prints the row inside every kernel that reaches it)
 ```
 
 The owner-machine CLI UX battery lives beside the proofs:

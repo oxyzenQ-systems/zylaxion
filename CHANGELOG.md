@@ -538,6 +538,31 @@ v80.0.0-alpha.1
 
 ## [Unreleased]
 
+- night-frontier-Z8: PROOF 10, the keystroke-to-audible latency
+  ledger (`scripts/audit/zactrix-latency.sh`, the audit harness's
+  `--latency-userland` / `--latency-ledger` modes) — the TIME axis
+  the other proofs leave open, both legs riding the `CLOCK_MONOTONIC`
+  domain the tap stamps itself (`bpf_ktime_get_ns / 1000`), never a
+  host wall-clock anchor. The userland leg drives the REAL production
+  loop (the Z4 parked wait, the pool trigger, the batched render, the
+  Mouth push) through the same crossbeam channel the kernel bridge
+  feeds, with synthetic events only — the certified accept hop landed
+  at p50 57 us (min 47, p90 72, max 109) on the committed stub-tier
+  run (`scripts/audit/latency-ledger-userland.txt`), the certified
+  chain ending at the Mouth push: the Mouth backlog is reported,
+  never certified, and the audio server's own latency is named the
+  environment's. The kernel leg loads the production tap body
+  unattached as `BPF_PROG_TYPE_SYSCALL` (the PROOF 7 law), one
+  TEST_RUN per synthetic press, the record read through a persistent
+  mmap consumer (mapped once, stamped before the position advance),
+  gated on zero negative deltas, the monotonic stamp law, the exact
+  press tuple, and the STATS_TOTAL witness moving by exactly the run
+  count — the e2e micro-VM guest runs both legs beside PROOF 7 and
+  PROOF 9 (`scripts/ci/supermassive-init.sh`). The shared law file
+  rides the proofs package's `#[path]` include, its unit tests on the
+  standing proofs lane. No CLI surface moved, no product source
+  changed.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

@@ -1,0 +1,5 @@
+Z8 USERLAND SINK: the audio device refused (failed to query default stream config: The requested audio device is not available. It may have been disconnected.) — the stamp-only stub tier carries this run (accept rows certified, backlog rows not applicable)
+Z8 USERLAND: preset=technical events=30 spacing_ms=1500 sink=stub (no audio device — accept rows only)
+Z8 USERLAND HOP accept: n=30 min=47 p50=57 p90=72 p99=109 p99.9=109 max=109 (us)
+Z8 USERLAND VERDICT: PASS
+MASS-RESULT: PROOF 10 userland latency ledger — PASS

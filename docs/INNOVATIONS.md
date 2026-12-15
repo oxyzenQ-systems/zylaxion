@@ -1295,12 +1295,64 @@ the zelynic two-CPU instrument designed, the Z12
 lemma-decomposition wall discipline cited, the retirement door the
 recorded precedent.
 
+**58. The keystroke-to-audible latency ledger — the TIME axis,
+certified in one clock domain (night-frontier-Z8).** The gap: PROOF 7
+measured the tap's in-kernel cost and PROOF 9 pinned the kernel side
+as bytes, but the hops AROUND the tap had no committed measurand —
+the wall-clock windows the e2e battery prints are host-relative
+deltas, not a certified chain. The close is two legs, one clock
+domain: both ride `CLOCK_MONOTONIC` microseconds — the tap's own
+stamp (`bpf_ktime_get_ns / 1000`, the KeyEvent ABI's declared source)
+and `clock_gettime(CLOCK_MONOTONIC)` — the same clock and unit on
+both sides of every delta, so a negative row would prove the domains
+split and the gates refuse it by construction. The userland leg
+drives the REAL production loop (the Z4 parked wait, the pool
+trigger, the `MAX_RENDER_CHUNK` batched render, the Mouth push)
+through the same crossbeam channel the kernel bridge feeds, with
+synthetic events only — the certified `accept` hop (inject stamp to
+first accepted onset chunk) landed at p50 57 us, min 47, p90 72,
+max 109 on the committed stub-tier run
+(`scripts/audit/latency-ledger-userland.txt`), the sink wrapper
+stamping each accepted chunk BEFORE the push so the observer's own
+bookkeeping never rides the delta. The certified chain ends at the
+Mouth push and the rows say so: the backlog (the frames the Mouth
+already holds when the onset lands — bounded by the ring constants,
+drained by the audio server) is reported, never certified, and the
+audio server's own latency is the environment's, not zylaxion's. The
+kernel leg loads the production tap body unattached as
+`BPF_PROG_TYPE_SYSCALL` (the PROOF 7 law), one TEST_RUN per synthetic
+press, and reads the record through a persistent mmap consumer
+(`RingWaiter` — mapped once, stamped before the position advance, the
+mapping cost never riding a delta): kernel-stamp to first
+consumer-visible observation, gated on zero negative deltas, the
+monotonic stamp law, the exact (30, 1, 0) press tuple, and the
+STATS_TOTAL witness moving by exactly the run count — a lane that
+cannot complete prints the named failure, never a fabricated row,
+and an unprivileged host reads the honest SKIP. The laws are pinned
+where the include law can reach them: the shared law file
+(nearest-rank percentiles, the 24-byte record decode, the
+grep-stable grammar) is crate-path-free std-only and rides the
+proofs package's `#[path]` include — its unit tests run on the
+standing proofs lane beside the property instruments. Both legs run
+in the e2e micro-VM guest beside PROOF 7 and PROOF 9
+(`scripts/ci/supermassive-init.sh`); the host wrapper is
+`scripts/audit/zactrix-latency.sh`. Files of truth:
+`scripts/audit/harness/src/latency.rs` (the shared law),
+`latency_userland.rs`, `latency_kernel.rs`, `ringdrain.rs`
+(`RingWaiter`, the timebase), `scripts/audit/latency-ledger-userland.txt`
+(the committed run), and the guest wiring in
+`scripts/ci/supermassive-init.sh`. No CLI surface moved, no product
+source changed, the freeze untouched — the measurement is the
+deliverable.
+
 ## The test tree that pins the ledger
 
 The ledger is not honored by prose alone: 41 test files carrying 345
 test functions pin the entries above, wired into the crate through
 `#[path]` modules (the sampled tier rides its own detached package
-beside this tree, per entry 56). The family map, so an auditor can
+beside this tree, per entry 56, and entry 58's latency laws ride the
+same package's `#[path]` include — the shared law file's unit tests
+run on the standing proofs lane). The family map, so an auditor can
 walk it in one pass:
 
 - `test/profiles/` (mechanical, profiles, registry,
@@ -1381,7 +1433,13 @@ witness leg (`scripts/supermassive/sm_idle.py` through the full
 battery); the sampled tier of entry 56 verifies with
 `cargo test --locked --manifest-path proofs/Cargo.toml` (the
 detached package, the same command the proofs lane rides, seconds of
-wall); the include law itself is load-bearing twice — the lane and
+wall) — and entry 58's latency laws verify on the same lane (the
+`latency_laws` include), while the two ledger legs themselves verify
+with `scripts/audit/zactrix-latency.sh`: the userland leg everywhere
+(the stub tier is honest when no device exists), the kernel leg on
+the e2e micro-VM guest beside PROOF 7 and PROOF 9, the committed
+stub-tier run riding `scripts/audit/latency-ledger-userland.txt`; the
+include law itself is load-bearing twice — the lane and
 the fuzz workspace compile the same `src/engine/gain.rs` and
 `src/info/clock.rs` bytes the binary ships, so a drift breaks a
 compile, not a guarantee. Entries 51 and 52 carry no instruments by

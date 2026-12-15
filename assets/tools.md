@@ -28,15 +28,20 @@ alacritty -o "window.dimensions.columns=120" -o "window.dimensions.lines=40"
 ### the digest-refresh ritual (night-art-master-1)
 
 When an asset file changes, regenerate the three evidence sidecars in
-the same commit — one command per lane, run at the repo root:
+the same commit — one command per lane, run at the repo root. Every
+lane hashes the SAME signed set, `assets/gpg/*` plus the demo and
+logo PNGs (`assets/zylaxion-*.png`); the logo's detached `.asc` stays
+outside the sidecars by design (evidence ABOUT the PNG, not a trust
+anchor — [signature-assets.md](signature-assets.md) owns that rule),
+so the set is picked explicitly, never by a suffix sweep:
 
 ```sh
 b3sum assets/gpg/* assets/zylaxion-*.png > assets/signature.b3sum
 sha512sum assets/gpg/* assets/zylaxion-*.png > assets/signature.sha512sum
 python3 - <<'EOF'
 import hashlib, pathlib
-files = sorted(p for p in pathlib.Path('assets').glob('**/*')
-               if p.is_file() and p.suffix in ('.png', '.asc', '.txt'))
+files = sorted(list(pathlib.Path('assets/gpg').glob('*')) +
+               list(pathlib.Path('assets').glob('zylaxion-*.png')))
 out = '\n'.join(f'{hashlib.shake_256(p.read_bytes()).hexdigest(64)}  {p}' for p in files)
 pathlib.Path('assets/signature.shake256').write_text(out + '\n')
 EOF

@@ -169,6 +169,53 @@ otherwise, the dedup done by pointing at the code's one list rather
 than by copying values into more prose. The tree's gates and the
 unit tree own the green.
 
+## The re-verification pass (2026-12-15)
+
+Two weeks of real work landed since the audit above (the v80.6.1 -
+v80.6.3 release line, the dependency trains, the session-posture
+module, the independent-7/9 and internal-audit-1 passes, the
+owner's signed logo asset), so the pass re-ran: the 2026-12-01
+fixes were regression-checked where they live (the `ALL_PINS` 8-pin
+estate still told everywhere, the 0.44 clamp intact, the evented
+wake still the only story in wake.rs, the loader still pointing at
+orchestrate.rs), and a fresh sweep over the living docs verified
+every countable claim against its source (the preset registry's
+`[Preset; 24]`, the toolchain pins 1.98.1 / nightly-2026-09-18 /
+bpf-linker 0.11.1, the three fingerprints spelled identically
+everywhere they appear, a zero TODO/FIXME/HACK/dbg!/todo! marker
+sweep across src/, scripts/, build/, ebpf/src and the test trees,
+and a full doc-path existence sweep). The sweep's findings,
+verified before believed:
+
+1. **INNOVATIONS' test count had drifted** — the tree carries 345
+   `#[test]` functions (verified by count; the 41-file figure beside
+   it still matches). Fixed 335 -> 345.
+2. **GLOSSARY's Dragon Guard family list had drifted again** — the
+   same shape the original audit fixed: 17 workflow files exist,
+   all named `Dragon Guard - ...` in their own headers, the list
+   carried 15 (pr-hygiene and resource-contract missing). Fixed.
+3. **Two sweep hits refused as false positives, recorded honestly**:
+   RULES.md's `docs/trademark.md` mention is its own correction note
+   naming a path the row USED to name (the live pointer is the root
+   `TRADEMARK.md`), and signature-assets.md's retired-primary
+   fingerprint mentions are the dated records the night-cyber-blade-1
+   paragraph declares them to be.
+
+The 2026-12-01 residual list, re-read honestly: residual 1 and 2
+(the ebpf/-tree pointers at `docs/PURE_RUST_EVALUATION.md`) resolve
+as misread — both files say "the zelynic repository's
+docs/PURE_RUST_EVALUATION.md", the zelynic tree carries that doc,
+so the pointers are valid cross-repo references and stay untouched
+(the ebpf/ pin law never opened them either way); residual 3 closed
+itself (docs/README.md's map now names MASTER-ASSET-GOVERNANCE.md
+and TRADEMARK.md). The one gap the 2026-12-15 tree really carried —
+the logo `.asc` the owner's signing pass landed without its doc
+lane — was fixed the same day by night-signature-1, whose audit
+doc owns that record; this pass claims no part of it. Verdict: the
+living set is re-verified at peak, two count/list drifts fixed,
+and the skip-the-rest law holds — no over-engineering on a tree
+whose gates and unit tree own the green.
+
 <!-- ZYLAXION-DISCLAIMER -->
 <!--
   Documentation Disclaimer — read before relying on any data point.

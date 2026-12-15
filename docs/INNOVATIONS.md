@@ -1297,7 +1297,7 @@ recorded precedent.
 
 ## The test tree that pins the ledger
 
-The ledger is not honored by prose alone: 41 test files carrying 335
+The ledger is not honored by prose alone: 41 test files carrying 345
 test functions pin the entries above, wired into the crate through
 `#[path]` modules (the sampled tier rides its own detached package
 beside this tree, per entry 56). The family map, so an auditor can

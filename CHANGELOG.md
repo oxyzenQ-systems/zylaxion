@@ -18,6 +18,7 @@ and the pre-v10 release notes live next to it in
 
 ## [Released]
 
+v80.7.0
 v80.6.4
 v80.6.3
 v80.6.2
@@ -64,6 +65,86 @@ v80.0.0-rc.1
 v80.0.0-beta.2
 v80.0.0-beta.1
 v80.0.0-alpha.1
+
+## [v80.7.0] — 2026-12-15
+
+- night-frontier-Z9: PROOF 11, the energy ledger
+  (`scripts/audit/zactrix-energy.sh`, the audit harness's
+  `--energy-ledger` / `--energy-kernel` modes) — the ENERGY axis
+  entry 50's C-state witness left implicit: idle watts with the tap
+  attached vs detached, storm watts, and the marginal microjoules
+  per keystroke, decomposed into the render-path share (the userland
+  legs, the REAL production loop through the same crossbeam channel
+  the kernel bridge feeds, one synthetic press every 4 ms) and the
+  tap's own share (the kernel leg, a TEST_RUN storm through the
+  PROOF 7 lane with the ring drained and the STATS_TOTAL witness
+  moving by exactly the storm count). The instrument is the package
+  energy counter the kernel exposes through `/sys/class/powercap`
+  (RAPL, x86-64) with the wrap priced against
+  `max_energy_range_uj`; the TIER law rides every row (`rapl` /
+  `synthetic` via the `ZYLAXION_POWERCAP_SYSFS` fixture door /
+  `provenance` where no counter exists — KVM never surfaces one,
+  so the e2e guests read the honest note while the CPU-time rows
+  measure everywhere: 0 us of CPU over a 2 s parked window and
+  193 us/press over the committed storm run,
+  `scripts/audit/energy-ledger-userland.txt` — with the
+  synthetic tier's plumbing proof beside it, every number
+  re-derivable by hand). The shared law file (discovery, the wrap
+  accumulator, the power and marginal laws, the tier law) rides
+  the proofs package's `#[path]` include, its unit tests on the
+  standing proofs lane; the e2e micro-VM guest runs both legs with
+  the attached/detached axis driven by the production attach
+  (`scripts/ci/supermassive-init.sh`, PROOF 11).
+
+- night-frontier-Z9: PROOF 12, the verifier fingerprint table
+  (`--verifier-fingerprint`, the lane's row committed in
+  `scripts/audit/verifier-fingerprint.txt`) — the LTS drift
+  tripwire: WHAT the kernel's verifier DID to the production tap
+  object per booted kernel, recorded as data (the insns it
+  processed, the passes its state walk priced, the log size its
+  words filled, the load duration, the raw summary tail verbatim —
+  both published summary shapes parse, and a never-seen shape
+  names its absence, never a hidden parse failure). Recorded, never
+  gated against a golden value; the lane fails only when a kernel
+  at or above the 5.15 floor refuses the load outright (the
+  tripwire firing), while below-floor and privilege-shaped refusals
+  print their classified rows and stay skips, never fakes. The
+  parse and floor-classification laws ride the proofs package's
+  `#[path]` include (`vfp_law.rs`); the e2e guests run the lane on
+  every kernel that reaches it — at floor and above, the below-floor
+  leg exiting at its refusal walk first
+  (`scripts/ci/supermassive-init.sh`,
+  PROOF 12). The table's first rows are committed: the 5.15 floor
+  and the 6.1 / 6.6 / 6.8 LTS-span guests all processed 81 verified
+  insns and filled 98 log bytes on the staged tap object (77 object
+  insns, 3528 bytes), the load duration the only mover (179-294 us)
+  — the baseline the tripwire watches. Zero product source changed,
+  zero risk to the freeze.
+
+- night-frontier-Z8: PROOF 10, the keystroke-to-audible latency
+  ledger (`scripts/audit/zactrix-latency.sh`, the audit harness's
+  `--latency-userland` / `--latency-ledger` modes) — the TIME axis
+  the other proofs leave open, both legs riding the `CLOCK_MONOTONIC`
+  domain the tap stamps itself (`bpf_ktime_get_ns / 1000`), never a
+  host wall-clock anchor. The userland leg drives the REAL production
+  loop (the Z4 parked wait, the pool trigger, the batched render, the
+  Mouth push) through the same crossbeam channel the kernel bridge
+  feeds, with synthetic events only — the certified accept hop landed
+  at p50 57 us (min 47, p90 72, max 109) on the committed stub-tier
+  run (`scripts/audit/latency-ledger-userland.txt`), the certified
+  chain ending at the Mouth push: the Mouth backlog is reported,
+  never certified, and the audio server's own latency is named the
+  environment's. The kernel leg loads the production tap body
+  unattached as `BPF_PROG_TYPE_SYSCALL` (the PROOF 7 law), one
+  TEST_RUN per synthetic press, the record read through a persistent
+  mmap consumer (mapped once, stamped before the position advance),
+  gated on zero negative deltas, the monotonic stamp law, the exact
+  press tuple, and the STATS_TOTAL witness moving by exactly the run
+  count — the e2e micro-VM guest runs both legs beside PROOF 7 and
+  PROOF 9 (`scripts/ci/supermassive-init.sh`). The shared law file
+  rides the proofs package's `#[path]` include, its unit tests on the
+  standing proofs lane. No CLI surface moved, no product source
+  changed.
 
 ## [v80.6.2] — 2026-12-12
 
@@ -537,84 +618,6 @@ v80.0.0-alpha.1
   rewrite.
 
 ## [Unreleased]
-
-- night-frontier-Z9: PROOF 11, the energy ledger
-  (`scripts/audit/zactrix-energy.sh`, the audit harness's
-  `--energy-ledger` / `--energy-kernel` modes) — the ENERGY axis
-  entry 50's C-state witness left implicit: idle watts with the tap
-  attached vs detached, storm watts, and the marginal microjoules
-  per keystroke, decomposed into the render-path share (the userland
-  legs, the REAL production loop through the same crossbeam channel
-  the kernel bridge feeds, one synthetic press every 4 ms) and the
-  tap's own share (the kernel leg, a TEST_RUN storm through the
-  PROOF 7 lane with the ring drained and the STATS_TOTAL witness
-  moving by exactly the storm count). The instrument is the package
-  energy counter the kernel exposes through `/sys/class/powercap`
-  (RAPL, x86-64) with the wrap priced against
-  `max_energy_range_uj`; the TIER law rides every row (`rapl` /
-  `synthetic` via the `ZYLAXION_POWERCAP_SYSFS` fixture door /
-  `provenance` where no counter exists — KVM never surfaces one,
-  so the e2e guests read the honest note while the CPU-time rows
-  measure everywhere: 0 us of CPU over a 2 s parked window and
-  193 us/press over the committed storm run,
-  `scripts/audit/energy-ledger-userland.txt` — with the
-  synthetic tier's plumbing proof beside it, every number
-  re-derivable by hand). The shared law file (discovery, the wrap
-  accumulator, the power and marginal laws, the tier law) rides
-  the proofs package's `#[path]` include, its unit tests on the
-  standing proofs lane; the e2e micro-VM guest runs both legs with
-  the attached/detached axis driven by the production attach
-  (`scripts/ci/supermassive-init.sh`, PROOF 11).
-
-- night-frontier-Z9: PROOF 12, the verifier fingerprint table
-  (`--verifier-fingerprint`, the lane's row committed in
-  `scripts/audit/verifier-fingerprint.txt`) — the LTS drift
-  tripwire: WHAT the kernel's verifier DID to the production tap
-  object per booted kernel, recorded as data (the insns it
-  processed, the passes its state walk priced, the log size its
-  words filled, the load duration, the raw summary tail verbatim —
-  both published summary shapes parse, and a never-seen shape
-  names its absence, never a hidden parse failure). Recorded, never
-  gated against a golden value; the lane fails only when a kernel
-  at or above the 5.15 floor refuses the load outright (the
-  tripwire firing), while below-floor and privilege-shaped refusals
-  print their classified rows and stay skips, never fakes. The
-  parse and floor-classification laws ride the proofs package's
-  `#[path]` include (`vfp_law.rs`); the e2e guests run the lane on
-  every kernel that reaches it — at floor and above, the below-floor
-  leg exiting at its refusal walk first
-  (`scripts/ci/supermassive-init.sh`,
-  PROOF 12). The table's first rows are committed: the 5.15 floor
-  and the 6.1 / 6.6 / 6.8 LTS-span guests all processed 81 verified
-  insns and filled 98 log bytes on the staged tap object (77 object
-  insns, 3528 bytes), the load duration the only mover (179-294 us)
-  — the baseline the tripwire watches. Zero product source changed,
-  zero risk to the freeze.
-
-- night-frontier-Z8: PROOF 10, the keystroke-to-audible latency
-  ledger (`scripts/audit/zactrix-latency.sh`, the audit harness's
-  `--latency-userland` / `--latency-ledger` modes) — the TIME axis
-  the other proofs leave open, both legs riding the `CLOCK_MONOTONIC`
-  domain the tap stamps itself (`bpf_ktime_get_ns / 1000`), never a
-  host wall-clock anchor. The userland leg drives the REAL production
-  loop (the Z4 parked wait, the pool trigger, the batched render, the
-  Mouth push) through the same crossbeam channel the kernel bridge
-  feeds, with synthetic events only — the certified accept hop landed
-  at p50 57 us (min 47, p90 72, max 109) on the committed stub-tier
-  run (`scripts/audit/latency-ledger-userland.txt`), the certified
-  chain ending at the Mouth push: the Mouth backlog is reported,
-  never certified, and the audio server's own latency is named the
-  environment's. The kernel leg loads the production tap body
-  unattached as `BPF_PROG_TYPE_SYSCALL` (the PROOF 7 law), one
-  TEST_RUN per synthetic press, the record read through a persistent
-  mmap consumer (mapped once, stamped before the position advance),
-  gated on zero negative deltas, the monotonic stamp law, the exact
-  press tuple, and the STATS_TOTAL witness moving by exactly the run
-  count — the e2e micro-VM guest runs both legs beside PROOF 7 and
-  PROOF 9 (`scripts/ci/supermassive-init.sh`). The shared law file
-  rides the proofs package's `#[path]` include, its unit tests on the
-  standing proofs lane. No CLI surface moved, no product source
-  changed.
 
 ## [v80.5.8] — 2026-11-27
 

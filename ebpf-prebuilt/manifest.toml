@@ -19,15 +19,15 @@
 # bytes a registry-install build embeds.
 
 schema = 2
-generated = "2026-12-15T10:23:46Z"
+generated = "2026-12-15T16:59:28Z"
 toolchain = "nightly-2026-09-18"
 bpf_linker = "0.11.1"
-ebpf_tree_blake3 = "5bf41377ee9318f8c2936bed20d2f08e5ee09d242aae1ab9cd6a60060ddd949e"
+ebpf_tree_blake3 = "23d4237cc0fe3d0c7d3b2ff6440d19abc325faffd8dfe6f4d69530b2129349b2"
 built_by = "rezky_nightky (oxyzenQ) <130107241+oxyzenQ@users.noreply.github.com>"
 
 [[object]]
 name = "zylaxion-tap"
-blake3 = "20bf2aafc3acaef37fb7d1b83b069f46ddde4d5c4d6543ab144ad021b2bd015a"
+blake3 = "1c05eca174d471a9b543ea6c2a558d9adf791db4d3d832c5ef6a4eb04c05dcfe"
 size = 3528
 
 [contract]
@@ -36,4 +36,4 @@ size = 3528
 # documented for the registry consumer; a chain change rewrites this
 # list in the same commit that changes the ebpf/ tree.
 attach_targets = ["fentry:input_event", "kprobe:input_event"]
-version = "80.6.4"
+version = "80.7.0"

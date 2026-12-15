@@ -63,6 +63,9 @@ mod notice;
 
 mod btfmatrix;
 mod delta;
+mod energy;
+mod energy_kernel;
+mod energy_userland;
 mod fft;
 mod foldproof;
 mod footprint;
@@ -80,6 +83,8 @@ mod rt;
 mod soak;
 mod stability;
 mod tapgolden;
+mod verifierfp;
+mod vfp_law;
 
 use engine::VoicePool;
 use profiles::{KeyTrigger, MechanicalClick, registry_all};
@@ -228,6 +233,59 @@ fn main() {
             .get(pos + 1)
             .unwrap_or_else(|| panic!("--latency-ledger needs the tap object path"));
         latency_kernel::run_kernel_ledger(object);
+        return;
+    }
+
+    // night-frontier-Z9, PROOF 11 (the userland legs): the energy
+    // ledger's parked and storm windows on the REAL production
+    // loop — idle watts, storm watts, and the marginal
+    // microjoules per keystroke (the render path's share), priced
+    // against the package counter where the host exposes one and
+    // carried by the CPU-time rows everywhere. The axis label
+    // (`tap-attached` / `tap-detached`) is the CALLER's statement:
+    // the e2e lane attaches the production tap around one run and
+    // detaches around the other. No root, no device required.
+    if args.iter().any(|a| a == "--energy-ledger") {
+        let label = args
+            .iter()
+            .position(|a| a == "--energy-label")
+            .and_then(|p| args.get(p + 1))
+            .map(String::as_str)
+            .unwrap_or("");
+        energy_userland::run_userland_energy(label);
+        return;
+    }
+
+    // night-frontier-Z9, PROOF 11 (the kernel leg): the tap's own
+    // marginal energy per execution — the production tap body
+    // through the PROOF 7 lane's parser and raw syscalls, a
+    // TEST_RUN storm with the events ring drained between windows
+    // (the production posture), the package counter sampled
+    // around the storm, and the STATS_TOTAL witness closing the
+    // gimmick door. Root; runs beside PROOF 7 in the e2e guest.
+    if let Some(pos) = args.iter().position(|a| a == "--energy-kernel") {
+        let object = args
+            .get(pos + 1)
+            .unwrap_or_else(|| panic!("--energy-kernel needs the tap object path"));
+        energy_kernel::run_kernel_energy(object);
+        return;
+    }
+
+    // night-frontier-Z9, PROOF 12: the verifier fingerprint — the
+    // per-kernel statistics of the tap's own verification,
+    // committed as data: the instruction count the verifier
+    // processed, the pass count it priced, the log size its words
+    // filled, the load duration — the raw summary tail printed
+    // verbatim beside the row. Recorded, never gated against a
+    // golden value: a kernel that changes the accounting changes
+    // the NEXT row, and the committed table shows the delta the
+    // day it happens (the LTS drift tripwire). Root; the e2e guest
+    // runs it on every booted kernel.
+    if let Some(pos) = args.iter().position(|a| a == "--verifier-fingerprint") {
+        let object = args
+            .get(pos + 1)
+            .unwrap_or_else(|| panic!("--verifier-fingerprint needs the tap object path"));
+        verifierfp::run_verifier_fingerprint(object);
         return;
     }
 

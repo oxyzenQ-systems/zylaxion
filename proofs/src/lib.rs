@@ -43,6 +43,26 @@ mod clock_core;
 #[path = "../../scripts/audit/harness/src/latency.rs"]
 mod latency_laws;
 
+// night-frontier-Z9: the energy ledger's shared law file — the
+// powercap discovery, the wrap-aware accumulation, the power and
+// marginal-per-press laws, and the tier labels that ride every row
+// (rapl / synthetic / provenance — the anti-gimmick gate). Crate-
+// path-free and std-only (the sysfs reads are plain std::fs, the
+// monotonic clock lives in the harness's ringdrain lane, which
+// rides libc), so the include law holds and the file's own
+// #[cfg(test)] unit tests run on this package's standing cargo test
+// lane beside the property instruments.
+#[path = "../../scripts/audit/harness/src/energy.rs"]
+mod energy_laws;
+
+// night-frontier-Z9: the verifier fingerprint's law file — the
+// summary parse (both published verifier shapes, the named absence
+// on a never-seen one) and the 5.15 floor classification the
+// fingerprint lane rides. std-only like the energy laws, so the
+// include law holds and the unit tests run on the standing lane.
+#[path = "../../scripts/audit/harness/src/vfp_law.rs"]
+mod vfp_laws;
+
 // ── The instrument (cfg-gated; see the module doc).
 
 #[cfg(test)]

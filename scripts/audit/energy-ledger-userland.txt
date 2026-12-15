@@ -1,0 +1,38 @@
+# night-frontier-Z9, PROOF 11: the energy ledger's committed local runs.
+# The sandbox run (kernel 5.10.134-013.15.kangaroo.al8.x86_64, no /sys/class/powercap — the
+# provenance tier's honest note) and the synthetic-counter tier's
+# plumbing proof (the fixture driver increments a powercap-shaped
+# tree by exactly 250 uJ every ~50 ms; every row below is
+# re-derivable by hand: parked 11000 uJ = 44 x 250, storm 20000 uJ
+# = 80 x 250, the marginal lands below the noise floor because the
+# fixture's cadence is constant — the instrument says so instead of
+# inventing a joule). The CPU-time rows are REAL measurements on
+# both runs (the everywhere-real instrument). The RAPL-tier rows
+# land from the e2e micro-VM guest lane and any host that exposes
+# /sys/class/powercap (scripts/audit/zactrix-energy.sh).
+
+=== run 1: the provenance tier (no package counter on this host) ===
+Z9 ENERGY TIER: provenance (0 domain(s) under /sys/class/powercap — the tier rides every row below)
+Z9 ENERGY SINK: the audio device refused (failed to query default stream config: The requested audio device is not available. It may have been disconnected.) — the null sink carries this run (storm frames still ride the real render path, no DAC)
+Z9 ENERGY: preset=technical axis=tap-detached parked=2000ms storm=4000ms spacing=4ms
+Z9 ENERGY [tier=provenance] PARKED: domain=absent e=0uJ over=2001ms p=0mW axis=tap-detached
+Z9 ENERGY [tier=provenance] STORM: domain=absent e=0uJ over=4003ms p=0mW axis=tap-detached
+Z9 ENERGY [tier=provenance] MARGINAL: below the counter's noise floor over 981 presses axis=tap-detached (the storm added no measurable energy — named, never invented)
+Z9 ENERGY CPU PARKED: 0 us over 2001 ms of wall (0.0% of one core)
+Z9 ENERGY CPU STORM: 190000 us over 4003 ms of wall (4.7% of one core)
+Z9 ENERGY CPU MARGINAL: 193 us/press over 981 presses (the render path's CPU share, both threads — the everywhere-real instrument)
+Z9 ENERGY VERDICT: PASS
+MASS-RESULT: PROOF 11 energy ledger (userland legs, tier provenance) — PASS
+
+=== run 2: the synthetic-counter tier (the plumbing proof, labeled) ===
+Z9 ENERGY TIER: synthetic (1 domain(s) under /tmp/z9-fixture — the tier rides every row below)
+Z9 ENERGY SINK: the audio device refused (failed to query default stream config: The requested audio device is not available. It may have been disconnected.) — the null sink carries this run (storm frames still ride the real render path, no DAC)
+Z9 ENERGY: preset=technical axis=synthetic-plumbing-proof parked=2000ms storm=4000ms spacing=4ms
+Z9 ENERGY [tier=synthetic] PARKED: domain=intel-rapl:0 e=11000uJ over=2002ms p=5mW axis=synthetic-plumbing-proof
+Z9 ENERGY [tier=synthetic] STORM: domain=intel-rapl:0 e=20000uJ over=4003ms p=4mW axis=synthetic-plumbing-proof
+Z9 ENERGY [tier=synthetic] MARGINAL: below the counter's noise floor over 981 presses axis=synthetic-plumbing-proof (the storm added no measurable energy — named, never invented)
+Z9 ENERGY CPU PARKED: 0 us over 2002 ms of wall (0.0% of one core)
+Z9 ENERGY CPU STORM: 200000 us over 4003 ms of wall (5.0% of one core)
+Z9 ENERGY CPU MARGINAL: 203 us/press over 981 presses (the render path's CPU share, both threads — the everywhere-real instrument)
+Z9 ENERGY VERDICT: PASS
+MASS-RESULT: PROOF 11 energy ledger (userland legs, tier synthetic) — PASS

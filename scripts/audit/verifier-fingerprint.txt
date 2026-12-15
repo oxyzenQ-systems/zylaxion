@@ -1,0 +1,39 @@
+# night-frontier-Z9, PROOF 12: the verifier fingerprint table — the
+# LTS drift tripwire, committed as data.
+#
+# What each row is: WHAT the kernel's verifier DID to the production
+# tap object on one booted kernel — the instruction count it
+# processed, the pass count its state walk priced, the log size its
+# words filled, the load duration, and the raw summary tail verbatim
+# (the "TAIL" rows ride the fingerprint row they belong to). The
+# kernel matrix (docs/INNOVATIONS.md entry 39) proves the tap's
+# CONTRACT resolves on the pinned LTS BTF snapshots and PROOF 7
+# proves the body loads; this table records the verifier's own
+# accounting per kernel so a future kernel that changes it (insns,
+# passes, the summary's shape itself) shows the delta in the NEXT
+# row the day it happens.
+#
+# The grammar (grep-stable; the e2e guest lane prints it inside every
+# kernel it boots, scripts/ci/supermassive-init.sh, PROOF 12):
+#
+#   Z9 VERIFIER-FP [kernel=<release>] object=zylaxion-tap.o \
+#     insns_object=<object insns> object_bytes=<file bytes> \
+#     verified=<verifier-processed insns> passes=<from-to | \
+#     max-states-format | absent> log_bytes=<filled bytes> \
+#     load_us=<load duration>
+#   Z9 VERIFIER-FP TAIL: <the verifier's own closing words, verbatim>
+#
+# Classification law: a kernel at or above the 5.15 floor that
+# refuses the load prints the refusal row and the lane goes red —
+# the tripwire firing (the tap no longer verifies there). Below the
+# floor (no BPF_PROG_TYPE_SYSCALL) and privilege-shaped refusals
+# print their classified rows and stay skips, never fakes. The row
+# is recorded, never gated against a golden value.
+#
+# The rows below land from the e2e micro-VM guest lane (the 5.15
+# floor, the 6.1 / 6.6 / 6.8 LTS-span witnesses, and the below-floor
+# refusal leg), the same lane PROOF 7's measurements ride; a host
+# with root can add its own row through
+# scripts/audit/zactrix-energy.sh --fingerprint.
+#
+# ── the table (one row per booted kernel, newest first) ──

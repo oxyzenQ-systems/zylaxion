@@ -1345,15 +1345,106 @@ in the e2e micro-VM guest beside PROOF 7 and PROOF 9
 source changed, the freeze untouched — the measurement is the
 deliverable.
 
+**59. The energy ledger — the ENERGY axis, priced in joules
+(night-frontier-Z9).** Entry 50 proved the cores REST through a
+silent session and PROOF 7 priced the tap's cost in NANOSECONDS;
+neither priced the physical consequence in JOULES. This ledger does,
+in the two regimes the residency witness named (parked vs storm)
+and on the two axes the deployment owns (the tap attached vs
+detached): the userland legs drive the REAL production loop
+through the same crossbeam channel the kernel bridge feeds — one
+synthetic press every 4 ms through the storm — and bracket the
+windows with the package energy counter the kernel exposes through
+`/sys/class/powercap` (RAPL, x86-64), the counter's WRAP priced
+honestly (`max_energy_range_uj`, one wrap per poll interval — the
+wrap law is unit-pinned by the proofs include). The rows: idle
+watts, storm watts, and the MARGINAL microjoules per keystroke (the
+storm's energy minus the ambient priced over the same duration,
+per press — the render path's share), with the parked-frames-zero
+witness gating the Z4 park law (a parked loop accepts zero frames
+or the lane refuses to certify). The attached-vs-detached axis is
+the CALLER's statement — the e2e lane attaches the production tap
+around one run and detaches around the other, so the idle delta is
+a deployment fact, never a harness guess; and the honest tier
+boundary is stated on the row: the synthetic userland storm does
+not cross the kernel input path, so an attached tap fires zero
+times during it — the tap's own share belongs to the kernel leg,
+which drives the production body through the PROOF 7 lane
+(`BPF_PROG_TYPE_SYSCALL`, the ring drained between windows — the
+production posture) as a TEST_RUN storm and prices the marginal
+microjoules per EXECUTION, the STATS_TOTAL witness moving by
+exactly the storm count. No software audio tool publishes the
+energy cost per keystroke — decomposed kernel/userland, tiered,
+witnessed — and this is a direct deepening of entry 50, not a
+feature. The anti-gimmick gate is the TIER LAW: every row names
+its tier — `rapl` (the physical counter), `synthetic` (a fixture
+tree through the same plumbing via `ZYLAXION_POWERCAP_SYSFS`,
+labeled, never physics), `provenance` (no counter on this host —
+KVM does not surface the package counter, so the e2e guests read
+the honest note while the everywhere-real CPU-time rows still
+measure: 0 us of CPU over a 2 s parked window, 193 us/press over
+the committed storm run). The committed evidence:
+`scripts/audit/energy-ledger-userland.txt` (the sandbox runs — the
+provenance tier beside the real CPU rows, and the synthetic tier's
+plumbing proof, every number re-derivable by hand: 11000 uJ = 44
+poll beats x 250 uJ, the marginal honestly below the noise floor
+because the fixture's cadence is constant). Files of truth:
+`scripts/audit/harness/src/energy.rs` (the shared law — discovery,
+the wrap accumulator, the power and marginal laws, the tier law;
+std-only, riding the proofs package's `#[path]` include, its unit
+tests on the standing lane), `energy_userland.rs` (the parked and
+storm windows), `energy_kernel.rs` (the TEST_RUN storm leg),
+`scripts/audit/zactrix-energy.sh` (the host wrapper), and the
+guest wiring in `scripts/ci/supermassive-init.sh` (PROOF 11). No
+CLI surface moved, no product source changed, the freeze untouched
+— the measurement is the deliverable.
+
+**60. The verifier fingerprint table — the LTS drift tripwire,
+committed as data (night-frontier-Z9).** The kernel matrix (entry
+39) proves the tap's CONTRACT resolves on the pinned LTS BTF
+snapshots; PROOF 7 proves the body loads and measures its cost.
+Neither commits WHAT THE VERIFIER DID on each kernel: the
+instruction count it processed, the pass count its state walk
+priced, the log size its words filled. PROOF 12 records exactly
+that, per booted kernel, in the e2e guest lane: the production tap
+object through the loader's own parser and relocation order,
+loaded with `log_level=1` so the kernel's verifier publishes its
+own summary, the summary parsed (BOTH published shapes — the
+`from A to B` passes line the 5.15-era kernels print and the newer
+`max_states_per_bb` summary, with a named absence on a never-seen
+shape, never a hidden parse failure) and the raw tail committed
+verbatim beside the row
+(`scripts/audit/verifier-fingerprint.txt` — the table; the rows
+land from the guest lane on every kernel it boots: the 5.15 floor,
+the 6.1 / 6.6 / 6.8 LTS-span witnesses, and the below-floor
+refusal leg's classification row). The tripwire law: the row is
+RECORDED, never gated against a golden value — a kernel 6.x+ that
+changes the accounting changes the NEXT row, and the table shows
+the delta the day it happens; the lane fails only when a kernel at
+or above the 5.15 floor refuses the load outright (the verifier
+said NO — the LTS contract moved), while below-floor and
+privilege-shaped refusals print their classified rows and stay
+skips, never fakes. The parse and floor-classification laws are
+pure std and ride the proofs package's `#[path]` include
+(`vfp_law.rs`) so their unit tests run on the standing lane — a
+law the proofs verify is a law the tripwire rides. Files of truth:
+`scripts/audit/harness/src/verifierfp.rs` (the lane),
+`vfp_law.rs` (the parse and classification laws),
+`scripts/audit/verifier-fingerprint.txt` (the committed table),
+and the guest wiring in `scripts/ci/supermassive-init.sh` (PROOF
+12). Zero product source changed, zero risk to the freeze — the
+record is the deliverable.
+
 ## The test tree that pins the ledger
 
 The ledger is not honored by prose alone: 41 test files carrying 345
 test functions pin the entries above, wired into the crate through
 `#[path]` modules (the sampled tier rides its own detached package
-beside this tree, per entry 56, and entry 58's latency laws ride the
-same package's `#[path]` include — the shared law file's unit tests
-run on the standing proofs lane). The family map, so an auditor can
-walk it in one pass:
+beside this tree, per entry 56, and the Z8/Z9 shared law files —
+entry 58's latency laws, entry 59's energy laws, entry 60's
+verifier-fingerprint laws — ride the same package's `#[path]`
+includes, their unit tests running on the standing proofs lane). The
+family map, so an auditor can walk it in one pass:
 
 - `test/profiles/` (mechanical, profiles, registry,
   curve_anchor) — the Zactrix
@@ -1434,11 +1525,25 @@ battery); the sampled tier of entry 56 verifies with
 `cargo test --locked --manifest-path proofs/Cargo.toml` (the
 detached package, the same command the proofs lane rides, seconds of
 wall) — and entry 58's latency laws verify on the same lane (the
-`latency_laws` include), while the two ledger legs themselves verify
+`latency_laws` include), as do entry 59's energy laws (the
+`energy_laws` include: the wrap law, the watts and marginal laws,
+the tier law, the domain-discovery law) and entry 60's
+verifier-fingerprint laws (the `vfp_laws` include: the two
+published summary shapes, the 5.15 floor classification, the
+filled-length law), while the two ledger legs themselves verify
 with `scripts/audit/zactrix-latency.sh`: the userland leg everywhere
 (the stub tier is honest when no device exists), the kernel leg on
 the e2e micro-VM guest beside PROOF 7 and PROOF 9, the committed
-stub-tier run riding `scripts/audit/latency-ledger-userland.txt`; the
+stub-tier run riding `scripts/audit/latency-ledger-userland.txt`;
+the ENERGY axis of entry 59 verifies with
+`scripts/audit/zactrix-energy.sh` — the userland legs everywhere
+(the tier on every row, the CPU-time rows real on any host), the
+kernel leg and the verifier fingerprint of entry 60 on the e2e
+micro-VM guest (PROOF 11 and PROOF 12, the per-kernel rows landing
+in `scripts/audit/verifier-fingerprint.txt`) or any host with root
+through the same wrapper (`--fingerprint` prints this kernel's row);
+the committed sandbox runs ride
+`scripts/audit/energy-ledger-userland.txt`; the
 include law itself is load-bearing twice — the lane and
 the fuzz workspace compile the same `src/engine/gain.rs` and
 `src/info/clock.rs` bytes the binary ships, so a drift breaks a

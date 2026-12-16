@@ -1,7 +1,11 @@
+<!--
+  SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+  SPDX-License-Identifier: AGPL-3.0-only OR Commercial
+-->
 zylaxion
-Copyright (C) 2026 rezky_nightky (oxyzenQ)
+Copyright (C) 2025-2026 rezky_nightky (oxyzenQ)
 
-This software is licensed under AGPL-3.0-only.
+This software is dual-licensed: AGPL-3.0-only OR Commercial.
 See the LICENSE file in the repository root for the full text.
 A Commercial License is available for proprietary/commercial use —
 see COMMERCIAL_LICENSE.md for tiers and payment.
@@ -10,7 +14,7 @@ The "zylaxion" name, logo, and associated branding assets are trademarks
 of rezky_nightky (oxyzenQ) and are NOT covered by the AGPL.
 See TRADEMARK.md for usage terms.
 
-Forking policy (summary — see TRADEMARK.md for full text):
+Forking policy (summary — see TRADEMARK.md §2.3 and §3.1 for full text):
 - Contribution forks (PRs back to upstream): allowed without permission.
   Keep the zylaxion name/branding unchanged.
 - Non-contribution forks (rebrand, relaunch, derivative product): require
@@ -20,4 +24,16 @@ The acoustic presets shipped in the repository (the profiles module's
 tuning tables and any preset packs under assets/) are distributed under
 the same AGPL-3.0-only terms as the binary that plays them.
 
+The eBPF object embedded in zylaxion binaries is built from this
+repository's ebpf/ tree (pure Rust, aya) and is distributed under the
+same AGPL-3.0-only terms as the binary that carries it. The release
+lanes — source builds, the crates.io registry lane, and GitHub Release
+binaries — ship the pinned object bytes by construction (see
+docs/VERIFY_RELEASE.md).
+
 Repository: https://github.com/oxyzenQ-systems/zylaxion
+
+Notice revision: 1.0 (2026-12-16) — versioned alongside the trademark
+policy (the zelynic night-master-hardening-1 F8 shape); the version in
+force for a given use is the version published at the time of that
+use. Earlier unversioned state is recorded in git history.

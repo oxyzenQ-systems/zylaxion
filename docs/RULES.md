@@ -204,10 +204,24 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   GitHub's native path filter) is gone (night-badas-6, the zelynic
   NIGHT-improve-13 lineage) and stays gone — unfiltered needs no
   detector at all.
+- **CLA/DCO acceptance gate (night-master-hardening-1):** `Dragon
+  Guard - CLA/DCO Gate` (cla-dco.yml, PR-triggered, read-only) holds
+  the legal foundation the dual-license offer stands on: every pull
+  request carries ONE of the two CLA.md section 6 acceptance options
+  — a `Signed-off-by:` line on every commit (DCO style), or the
+  author's own "I have read the CLA and I agree" comment — verified
+  by `scripts/ci/cla-dco-gate.sh`, whose verdict function runs over
+  an 11-case fixture matrix (`--self-test`) on every gate-keepers
+  wholesale run and inside the PR lane itself. Exemptions by design:
+  the owner's own PRs, bot-authored PRs, and the owner-granted
+  `cla-exempt` label. Before this lane the acceptance was verified
+  by nothing — a chain-of-title hole for the commercial relicensing
+  of contributed code.
 - **Gate-keepers CI (night-badas-5):** `Dragon Guard - Gate-keepers`
   (gate-keepers.yml) runs on EVERY push and PR, UNFILTERED — the
   wholesale non-code gates (permissions, headers, LOC caps, language,
-  emoji, actions pins, release parity, name-case) plus the workflow
+  emoji, actions pins, release parity, name-case, README price echo)
+  plus the workflow
   lint quad (actionlint, yamllint, codespell) can never be skipped by
   a docs-only change, the exact class of commit they police. Zero
   build minutes: bash, git, python3 and four pinned lint tools.

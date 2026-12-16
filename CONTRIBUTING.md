@@ -18,7 +18,14 @@ There is no separate document to sign: the DCO-style `Signed-off-by:`
 line is the acceptance. Sign every commit with `git commit -s` (the
 flag appends the line from your configured git identity), or comment
 `I have read the CLA and I agree` on the pull request. The full terms
-and the acceptance options live in [CLA.md](CLA.md).
+and the acceptance options live in [CLA.md](CLA.md). A CI gate
+(night-master-hardening-1, `.github/workflows/cla-dco.yml`) enforces
+the acceptance on every pull request: commits without the sign-off
+line and without the author's agreeing comment are marked failing
+until one of the two options is added. Bot-authored pull requests,
+the owner's own pull requests, and the `cla-exempt` label are the
+exemption lanes (the first two by design, the label granted
+deliberately).
 
 ## Prerequisites
 

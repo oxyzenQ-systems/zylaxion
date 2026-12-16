@@ -115,6 +115,12 @@
 #       build probe, proptest for the detached proofs instrument);
 #       deny.toml's name bans carry the root resolve, this seat
 #       carries the detached workspaces cargo-deny never sees)
+#   18. README price echo (night-master-hardening-1 —
+#       scripts/gates/check-readme-prices.sh: the tier matrix in
+#       COMMERCIAL_LICENSE.md is the one home for every price
+#       figure; a zylaxion tier figure re-echoed into README.md
+#       reds the push - current and retired figures alike, the
+#       zelynic F4 shape ported)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -372,6 +378,14 @@ fi
 #        finding, fail-closed on ambiguous lock edges).
 run_section 17 "Dependency bans" \
         bash scripts/gates/check-dep-bans.sh
+
+# ── 18. README price echo (night-master-hardening-1: the one-home law) ──
+#        The tier figures live in COMMERCIAL_LICENSE.md and nowhere
+#        else; a figure re-echoed into the README is drift the next
+#        price move would leave stale, so this seat reds it on the
+#        spot (the zelynic F4 shape ported).
+run_section 18 "README price echo" \
+        bash scripts/gates/check-readme-prices.sh
 
 # ── Verdict ─────────────────────────────────────────────────────────────
 echo ""

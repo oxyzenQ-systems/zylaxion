@@ -49,20 +49,42 @@ Your Contribution is provided **"as is"**, without any warranty,
 express or implied, including but not limited to warranties of
 merchantability or fitness for a particular purpose.
 
-## 5. Acceptance
+## 5. Notification
 
-There is no separate document to sign. Acceptance is automatic and
-verifiable by any of:
+If you become aware of any fact or circumstance that would make these
+representations inaccurate, you agree to notify the Owner promptly at
+[oxyzenQ@proton.me](mailto:oxyzenQ@proton.me).
 
-- The DCO-style `Signed-off-by:` line on your commit
-  (`git commit -s` appends it from your configured git identity).
-- A comment on the pull request stating: "I have read the CLA and I
-  agree."
+## 6. Acceptance
 
-The `Signed-off-by:` route is preferred — it is machine-checkable and
-rides the commit forever.
+You accept these terms by either of the following, whichever you use:
 
-## 6. Contribution Discipline
+- Submitting a pull request whose commits carry a `Signed-off-by:`
+  line (DCO-style), produced by `git commit -s` — the flag appends the
+  line from your configured git identity, for example:
+
+  ```text
+  Signed-off-by: Your Name <you@example.com>
+  ```
+
+- Commenting `I have read the CLA and I agree` on your pull request.
+
+The sign-off certifies that the Contribution was authored by you (or
+prepared under your direction) and that you have the right to submit
+it under this CLA — the same standard the Linux kernel, Docker, and
+Git itself run on.
+
+A CI gate enforces this acceptance on every pull request
+(`.github/workflows/cla-dco.yml`, night-master-hardening-1): a pull
+request whose commits lack the `Signed-off-by:` line and which
+carries no agreeing comment from its author is marked failing until
+one of the two options is added. Bot-authored pull requests and the
+owner's own pull requests are exempt (a bot cannot accept legal
+terms; the licensor holds every right already), and the `cla-exempt`
+label is the owner-granted exemption lane for the rare human pull
+request that needs it.
+
+## 7. Contribution Discipline
 
 Contributions land through the same gates the Owner's own work does:
 

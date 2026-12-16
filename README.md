@@ -746,10 +746,15 @@ Support is optional. The project remains open-source.
 - This project is **NOT for sale**. Unauthorized rebranding, relicensing,
   or source-code theft is strictly prohibited.
 
-**Forking policy** (full text in [TRADEMARK.md §4](TRADEMARK.md)):
-forks of zylaxion MUST use a different project name, MUST use
-different branding, MUST preserve the AGPL-3.0-only license, and MUST
-clearly state the fork is derived from zylaxion but is NOT endorsed by
+**Forking policy** (full text in
+[TRADEMARK.md §2.3 and §3.1](TRADEMARK.md)):
+**contribution forks** (bug fixes, features, PRs back to upstream)
+are allowed without permission and may keep the zylaxion name and
+branding unchanged; **non-contribution forks** (rebrand, relaunch,
+derivative product) require owner discussion first and MUST use a
+different project name, different branding, and MUST preserve the
+AGPL-3.0-only license, clearly stating the fork is derived from
+zylaxion but is NOT zylaxion and is NOT endorsed by
 rezky_nightky (oxyzenQ).
 
 ## What You're Actually Licensing
@@ -807,38 +812,49 @@ theft.** The honest paths are exactly two: comply with AGPL-3.0-only
 (free, first-class, not a trial), or buy the tier your revenue
 honestly matches.
 
-The tiers, mirrored verbatim from
-[COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) section 3 — the
-canonical home, that copy wins (night-dragon-maintenance-X1, owner
-call: the pricing display table also lives here):
+The tier ladder — Personal (free, the AGPL door), Professional,
+Business, Enterprise Internal, and OEM / Redistribution — is owned by
+the license document: the authoritative tier matrix, every price and
+every term, lives in [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)
+section 3 and nowhere else (the one-home law,
+night-master-hardening-1): one home, never a drifted copy.
+Enterprise Internal covers unlimited internal use; OEM /
+Redistribution carries the embedding and reselling rights a shipped
+product needs, on the annual or the perpetual + maintenance path.
 
-| Tier                 | Price                                                           | Target                                                                   |
-| -------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Personal             | Free (AGPL-3.0)                                                  | Hobby, personal, non-commercial, open-source contributions               |
-| Professional         | $1,899/year                                                     | Solo devs, freelancers, revenue under $100K/year                         |
-| Business             | $2,199/year                                                     | SMB, revenue $100K–$10M/year                                             |
-| Enterprise Internal  | $19,999/year                                                    | Enterprise >$10M/year, internal use only, NO redistribution              |
-| OEM / Redistribution | $79,999/year OR $129,999 one-time + $25,999.80/year maintenance | Embedding or reselling in a shipped product; redistribution rights       |
-
-Payment is arranged directly with the owner — write to
+Full terms, payment instructions, the two OEM paths (annual vs
+perpetual), and the grandfathering clause live in
+[COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md). Payment is arranged
+directly with the owner — write to
 [oxyzenQ@proton.me](mailto:oxyzenQ@proton.me) and receive the private,
 owner-verified arrangement; no public payment addresses exist in this
 repository (see [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) section
-7 and the support policy above). A price move refreshes this table and
-its canonical twin in the same commit — the sync rule that keeps the
-mirror honest. Licensing contact:
+7 and the support policy above). Licensing contact:
 [oxyzenQ@proton.me](mailto:oxyzenQ@proton.me).
 
-**Why $1,899, not $99.** zylaxion's entry paid tier starts at $1,899
-(Professional), not $99. This is a serious LTS project: it ships
-dated audit documents, formal declarations, and claims verifiable
-from the tree, and that burden is paid every night. The commercial
-buyer is a professional whose infrastructure value pays off the
-license in one shift. The $99 Individual tier was retired in this
-revision; any Individual-tier customer who bought before this
-revision is grandfathered at $99 for the term they bought. Full
-reasoning and the market calibration live in
-[COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
+**Why Professional, not an entry-tier price.** zylaxion's entry paid tier is
+Professional — priced for its buyer class, not for hobbyists. This is
+a serious LTS project: it ships dated audit documents, formal
+declarations, and claims verifiable from the tree, and that burden is
+paid every release. The commercial buyer is a professional whose
+infrastructure value pays off the license in one shift. The
+Individual tier was retired in the revision that priced
+zylaxion's claims as architecture; its buyers keep the terms they
+bought, for the term they bought. Full reasoning, the market
+calibration, and every price figure live in
+[COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md) — the tier matrix is
+the one home for the numbers, and a wholesale gate row
+(check-readme-prices.sh) holds this page to the story and the
+pointer, never the figures.
+
+**Unauthorized use is theft.** Taking this code — stealing it,
+forking it illegally, stripping the license, or building a
+closed-source commercial product on it — without first contacting
+the owner (rezky_nightky / oxyzenQ) and paying the license is theft —
+not a gray area. The honest paths are exactly two: comply with
+AGPL-3.0-only (free, first-class, not a trial), or buy the tier your
+revenue honestly matches. There is no third path that leaves you
+clean.
 
 ## License
 

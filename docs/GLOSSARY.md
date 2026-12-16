@@ -23,11 +23,12 @@ drifts between docs is a bug.
 - **Dragon Guard** — the CI workflow family name (ci, maintenance,
   supermassive, supermassive e2e, release, reproducible,
   rates-parity-arm64, miri, audit, fuzz, gate-keepers, crates-io,
-  kani, codeql, proofs, pr-hygiene, resource-contract). One
-  family, one grep surface.
+  kani, codeql, proofs, pr-hygiene, resource-contract, cla-dco).
+  One family, one grep surface.
 - **gate-keepers** — `scripts/gate-keepers.sh`, the orchestrator of
   the hard gates (permissions, headers, LOC caps, language, emoji,
-  pins health, release parity). Every warning is a failure.
+  pins health, release parity, README price echo). Every warning is
+  a failure.
 - **the 600-line law** — every tracked `.rs` file stays under 600
   lines (`scripts/gates/check-loc.sh`). Over the cap means split the
   file — a pure move into modules, gates green in between.

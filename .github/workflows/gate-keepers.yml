@@ -7,7 +7,8 @@
 # night-badas-5 (the zelynic gate-keepers.yml lineage, NIGHT-improve-13
 # doctrine): the non-code gates — permissions, SPDX headers, the LOC
 # caps, language discipline, the emoji sweep, the actions pins health,
-# release parity, the name-case rule, the evidence hash lanes, plus
+# release parity, the name-case rule, the evidence hash lanes, the
+# README price-echo law (night-master-hardening-1), plus
 # the workflow lint quad —
 # run on EVERY push and pull request, UNFILTERED. Since
 # night-dragon-maintenance-2 the whole estate carries that posture
@@ -103,7 +104,7 @@ jobs:
             codespell --skip './.git,./target,./assets,./dist,./node_modules' .
           fi
 
-      # The wholesale run: all sixteen sections in one shot — exit code 0
+      # The wholesale run: all seventeen sections in one shot — exit code 0
       # or the push is blocked. bash + git + python3 + the pinned b3sum
       # only; every gate script it drives lives under scripts/gates/.
       #
@@ -123,3 +124,12 @@ jobs:
         run: bash scripts/gate-keepers.sh
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # night-master-hardening-1: the CLA/DCO gate proves itself on
+      # every wholesale run — the same 11-case fixture matrix the
+      # pull_request lane drives in .github/workflows/cla-dco.yml,
+      # rootless, no token needed. A verdict function that is never
+      # exercised is a gate that can go vacuous silently; this seat
+      # keeps the matrix green on every push to every ref.
+      - name: CLA/DCO gate self-test (the verdict matrix)
+        run: bash scripts/ci/cla-dco-gate.sh --self-test

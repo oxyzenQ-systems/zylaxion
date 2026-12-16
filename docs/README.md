@@ -83,6 +83,14 @@ energy header's tier promise, the LTS shelf list completed with
 PROOF 8/10/11/12, entry 56's suite count re-scoped to the stable
 included-core truth, and every refused sweep finding recorded with
 its reason.
+[audit-night-depth-cleanup-Z-2-reverify.md](audit-night-depth-cleanup-Z-2-reverify.md)
+— the re-verification of that pass at the new HEAD (2026-12-16,
+post-hardening-1 and post-infra-1): the countable shelf re-proven
+(345 tests, 41 files, 24 presets, 60 contiguous ledger entries),
+the marker and path-existence sweeps clean with every hit
+classified as a documented residual, and the two new lanes' doc
+coverage completed (the README gate-suite row and the
+section-count single-home verified).
 
 ### ...license zylaxion commercially
 

@@ -250,10 +250,16 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   finding nothing in the requirement set can reach fails the run —
   call the owner);
   `pr-hygiene.yml` keeps the daily 03:30 UTC expiry sweep
-  (night-independent-8) that closes an un-blessed weekly
+  (night-independent-8, keep-signals and the branch sweep added by
+  night-master-infra-1) that closes an un-blessed weekly
   chore/deps-YYYY-MM-DD pull request past its 24h window with a
-  comment naming the law and deletes its branch — the queue a
-  sleeping owner leaves behind self-cleans day-by-day; and
+  comment naming the law and deletes its branch — a pull request
+  carrying an approving review, a draft, or the pr-keep label is
+  never expired (the window judges inaction, never the intent to
+  keep), and a lane branch no open pull request claims is swept
+  under the open-pull and 90-minute tip-age guards (no lane branch
+  lingers forever) — the queue a sleeping owner leaves behind
+  self-cleans day-by-day; and
   `crates-io.yml` / `release.yml` wake on tags only.
 - **Every CI job runs under the fifteen-minute wall (night-fly-1):**
   no auto-triggered job may carry a `timeout-minutes` above 15 — a

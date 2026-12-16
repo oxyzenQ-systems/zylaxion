@@ -285,9 +285,11 @@ that never reports its own misses is the one that cannot be trusted.
   the wall with all nine pull_request workflows parked in
   action_required — the wall law re-proved fresh on this very
   arc — and the sweep, executed through the script's designed
-  owner seat with a zero-hour window (the exact bytes this commit
-  lands, sha256
-  e9aab1a24fe42ebad8d7229f89f8bbc37f9dd79d601089984ce53b086da15c90),
+  owner seat with a zero-hour window (the exact bytes that
+  commit landed, sha256
+  e9aab1a24fe42ebad8d7229f89f8bbc37f9dd79d601089984ce53b086da15c90,
+  superseded by the night-master-infra-1 rewrite that grew the
+  keep signals and the branch sweep),
   closed it at 08:53:59Z: the law's comment landed (08:53:58Z),
   the pull request closed un-merged, its branch deleted (the ref
   answers 404), the open queue back to zero, and the lane's own

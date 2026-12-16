@@ -352,11 +352,20 @@ re-opens fresh drift, and the open queue stays the live review
 queue. The sweep is zero-secret (the per-run GITHUB_TOKEN only,
 REST + curl + jq), honest-skips on an unreachable or unparsable
 queue, and its expiry clock is the pull request's own created_at —
-a UTC API fact, never the runner clock. The law proved live on
+a UTC API fact, never the runner clock. night-master-infra-1 grew
+the sweep two seats (the zelynic pr-expiry keep-signals law and
+the zejtron lane-janitor branch sweep): a pull request carrying
+an approving review, a draft, or the pr-keep label is never
+expired — the window judges the owner's inaction, never the
+intent to keep — and a lane branch no open pull request claims is
+swept under the open-pull and 90-minute tip-age guards. The law
+proved live on
 2026-12-12 (the CREDIBILITY ledger's dated entry): the dispatched
 weekly lane shipped pull request #13 behind the wall, and the
-sweep — the exact bytes this tree now carries (sha256
-e9aab1a24fe42ebad8d7229f89f8bbc37f9dd79d601089984ce53b086da15c90),
+sweep — the expiry pass as it stood at that date (sha256
+e9aab1a24fe42ebad8d7229f89f8bbc37f9dd79d601089984ce53b086da15c90,
+superseded by the infra-1 rewrite, sha256
+17e5c2850034a1cd8854cc9ff26a9a71e77e236b1d9e0298bb42858b5ad3a32e),
 the owner's seat, a zero-hour window — closed it with its branch
 inside two minutes; the merged workflow's scheduled arm owns the
 window from the next 03:30 UTC sweep. A second live proof landed

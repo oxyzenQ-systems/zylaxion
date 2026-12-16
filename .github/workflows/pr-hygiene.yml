@@ -13,6 +13,21 @@
 # Sunday lane re-opens fresh drift, so expiry costs nothing but
 # the stale entry.
 #
+# night-master-infra-1 (the zelynic pr-expiry keep-signals law and
+# the zejtron lane-janitor branch sweep, both riding this one
+# lane): the 24h window judges the owner's inaction, never the
+# owner's intent to keep - a pull request carrying an approving
+# review, a draft, or the pr-keep label is never expired, whatever
+# its age. And a lane branch no open pull request claims is debris
+# (a ship whose pull-request step died mid-flight, a refused
+# delete, the bot-merge auto-delete gap): the sweep's second pass
+# deletes it under two guards - the open-pull guard and the
+# tip-age guard (90 minutes, a ship may still be mid-flight) - so
+# no lane branch lingers forever. The verdict battery
+# (scripts/dev/test-pr-hygiene-verdicts.sh) proves the
+# classification logic - lane matrix, keep signals, fail-closed
+# clock, branch family - against fixtures, rootless.
+#
 # Zero-secret: the per-run GITHUB_TOKEN only, REST + curl + jq -
 # no gh, no PAT. The 03:30 UTC anchor sits after the Sunday
 # maintenance sweep (03:00 UTC) and before the weekly audit; on

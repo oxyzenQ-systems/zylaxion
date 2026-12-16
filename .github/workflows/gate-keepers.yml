@@ -104,7 +104,7 @@ jobs:
             codespell --skip './.git,./target,./assets,./dist,./node_modules' .
           fi
 
-      # The wholesale run: all seventeen sections in one shot — exit code 0
+      # The wholesale run: all nineteen sections in one shot — exit code 0
       # or the push is blocked. bash + git + python3 + the pinned b3sum
       # only; every gate script it drives lives under scripts/gates/.
       #

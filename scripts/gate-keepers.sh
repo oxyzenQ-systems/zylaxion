@@ -121,6 +121,12 @@
 #       figure; a zylaxion tier figure re-echoed into README.md
 #       reds the push - current and retired figures alike, the
 #       zelynic F4 shape ported)
+#   19. PR-hygiene verdict battery (night-master-infra-1 —
+#       scripts/dev/test-pr-hygiene-verdicts.sh: the sweep's
+#       classification logic proven against fixtures - the lane
+#       matrix, the keep signals (approved/draft/pr-keep), the
+#       fail-closed clock, the branch family - extracted verbatim
+#       from the shipped script, rootless, no network)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -386,6 +392,14 @@ run_section 17 "Dependency bans" \
 #        spot (the zelynic F4 shape ported).
 run_section 18 "README price echo" \
         bash scripts/gates/check-readme-prices.sh
+
+# ── 19. PR-hygiene verdict battery (night-master-infra-1: the sweep ──────
+#        proven, not trusted) — the classification jq and the keep_signal
+#        function extracted verbatim from the shipped sweep and driven
+#        over fixtures: the lane matrix, the keep signals, the
+#        fail-closed clock, the branch family. Rootless, no network.
+run_section 19 "PR-hygiene verdict battery" \
+        bash scripts/dev/test-pr-hygiene-verdicts.sh
 
 # ── Verdict ─────────────────────────────────────────────────────────────
 echo ""

@@ -162,7 +162,7 @@ echo "pr-hygiene (mode: ${MODE}, expiry: ${PR_HYGIENE_EXPIRY_HOURS:-$DEFAULT_EXP
 # its head ref name is the dated weekly namespace, it is not a draft
 # (the parking brake), and its age exceeds the window. created_at is
 # the PR's own UTC fact; "now" comes from date -u at classification
-# time (same sweep, one clock read). An unparseable created_at can
+# time (same sweep, one clock read). An unparsable created_at can
 # never prove a PR old, so the fromdate rides jq's try (a PR whose
 # age cannot be read is kept - never expire what cannot be proven
 # old, the zejtron fail-closed hygiene law).

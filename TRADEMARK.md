@@ -10,10 +10,16 @@ AGPL-3.0-only license that covers the source code.
 
 > **Policy version 1.0** (2026-12-16) — the first versioned revision
 > of this policy (the zelynic night-master-hardening-1 F8 shape).
-> Each revision carries its date and a change note here; the
+> Each revision carries a date and a change note here; the
 > repository's git history is the revision record, and the version in
 > force for a given use is the version published at the time of that
 > use. Earlier, unversioned revisions are recorded in git history.
+
+> **Policy version 1.1** (2026-12-17) — the signed-name origin record
+> now ships as [BRAND_ORIGIN.md](BRAND_ORIGIN.md) (the
+> night-masterclass-branding-1 session): creator, first documented
+> adoption (2026-06-16, the first commit's own `trademark.md`), and
+> the provenance evidence map. No permission rule changed.
 
 **Owner:** rezky_nightky (oxyzenQ)
 **Repository:** https://github.com/oxyzenQ-systems/zylaxion
@@ -40,6 +46,11 @@ intellectual property of **rezky_nightky (oxyzenQ)**. The source code
 is licensed under the GNU Affero General Public License v3 only
 (AGPL-3.0-only). The Marks are NOT covered by the AGPL and are
 reserved by the owner in full.
+
+The signed-name origin record for the brand — who created it, when
+it was first adopted (2026-06-16, the first commit's own
+`trademark.md`), and where the provenance evidence lives — is
+[BRAND_ORIGIN.md](BRAND_ORIGIN.md).
 
 The zylaxion logo was created through AI-assisted generation under
 the direct, original creative direction and specific prompting of the

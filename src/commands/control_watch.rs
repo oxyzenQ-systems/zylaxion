@@ -344,3 +344,7 @@ pub(crate) fn spawn(
         };
     Some(watcher)
 }
+
+#[cfg(test)]
+#[path = "../../test/commands/control_watch_tests.rs"]
+mod tests;

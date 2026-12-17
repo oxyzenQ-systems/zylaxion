@@ -151,6 +151,11 @@ digest-refresh ritual that reproduce the asset shapes and sidecars.
 [MASTER-ASSET-GOVERNANCE.md](MASTER-ASSET-GOVERNANCE.md) — the
 owner's permanent standard for the visual identity: the frozen master
 logo, the evidence system, and the gate that protects it.
+[BRAND_ORIGIN.md](../BRAND_ORIGIN.md) — the signed-name origin record
+for the zylaxion brand: creator, first documented adoption
+(2026-06-16, the first commit's own `trademark.md`), and the
+provenance evidence map, with the OpenTimestamps existence receipt
+riding beside it.
 [QA.md](../QA.md) — verified answers,
 one question one honest answer. [GLOSSARY.md](GLOSSARY.md) — the
 vocabulary. The historical audit evidence (`audit-v6.0.0*.md`,

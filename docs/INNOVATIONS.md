@@ -1453,8 +1453,12 @@ denominator — no rate, no window, no way to tell a fresh attach from
 a week-old one — and an independent review of the transcript named
 exactly that gap. The report now carries the anchor one `stat(2)`
 wide: the stats pin's mtime IS the attach instant (the attach lane
-cleans and replants the whole pin set, so the planted pin's
-modification time is when the current counters started), rendered as
+cleans and replants the whole pin set on the partial-set self-heal,
+so the planted pin's modification time is when the current counters
+started; a re-attach over a COMPLETE pin set returns early without
+touching the pins — the counters keep accumulating from the original
+attach, and so does the window, and there is no telemetry-reset verb
+anywhere in the tree that could desync the two), rendered as
 `telemetry window: since 2026-12-18T21:40Z (46m ago)` — a
 minute-precision UTC stamp from the info::clock lane's own Hinnant
 core (a new pure `iso_from_unix_secs_minutes` beside the millisecond

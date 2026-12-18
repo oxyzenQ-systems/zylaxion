@@ -449,6 +449,19 @@ always polling for config or input. What you see in `ps` is the
   `poll(2)` wakes in microseconds (kernel-timestamped, auditable
   with `bpftool map dump`) and re-reads the control map, which stays
   the only authority.
+- Who the watcher is, and how long it lives: it is the player's own
+  thread (`commands/control_watch.rs`, its own module so the player
+  stays under the no-mercy ledger) — the pid the status report
+  prints. Its lifetime is the player's (`on` arms it, `off` retires
+  it), deliberately NOT `tap_link`'s: the tap stays attached and the
+  pins stay planted while no player runs — the stale-pid shape the
+  status report names — and the next `on` re-arms a watcher over the
+  same pins. The notice ring and the relay program are pinned and
+  outlive both; a verb produces its record whether or not a watcher
+  is running (an undrained ring refuses or drops once full, and
+  verb-driven volume keeps that bounded), and no authority ever
+  lives in the watcher — the control map is the truth, the notice is
+  only the wake.
 - Its measured idle cost is ZERO timer wakeups: the /proc witness
   counts zero voluntary context switches on the parked render loop and
   the bridge over a silent window (`cargo run --release --example

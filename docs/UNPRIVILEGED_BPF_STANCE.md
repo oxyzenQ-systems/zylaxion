@@ -91,6 +91,22 @@ the kernel keeping room for exactly this consumer pattern. BPF tokens
 (6.8+) continue the same direction: delegated, grantable access —
 not a reopening of the old unprivileged creation lane.
 
+The pin estate's own permission layering, straight from the code
+(the 2026-12-18 review checkpoint): the pin directory is a plain
+`std::fs::create_dir` (0755 under the usual umask, listable, never
+chmod'd by any lane); the pin FILES' modes are never touched by the
+tree — the `BPF_OBJ_PIN` path carries no mode argument, so the mode
+is whatever the kernel assigned at pin time, and the hand-over
+(`std::os::unix::fs::chown`, `chain.rs`) changes OWNERSHIP to the
+invoking sudo user, never modes. The single relaxation the product
+ever performs is the mount front door's `o+x`
+(`relax_bpffs_traversal`, night-depth-hardening-gems-1): one bit on
+the mount root so a hand-over recipient's doctor can reach the
+failure marker, logged with its undo (`sudo chmod o-x /sys/fs/bpf`).
+The outer layer is test-enforced every push: the e2e journey sets a
+0700 mount and the doctor must refuse the walk. Nothing in the
+estate can manufacture a world-readable pin.
+
 **Verdict on the strategic worry: no pivot is warranted.** The
 deprecated surface is unprivileged CREATION, and zylaxion never
 touches it; the eBPF-only bet rides the privileged-load /

@@ -40,3 +40,4 @@ scripts/audit/out/
 # Python bytecode (the supermassive engine is source, never bytecode)
 __pycache__/
 *.pyc
+BRAND_ORIGIN.md.ots.bak

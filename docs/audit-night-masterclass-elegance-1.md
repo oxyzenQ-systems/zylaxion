@@ -149,10 +149,19 @@ completed success (the notice-drive lane, the latency kernel leg,
 PROOF 7). The kernel half of the ns domain is CI-proven at the
 audited commit; this session's push carries the same legs again.
 
-The full local `build.sh check-all` was also attempted and is
-environmentally blocked (the source-built eBPF lane needs the dated
-nightly pin and bpf-linker, which a no-LLVM sandbox cannot carry);
-CI runs the identical lanes green on every push.
+The full local `build.sh check-all` is not intrinsically blocked on
+this sandbox class: the dated nightly pin installs through rustup
+without sudo, bpf-linker ships a prebuilt static musl binary that
+needs no system LLVM, and the alsa-sys headers build from source
+into a user-owned prefix. A same-day session carried the full
+source-built eBPF lane on an identical sandbox and re-ran the pins
+on it — 3 passed, 0 failed, 1 ignored (the evidence lane green
+through the source-built binary's own `now_ns`: min=22 p50=24
+p90=25 over 200,000 reads, the same distribution as the C witness
+above); `check-all` finished green inside a two-minute cap on the
+warm tree, with cargo-audit and cargo-deny skipped locally
+(uninstalled) and covered by CI's green Security Audit lane. CI
+runs the identical lanes green on every push.
 
 ## Verdict
 

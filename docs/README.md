@@ -91,6 +91,16 @@ the marker and path-existence sweeps clean with every hit
 classified as a documented residual, and the two new lanes' doc
 coverage completed (the README gate-suite row and the
 section-count single-home verified).
+[audit-night-masterclass-elegance-1.md](audit-night-masterclass-elegance-1.md)
+— the nanosecond claim's independent re-verification at v80.7.2
+(2026-12-18): the one full-ns lane re-walked line by line, the
+epoch pairing confirmed against the upstream kernel source
+(`bpf_ktime_get_ns` = `ktime_get_mono_fast_ns`, the
+CLOCK_MONOTONIC timekeeper), five fresh instrument runs across two
+independent implementations resolving 21-25 ns deltas, the
+saturating_sub drain matched to the kernel's own documented
+fast-ns caveat, and the kernel half carried by the e2e guest legs
+green at the audited head.
 
 ### ...license zylaxion commercially
 

@@ -103,6 +103,14 @@ ever performs is the mount front door's `o+x`
 (`relax_bpffs_traversal`, night-depth-hardening-gems-1): one bit on
 the mount root so a hand-over recipient's doctor can reach the
 failure marker, logged with its undo (`sudo chmod o-x /sys/fs/bpf`).
+The undo is more than the log line: the relax's exact inverse
+(`restore_bpffs_traversal_at`) lives beside it and the loader tests
+pin the pair bit-for-bit over a throwaway directory — relax adds
+exactly the one o+x bit, restore puts back exactly the reported
+`old` — while the operator command stays the LIVE undo, because the
+relax must outlive the attach process and an automatic restore would
+need the `old` value persisted across processes (a state lane
+deliberately not added).
 The outer layer is test-enforced every push: the e2e journey sets a
 0700 mount and the doctor must refuse the walk. Nothing in the
 estate can manufacture a world-readable pin.

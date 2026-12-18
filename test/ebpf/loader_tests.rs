@@ -108,3 +108,81 @@ fn a_pristine_build_passes_the_anchor_gate() {
     // The name must be spelled correctly — the test tree's own law.
     assert!(super::orchestrate::anchor_gate().is_ok());
 }
+
+/// night-demo-refresh-2, the review checkpoint on the front-door relax:
+/// the undo the relax log line promises (`sudo chmod o-x`) is now real
+/// math in the tree — [`chain::restore_bpffs_traversal_at`] — and this
+/// pin exercises the pair as an EXACT inverse over a throwaway
+/// directory, not the live mount: relax adds exactly the one o+x bit
+/// (everything else preserved), restore puts back exactly the `old`
+/// the relax returned. A relax that could not be undone, or an undo
+/// that drifted one bit off, fails here before it can linger on a
+/// real machine.
+#[test]
+fn relax_and_restore_are_an_exact_inverse_pair() {
+    let dir = test_dir("zx-relax-restore-pair");
+    let path = dir.join("bpffs");
+    std::fs::create_dir(&path).expect("test bpffs dir");
+    set_mode(&path, 0o700);
+
+    let old = super::chain::relax_bpffs_traversal_at(path.to_str().unwrap())
+        .expect("relax the throwaway door");
+    assert_eq!(old, 0o700, "the relax reports the pre-relax bits");
+    assert_eq!(mode_of(&path), 0o701, "exactly the o+x bit was added");
+
+    super::chain::restore_bpffs_traversal_at(path.to_str().unwrap(), old)
+        .expect("restore the throwaway door");
+    assert_eq!(mode_of(&path), 0o700, "restore put back exactly `old`");
+
+    std::fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+/// The safe no-op shapes: a door that was ALREADY traversable must not
+/// be touched by the relax (the product only owns an o+x bit when the
+/// original mode lacked it — an operator's intentional o+x survives),
+/// and a restore onto the already-restored bits is idempotent.
+#[test]
+fn relax_on_an_already_traversable_door_is_a_noop() {
+    let dir = test_dir("zx-relax-noop");
+    let path = dir.join("bpffs");
+    std::fs::create_dir(&path).expect("test bpffs dir");
+    set_mode(&path, 0o755);
+
+    let old = super::chain::relax_bpffs_traversal_at(path.to_str().unwrap())
+        .expect("relax the already-open door");
+    assert_eq!(old, 0o755, "the pre-relax bits carry the o+x bit");
+    assert_eq!(mode_of(&path), 0o755, "the door is untouched");
+
+    super::chain::restore_bpffs_traversal_at(path.to_str().unwrap(), old)
+        .expect("restore onto the same bits");
+    assert_eq!(mode_of(&path), 0o755, "restore is idempotent here");
+
+    std::fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+fn test_dir(tag: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!(
+        "{tag}-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .expect("clock before epoch")
+            .as_nanos()
+    ));
+    std::fs::create_dir_all(&dir).expect("test parent dir");
+    dir
+}
+
+fn set_mode(path: &std::path::Path, mode: u32) {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode)).expect("set test mode");
+}
+
+fn mode_of(path: &std::path::Path) -> u32 {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::metadata(path)
+        .expect("test metadata")
+        .permissions()
+        .mode()
+        & 0o7777
+}

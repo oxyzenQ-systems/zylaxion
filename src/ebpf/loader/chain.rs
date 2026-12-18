@@ -522,11 +522,39 @@ fn first_desktop_runtime_user() -> Option<(String, nix::unistd::User)> {
 /// handed to the desktop user — so the relax IS the hand-over's last
 /// step, never a standalone lane.
 fn relax_bpffs_traversal() -> std::io::Result<u32> {
+    relax_bpffs_traversal_at("/sys/fs/bpf")
+}
+
+/// The relax over an explicit path — the seam the loader tests use to
+/// pin the relax/restore contract against a throwaway directory
+/// instead of the live mount (night-demo-refresh-2 review checkpoint).
+pub(super) fn relax_bpffs_traversal_at(path: &str) -> std::io::Result<u32> {
     use std::os::unix::fs::PermissionsExt;
-    let meta = std::fs::metadata("/sys/fs/bpf")?;
+    let meta = std::fs::metadata(path)?;
     let old = meta.permissions().mode() & 0o7777;
     let mut perms = meta.permissions();
     perms.set_mode(old | 0o001);
-    std::fs::set_permissions("/sys/fs/bpf", perms)?;
+    std::fs::set_permissions(path, perms)?;
     Ok(old)
+}
+
+/// The relax's inverse, in code: put the front door back to EXACTLY
+/// the `old` bits [`relax_bpffs_traversal_at`] returned (the same
+/// value every relax log line prints). The documented operator undo
+/// (`sudo chmod o-x /sys/fs/bpf`) stays the live lane on purpose: the
+/// relax must OUTLIVE the attach process — the recipient's doctor and
+/// verbs reach the pins through it after attach exits — so an
+/// automatic restore at attach/detach time would need the recorded
+/// `old` persisted across processes, a state lane deliberately not
+/// added. This is the tested contract-carrier until that lane exists
+/// (the notice.rs record-layout precedent): the undo the log promises
+/// is real math in the tree, exercised bit-for-bit by the loader
+/// tests, not a prose-only promise.
+#[allow(dead_code)] // the operator-facing undo: tested, wired when a state lane lands
+pub(super) fn restore_bpffs_traversal_at(path: &str, old: u32) -> std::io::Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+    let meta = std::fs::metadata(path)?;
+    let mut perms = meta.permissions();
+    perms.set_mode(old & 0o7777);
+    std::fs::set_permissions(path, perms)
 }

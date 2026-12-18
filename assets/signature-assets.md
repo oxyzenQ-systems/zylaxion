@@ -92,6 +92,24 @@ whole signed set re-verified clean on all three lanes
 (`b3sum -c`, `sha512sum -c`, the SHAKE256 check) before this commit
 landed, with the logo's detached `.asc` still outside the set.
 
+night-demo-refresh-2 (2026-12-19) re-captures the demo face again,
+from the owner's console one kernel minor past the previous refresh
+(CachyOS 6.18.68-1-cachyos-lts, still `verified supported`): the
+capture now carries the two status renders that refresh predates —
+the eight-pin inventory (the `pins (8):` block, `tap_link` through
+`relay`, each pin with its one-line role) and the telemetry window
+anchor (`telemetry window: since 2026-12-18T19:14Z (1m ago)` under
+the accumulated-since-attach header) — and the file grew from
+95,037 to 117,385 bytes with them. The demo row is again the only
+change across the three sidecar lanes — the two anchor rows and the
+logo row stayed byte-identical — and the whole signed set re-verified
+row by row on all three lanes before this commit landed, each lane's
+tool validated against the untouched logo row first (coreutils
+sha512sum, the official BLAKE3 python binding — the reference
+implementation `b3sum` wraps — and `hashlib.shake_256` squeezed at
+the explicit 64-byte length). The logo's detached `.asc` stays
+outside the set, byte-identical.
+
 ## the logo's detached signature (assets/zylaxion-original-logo-2026.png.asc)
 
 The master logo carries a fourth evidence lane the sidecar set does
@@ -146,7 +164,7 @@ python3 -c "import hashlib,sys; bad=[p for l in open('assets/signature.shake256'
 |------|-------|--------|
 | gpg/maintainer-9877FF11433117A3.asc | 2,395 | `ed1bc60b5ef7abbdb6dc281af7111ba6b7cb0769c9c97221f681407cdf25bb89` |
 | gpg/pinned-maintainer-fpr.txt | 40 | `82e5cf3a2f5d54cde3ac6023c164444c6a0841b0c37a5aef2429cea95a05b14f` |
-| zylaxion-demo-status-verbose.png | 95,037 | `96f576f77f9a479db9438adcfcb6b9d55658874fe533a9d9e0cf11ea12701e5d` |
+| zylaxion-demo-status-verbose.png | 117,385 | `d187a3784ff44c42f6c9b7735e200d74b6681958485cb27c93ccb3e136a0c28b` |
 | zylaxion-original-logo-2026.png | 1,347,996 | `31081091ede857e08a78ba2fe9e923fac71bbb52e1c08679c53719f195286837` |
 
 night-business-1 (2026-12-01): the three donation QR codes left the

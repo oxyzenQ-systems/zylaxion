@@ -453,8 +453,13 @@ jobs:
           # live. A refused arming is loud, not fatal: the watchdog's
           # three-green-poll direct merge is the fallback.
           PR_NODE="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json id --jq .id)"
+          # Newlines are legal whitespace inside a GraphQL query, so the
+          # mutation rides multi-line to honor the estate's 120-column
+          # lint law (the zylaxium one-liner fits its 200-column law).
           if gh api graphql \
-              -f query="mutation { enablePullRequestAutoMerge(input: {pullRequestId: \"$PR_NODE\", mergeMethod: REBASE}) { pullRequest { number autoMergeRequest { enabledAt } } } }" \
+              -f query="mutation { enablePullRequestAutoMerge(input: {
+                  pullRequestId: \"$PR_NODE\", mergeMethod: REBASE }) {
+                  pullRequest { number autoMergeRequest { enabledAt } } } }" \
               > /dev/null 2>&1; then
             echo "ship: auto-merge armed (REBASE) - GitHub merges when its evaluation passes"
           else
@@ -498,7 +503,7 @@ jobs:
       issues: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, SHA pin
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, SHA pin
         with:
           ref: ${{ env.BASE_BRANCH }}
           persist-credentials: false
@@ -557,7 +562,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, SHA pin
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, SHA pin
         with:
           ref: ${{ env.BASE_BRANCH }}
           persist-credentials: false

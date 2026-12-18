@@ -249,17 +249,19 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   in-range auto-update clears is reported and the run stays green, a
   finding nothing in the requirement set can reach fails the run —
   call the owner);
-  `pr-hygiene.yml` keeps the daily 03:30 UTC expiry sweep
-  (night-independent-8, keep-signals and the branch sweep added by
-  night-master-infra-1) that closes an un-blessed weekly
-  chore/deps-YYYY-MM-DD pull request past its 24h window with a
-  comment naming the law and deletes its branch — a pull request
-  carrying an approving review, a draft, or the pr-keep label is
-  never expired (the window judges inaction, never the intent to
-  keep), and a lane branch no open pull request claims is swept
-  under the open-pull and 90-minute tip-age guards (no lane branch
-  lingers forever) — the queue a sleeping owner leaves behind
-  self-cleans day-by-day; and
+  `lane-janitor.yml` keeps the daily 03:30 UTC expiry sweep
+  (night-independent-8, night-master-infra-1 — the zylaxium
+  sibling's shared-engine shape, ported bit-to-bit) that closes an
+  un-blessed weekly chore/deps-YYYY-MM-DD pull request past its
+  24h expiry TTL with a comment naming the law and deletes its
+  branch in the same run (`scripts/ci/lane-expiry.sh`, then
+  `scripts/ci/lane-janitor.sh` — a draft is never expired, the
+  owner's parking brake; a lane branch no open pull request claims
+  is swept under the open-pull and 90-minute tip-age guards, no
+  lane branch lingers forever) — the queue a sleeping owner leaves
+  behind self-cleans day-by-day, and the maintenance workflow's
+  queue-reset job runs the same two passes on every maintenance
+  run so the law holds even on a scheduler-silent day; and
   `crates-io.yml` / `release.yml` wake on tags only.
 - **Every CI job runs under the fifteen-minute wall (night-fly-1):**
   no auto-triggered job may carry a `timeout-minutes` above 15 — a

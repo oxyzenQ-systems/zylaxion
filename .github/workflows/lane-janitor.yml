@@ -1,0 +1,117 @@
+# SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+# SPDX-License-Identifier: AGPL-3.0-only OR Commercial
+
+---
+name: Dragon Guard - Lane Janitor
+
+# The daily lane janitor (night-master-infra-1, the zejtron port of
+# night-independent-4 and night-independent-8). Two passes, one run,
+# one never-linger law:
+#
+# - the expiry pass (scripts/ci/lane-expiry.sh) closes every open
+#   lane pull request of the dated weekly families
+#   (chore/deps-YYYY-MM-DD, chore/rust-deps-YYYY-MM-DD - the two
+#   namespaces the Sunday maintenance ship opens) older than the
+#   expiry TTL (default 86400 seconds, one day) with an explanatory
+#   comment. This owns what no other seat can reach: an open lane
+#   whose required check never concludes (an arming that was
+#   refused, a witness that died) lingered until the next Sunday
+#   supersede - up to a week. The pass never touches a draft (the
+#   owner's parking brake) or a human pull request, and the branch
+#   sweep riding the same run deletes the head branch of everything
+#   it closes.
+#
+# - the branch sweep (scripts/ci/lane-janitor.sh) owns every lane
+#   branch no open pull request claims: merged (GitHub's
+#   auto-delete setting never fires for a merge the job token
+#   performs - proven live in the zejtron reference), closed (a red
+#   lane or a superseded pass whose delete was refused), and
+#   orphaned (a push whose pull request step died before opening).
+#   The open-pull guard and the tip-age guard in the script keep the
+#   sweep from ever biting a live ship.
+#
+# The schedule: the estate's daily clock is 03:30 UTC (the slot the
+# retired pr-hygiene lane rode); the Sunday maintenance verdict sweep
+# anchors 03:00 UTC. The janitor is
+# verdict-less hygiene - it carries no verdict for the owner to read,
+# only expired lane pull requests and deleted branches - so it rides
+# the daily hour every day instead of joining the Sunday sweep. The
+# weekly maintenance workflow's queue-reset job runs the same two
+# scripts on every maintenance run (the second seat), so the law
+# holds even on a scheduler-silent day.
+#
+# The dispatch below is the owner's instant-cleanup button: any day,
+# one click, every lingered lane branch gone in seconds - and the
+# expiry override input makes the same click the instant expiry
+# lever, a forensic close of every aged lane pull request.
+
+'on':
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    # The override is the owner's instant lever - any day, one
+    # click, every aged lane pull request closed in seconds instead
+    # of waiting for the daily pass. Empty (the scheduled shape)
+    # rides the script's own default: one day.
+    inputs:
+      expiry_sec:
+        description: 'Lane pull request expiry TTL in seconds (empty = the default day)'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lane-janitor
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  sweep:
+    name: Lane hygiene (expiry, branch sweep)
+    runs-on: ubuntu-26.04
+    # The runtime budget law: both measured passes are a handful of
+    # REST calls over seconds (no toolchain, no build - the run
+    # judges pull requests and branches, not trees); 5 minutes stays
+    # generous headroom over the whole observed two-pass run.
+    timeout-minutes: 5
+    permissions:
+      # The zero-secret law: both passes ride the Actions job token
+      # alone. contents:write deletes the lane's own branches (the
+      # never-linger law's out-of-window seat);
+      # pull-requests:write closes the expired lane pull requests
+      # and enumerates the open ones the branch sweep guards with;
+      # issues:write leaves the explanatory comment the expiry
+      # close carries. No stored token, no persisted checkout
+      # credentials, nothing outside the lane families is ever
+      # touched.
+      contents: write
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, SHA pin
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+
+      # The expiry pass runs first, so a pull request it closes has
+      # its head branch swept by the branch pass in the same run -
+      # the branch is unclaimed the moment the pull request closes.
+      - name: Expire the lane pull requests the TTL leaves behind
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LANE_EXPIRY_SEC: ${{ inputs.expiry_sec }}
+        run: bash scripts/ci/lane-expiry.sh
+
+      - name: Sweep the lane branches no open pull request claims
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/lane-janitor.sh

@@ -339,42 +339,51 @@ green, armed, unmerged lane PR gives the bot a fair window and
 then performs the rebase merge by hand — the law is the method,
 never the actor.
 
-The lane's third platform law is the expiry (night-independent-8):
-a pull request the owner never blesses must not linger for months
-— it is the queue the owner asked to keep clean. The daily
-hygiene sweep (`pr-hygiene.yml`, the 03:30 UTC anchor, the
-zylaxium sibling's ported shape) closes every open
-chore/deps-YYYY-MM-DD pull request older than the window (24h
-default, the dispatch input tunes it) with a comment that states
-the law, and deletes its branch: human work (night-* research
-heads, every other head) is never touched, the next Sunday lane
-re-opens fresh drift, and the open queue stays the live review
-queue. The sweep is zero-secret (the per-run GITHUB_TOKEN only,
-REST + curl + jq), honest-skips on an unreachable or unparsable
-queue, and its expiry clock is the pull request's own created_at —
-a UTC API fact, never the runner clock. night-master-infra-1 grew
-the sweep two seats (the zelynic pr-expiry keep-signals law and
-the zejtron lane-janitor branch sweep): a pull request carrying
-an approving review, a draft, or the pr-keep label is never
-expired — the window judges the owner's inaction, never the
-intent to keep — and a lane branch no open pull request claims is
-swept under the open-pull and 90-minute tip-age guards. The law
-proved live on
+The lane's third platform law is the expiry (night-independent-8,
+night-master-infra-1): a pull request the owner never blesses must
+not linger for months — it is the queue the owner asked to keep
+clean. The daily lane janitor (`lane-janitor.yml`, the Dragon
+Guard - Lane Janitor, the 03:30 UTC anchor, the zylaxium sibling's
+shared-engine shape ported bit-to-bit) runs two passes in one run:
+the expiry pass (`scripts/ci/lane-expiry.sh`) closes every open
+chore/deps-YYYY-MM-DD pull request older than the expiry TTL
+(86400 seconds, one day, the dispatch input tunes it) with a
+comment that states the law, and the branch sweep
+(`scripts/ci/lane-janitor.sh`) deletes the head branch of
+everything it closes in the same run — human work (night-*
+research heads, every other head) is never touched, the next
+Sunday lane re-opens fresh drift, and the open queue stays the
+live review queue. Both passes are zero-secret (the per-run
+GITHUB_TOKEN only, REST + curl), fail loud when their enumeration
+is refused (a hygiene lane that cannot see the queue must never
+guess at it), and fail closed on the clocks (an age that cannot
+be proven is kept, never expired or deleted). The branch sweep
+also owns every lane branch no open pull request claims — merged
+(GitHub's auto-delete setting never fires for a merge the job
+token performs), closed (a refused delete), orphaned (a push
+whose pull request step died mid-flight) — under the open-pull
+guard and the 90-minute tip-age guard. The expiry pass never
+touches a draft (the owner's parking brake). The law holds even
+on a scheduler-silent day: the maintenance workflow's queue-reset
+job runs the same two passes on EVERY maintenance run (the
+second seat), and the post-ship witness rides the shared
+`scripts/ci/lane-watchdog.sh` engine — the dedup-safe verdict
+(judge every check run of the required name as a set), the
+both-endings watch (merged deletes the branch by its own hand, a
+red check closes and deletes and fails loudly), and the
+zero-parked-PR verdict (a lane neither armed nor ended inside the
+wall fails visibly, never parks). The law proved live on
 2026-12-12 (the CREDIBILITY ledger's dated entry): the dispatched
-weekly lane shipped pull request #13 behind the wall, and the
-sweep — the expiry pass as it stood at that date (sha256
-e9aab1a24fe42ebad8d7229f89f8bbc37f9dd79d601089984ce53b086da15c90,
-superseded by the infra-1 rewrite, sha256
-17e5c2850034a1cd8854cc9ff26a9a71e77e236b1d9e0298bb42858b5ad3a32e),
-the owner's seat, a zero-hour window — closed it with its branch
-inside two minutes; the merged workflow's scheduled arm owns the
-window from the next 03:30 UTC sweep. A second live proof landed
-the same day from the production seat itself: the dispatched
-hygiene run 48975430548 closed pull request #15
+weekly lane shipped pull request #13 behind the wall and the
+sweep closed it with its branch inside two minutes, and run
+48975430548 closed pull request #15
 (`chore/deps-2026-12-12`, opened by the owner identity as the
 proof seat) with the law comment posted by `github-actions[bot]`
 — the per-run GITHUB_TOKEN, not the owner's script seat — and
-deleted its branch; the scheduled arm runs the same bytes.
+deleted its branch. Those first proofs rode the pr-hygiene seat
+this port superseded (the keep-signals shape); the shared
+engines' bytes now ride both estates identically, and the
+scheduled and dispatched arms run the same files.
 
 ## The root-owned pycache trap (the zelynic incident, documented)
 

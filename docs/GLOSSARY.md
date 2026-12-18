@@ -23,7 +23,7 @@ drifts between docs is a bug.
 - **Dragon Guard** — the CI workflow family name (ci, maintenance,
   supermassive, supermassive e2e, release, reproducible,
   rates-parity-arm64, miri, audit, fuzz, gate-keepers, crates-io,
-  kani, codeql, proofs, pr-hygiene, resource-contract, cla-dco).
+  kani, codeql, proofs, lane-janitor, resource-contract, cla-dco).
   One family, one grep surface.
 - **gate-keepers** — `scripts/gate-keepers.sh`, the orchestrator of
   the hard gates (permissions, headers, LOC caps, language, emoji,

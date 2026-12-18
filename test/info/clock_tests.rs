@@ -60,3 +60,30 @@ fn live_clock_shape_is_parseable() {
     assert_eq!(&stamp[4..5], "-", "shape: {stamp}");
     assert_eq!(&stamp[10..11], "T", "shape: {stamp}");
 }
+
+/// The minute-precision variant's epochs, every constant verified
+/// against `date -u -d @<epoch>` at authoring time — the same
+/// verified-constant discipline as the millisecond lane above.
+#[test]
+fn iso_minutes_matches_known_unix_epochs() {
+    // UNIX epoch: 1970-01-01 00:00 UTC.
+    assert_eq!(iso_from_unix_secs_minutes(0), "1970-01-01T00:00Z");
+
+    // 2000-01-01 00:00 UTC = 946_684_800 seconds since epoch.
+    assert_eq!(iso_from_unix_secs_minutes(946_684_800), "2000-01-01T00:00Z");
+
+    // 2024-02-29 12:34 UTC = 1_709_210_040 — the leap-day boundary.
+    assert_eq!(
+        iso_from_unix_secs_minutes(1_709_210_040),
+        "2024-02-29T12:34Z"
+    );
+
+    // Day rollover: 1_709_251_200 = 2024-03-01 00:00 UTC.
+    assert_eq!(
+        iso_from_unix_secs_minutes(1_709_251_200),
+        "2024-03-01T00:00Z"
+    );
+
+    // -60 = 1969-12-31 23:59 UTC — signed arithmetic, no panic.
+    assert_eq!(iso_from_unix_secs_minutes(-60), "1969-12-31T23:59Z");
+}

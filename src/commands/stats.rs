@@ -11,6 +11,8 @@
 
 use aya::maps::{Array, MapData};
 
+use std::time::{SystemTime, UNIX_EPOCH};
+
 use crate::ebpf::pin;
 
 /// Append the kernel-side typing telemetry section to the status
@@ -66,6 +68,17 @@ pub(crate) fn print_telemetry() {
     crate::output::print_stdout_line(&crate::output::section(
         "telemetry (accumulated in the kernel since attach):",
     ));
+    // The window line (night-masterclass-elegance-1): the header's
+    // "since attach" quantified — when the counters started and how
+    // long they have run, so a press total has a context. Omitted,
+    // never faked, when the pin metadata is unreadable.
+    if let Some(since) = attach_unix_secs() {
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| i64::try_from(d.as_secs()).unwrap_or(0))
+            .unwrap_or(0);
+        crate::output::print_stdout_line(&window_line(since, now));
+    }
     crate::output::print_stdout_line(&format!("  total presses: {total}"));
     if rows.is_empty() {
         crate::output::print_stdout_line("  no presses recorded yet — type something!");
@@ -80,6 +93,49 @@ pub(crate) fn print_telemetry() {
             key_name(*code)
         ));
     }
+}
+
+/// The attach-time anchor for the window line: the stats pin's mtime
+/// as unix seconds. The attach lane cleans and replants the whole pin
+/// set, so the planted pin's mtime IS the attach instant — one
+/// stat(2), no ABI slot, no control-map write, and it stays truthful
+/// across status invocations days later. `None` when the metadata is
+/// unreadable (a detach raced the read): the line omits itself.
+fn attach_unix_secs() -> Option<i64> {
+    let meta = std::fs::metadata(pin::PIN_MAP_STATS).ok()?;
+    let modified = meta.modified().ok()?;
+    let d = modified.duration_since(UNIX_EPOCH).ok()?;
+    i64::try_from(d.as_secs()).ok()
+}
+
+/// Pure core of the window line — the shape is pinned by the test
+/// tree, not just compiled. A future-stamped mtime can only be a
+/// clock step (a pin cannot be planted later than now): the since
+/// stamp stays the truth and the elapsed degrades to zero, the same
+/// saturating posture as the control-notice wake-latency lane.
+fn window_line(since_secs: i64, now_secs: i64) -> String {
+    let elapsed = (now_secs - since_secs).max(0);
+    format!(
+        "  telemetry window: since {} ({} ago)",
+        crate::info::clock::iso_from_unix_secs_minutes(since_secs),
+        elapsed_human(elapsed),
+    )
+}
+
+/// Seconds → the compact window suffix: seconds under a minute,
+/// minutes under an hour, hours-and-minutes under a day, days-and-
+/// hours above — the report's grain, not a stopwatch's.
+fn elapsed_human(secs: i64) -> String {
+    if secs < 60 {
+        return format!("{secs}s");
+    }
+    if secs < 3_600 {
+        return format!("{}m", secs / 60);
+    }
+    if secs < 86_400 {
+        return format!("{}h {}m", secs / 3_600, (secs % 3_600) / 60);
+    }
+    format!("{}d {}h", secs / 86_400, (secs % 86_400) / 3_600)
 }
 
 /// A compact evdev key name for the telemetry render. The common
@@ -179,3 +235,7 @@ fn key_name(code: u32) -> String {
         .map(|(_, n)| n.to_string())
         .unwrap_or_else(|| format!("key{code}"))
 }
+
+#[cfg(test)]
+#[path = "../../test/commands/stats_tests.rs"]
+mod tests;

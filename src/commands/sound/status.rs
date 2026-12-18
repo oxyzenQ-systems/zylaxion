@@ -162,6 +162,18 @@ pub fn cmd_status(verbose: bool) {
             pin::PIN_DIR
         ),
     ));
+    // The pin inventory (night-masterclass-elegance-1): the count
+    // alone forced an auditor to `bpftool` their way to "what are
+    // these eight things". Verbose names each pin and its role,
+    // straight from pin.rs's single-home table — never a second
+    // hand-written roster that could drift from the loader.
+    if verbose {
+        crate::output::print_stdout_line(&format!("  pins ({}):", pin::ALL_PINS.len()));
+        for (path, role) in pin::ALL_PINS.iter().zip(pin::PIN_ROLES.iter()) {
+            let name = path.rsplit('/').next().unwrap_or(path);
+            crate::output::print_stdout_line(&format!("    {name:<10} {role}"));
+        }
+    }
 
     let Ok(control) = control else {
         crate::output::warning("the pinned control map is not openable by this user");

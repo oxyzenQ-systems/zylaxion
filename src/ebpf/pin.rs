@@ -78,6 +78,22 @@ pub fn all_pins_present() -> bool {
     ALL_PINS.iter().all(|p| Path::new(p).exists())
 }
 
+/// The one-line role of every pin in [`ALL_PINS`], same order — the
+/// verbose status inventory's single home (night-masterclass-elegance-1:
+/// a pin count alone forced the auditor to `bpftool` their way to
+/// "what are these eight things"). Each row restates its const's own
+/// doc line; the docs and this table move together, one file.
+pub const PIN_ROLES: [&str; 8] = [
+    "the attachment (keeps the tap alive; unlinking it detaches)",
+    "the tap program itself, for introspection and reload",
+    "the control-plane slots (tap kind, posture, volume, pid)",
+    "the keycode-to-voice map the kernel reads",
+    "the keystroke ring the player opens",
+    "the per-keycode press counters (the telemetry source)",
+    "the notice ring (the relay produces; the watcher polls)",
+    "the notice relay program, pinned unattached; verbs drive it",
+];
+
 /// True when at least one pin exists — the "zylaxion left something in
 /// the kernel" signal `attach` uses to offer cleanup and `detach` uses
 /// to report idempotence. The failure marker counts: it IS something

@@ -1444,6 +1444,51 @@ and the guest wiring in `scripts/ci/supermassive-init.sh` (PROOF
 12). Zero product source changed, zero risk to the freeze — the
 record is the deliverable.
 
+**61. The telemetry window and the pin inventory — the status report
+answers "since when" and "what are these eight things"
+(night-masterclass-elegance-1).** The verbose status report named its
+telemetry section "accumulated in the kernel since attach" but never
+said when that was: a 5,114-press total with no anchor has no
+denominator — no rate, no window, no way to tell a fresh attach from
+a week-old one — and an independent review of the transcript named
+exactly that gap. The report now carries the anchor one `stat(2)`
+wide: the stats pin's mtime IS the attach instant (the attach lane
+cleans and replants the whole pin set, so the planted pin's
+modification time is when the current counters started), rendered as
+`telemetry window: since 2026-12-18T21:40Z (46m ago)` — a
+minute-precision UTC stamp from the info::clock lane's own Hinnant
+core (a new pure `iso_from_unix_secs_minutes` beside the millisecond
+log shape; no time crate, the same zero-dependency law) and a
+grain-tabled elapsed humanizer (seconds → minutes → hours+minutes →
+days+hours) whose saturating posture matches the wake-latency lane: a
+future-stamped anchor can only be a clock step, so the since stamp
+stays the truth and the elapsed degrades to zero. No ABI slot, no
+control-map write, no kernel-side change — and the line omits itself
+when the pin metadata is unreadable instead of faking an anchor. The
+same review flagged the second gap: "8 pins under /sys/fs/bpf/zylaxion"
+counted what it never named. The verbose report now walks
+`ALL_PINS` and its new single-home companion `PIN_ROLES` — each pin
+with its role (the attachment that keeps the tap alive, the tap
+program for introspection and reload, the control-plane slots, the
+keycode-to-voice map, the keystroke ring, the press counters, the
+notice ring, the unattached relay program) — one roster, one file, so
+the inventory can never drift from the loader the way a second
+hand-written list would. The review's other findings verified real
+on inspection, needing no code: the kernel verdict rides a genuine
+allowlist floor (session/kernel.rs parses the live release and
+renders "verified supported" / "verified unsupported" from it, never
+a constant string), the pins' read surface is already gated (the
+doctor refuses the 0700-mount walk and the e2e journey asserts that
+refusal; on 5.19+ the reads ride the pins' file permissions, and the
+unprivileged-map-ops warning names the residual), and the volume
+line's "(100 = the compiled default)" phrasing already says what the
+review asked it to say. Files of truth: `src/ebpf/pin.rs`
+(`PIN_ROLES` beside `ALL_PINS`), `src/commands/stats.rs` (the window
+line: `attach_unix_secs` / `window_line` / `elapsed_human`),
+`src/info/clock.rs` (`iso_from_unix_secs_minutes`),
+`src/commands/sound/status.rs` (the inventory render), with the pins
+in `test/commands/stats_tests.rs` and `test/info/clock_tests.rs`.
+
 ## The test tree that pins the ledger
 
 The ledger is not honored by prose alone: 41 test files carrying 345

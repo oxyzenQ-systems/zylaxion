@@ -47,6 +47,20 @@ pub fn iso_from_unix_secs(total_secs: i64, millis: u32) -> String {
     format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}.{millis:03}Z")
 }
 
+/// Pure formatter — unix-epoch seconds to `YYYY-MM-DDTHH:MMZ` (minute
+/// precision). The telemetry-window stamp: a "since attach" read is a
+/// minute-scale claim, and millisecond digits on it would be theater.
+/// Same Hinnant core as [`iso_from_unix_secs`], one home, no time
+/// crate.
+pub fn iso_from_unix_secs_minutes(total_secs: i64) -> String {
+    let days_since_epoch = total_secs.div_euclid(86_400);
+    let secs_of_day = total_secs.rem_euclid(86_400);
+    let hour = secs_of_day / 3_600;
+    let minute = (secs_of_day % 3_600) / 60;
+    let (year, month, day) = civil_from_days(days_since_epoch);
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}Z")
+}
+
 /// Howard Hinnant's `civil_from_days`: converts days-since-1970-01-01
 /// to (year, month, day) in the proleptic Gregorian calendar. All
 /// arithmetic is on `i64` — the signed core keeps pre-epoch inputs

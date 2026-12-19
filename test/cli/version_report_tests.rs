@@ -83,7 +83,10 @@ fn version_report_carries_the_zelynic_line_contract() {
 /// dropped door) fails in the unit run, not on a release day.
 #[test]
 fn license_line_is_the_contiguous_bytes_the_release_probe_greps() {
-    assert_eq!(LICENSE_LINE, "License: AGPL-3.0-only OR LicenseRef-Commercial");
+    assert_eq!(
+        LICENSE_LINE,
+        "License: AGPL-3.0-only OR LicenseRef-Commercial"
+    );
 }
 
 /// night-ux-orion-2: the copyright line is the owner's masterclass

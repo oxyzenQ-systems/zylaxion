@@ -43,7 +43,7 @@ fn version_report_carries_the_zelynic_line_contract() {
         "Depth-matrix: fp=",
         "layers=d0:masked-words,d1:masked-words,d2:dual-fingerprint,d3:blake3-anchor",
         "Copyright (c) 2025-2026 rezky_nightky (oxyzenQ)",
-        "License: AGPL-3.0-only OR Commercial",
+        "License: AGPL-3.0-only OR LicenseRef-Commercial",
         "Source: https://github.com/oxyzenQ-systems/zylaxion",
     ] {
         let count = body.lines().filter(|l| l.contains(line)).count();
@@ -83,7 +83,7 @@ fn version_report_carries_the_zelynic_line_contract() {
 /// dropped door) fails in the unit run, not on a release day.
 #[test]
 fn license_line_is_the_contiguous_bytes_the_release_probe_greps() {
-    assert_eq!(LICENSE_LINE, "License: AGPL-3.0-only OR Commercial");
+    assert_eq!(LICENSE_LINE, "License: AGPL-3.0-only OR LicenseRef-Commercial");
 }
 
 /// night-ux-orion-2: the copyright line is the owner's masterclass
@@ -141,7 +141,7 @@ fn signature_surface_materializes_the_masked_layers() {
         "the Depth-matrix line carries the runtime-depths hint:\n{body}"
     );
     assert!(
-        body.contains("License: AGPL-3.0-only OR Commercial"),
+        body.contains("License: AGPL-3.0-only OR LicenseRef-Commercial"),
         "the release probe's license bytes stay contiguous (both doors, one line)"
     );
 }

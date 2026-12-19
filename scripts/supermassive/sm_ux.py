@@ -102,7 +102,7 @@ def _identity(ledger: Ledger, binary: str) -> None:
         # the owner's masterclass Copyright form — no colon after the
         # word, the year range, the holder — each exactly once.
         copyright_line = "Copyright (c) 2025-2026 rezky_nightky (oxyzenQ)"
-        license_line = "License: AGPL-3.0-only OR Commercial"
+        license_line = "License: AGPL-3.0-only OR LicenseRef-Commercial"
         lines = out.splitlines()
         copy_rows = [line for line in lines if line.startswith("Copyright")]
         lic_rows = [line for line in lines if line == license_line]

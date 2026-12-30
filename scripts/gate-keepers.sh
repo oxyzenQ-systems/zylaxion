@@ -144,6 +144,11 @@
 #       .markdownlint.json; CHANGELOG.md, docs/archive/ and the dated
 #       audit records are frozen history and excluded; skips, with a
 #       line, when the tool is not on PATH — the zyntralium shape)
+#   22. Python lint + format (night-cybermaster-1, the zyntralium gate
+#       parity — ruff check under the repo's .ruff.toml (explicit rule
+#       set E4/E7/E9/F/I, never ruff's drifting defaults) over every
+#       scripts/**/*.py, then ruff format --check; skips, with a line,
+#       when ruff is not on PATH)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -431,6 +436,17 @@ run_section 21 "Markdown lint" \
                 markdownlint-cli2 "**/*.md" "!CHANGELOG.md" "!docs/archive/**" "!docs/audit-*.md" "!**/target/**"
         else
                 echo "skip: markdownlint-cli2 not installed"
+        fi'
+
+# ── 22. Python lint + format (night-cybermaster-1) ─────────────────────────
+#        Skip-with-a-line when ruff is not installed; the rule set is
+#        the repo's .ruff.toml, an explicit select.
+run_section 22 "Python lint + format" \
+        bash -c 'if command -v ruff >/dev/null 2>&1; then
+                py_files=$(find scripts -name "*.py" -not -path "*/target/*")
+                ruff check ${py_files} && ruff format --check ${py_files}
+        else
+                echo "skip: ruff not installed"
         fi'
 
 # ── Verdict ─────────────────────────────────────────────────────────────

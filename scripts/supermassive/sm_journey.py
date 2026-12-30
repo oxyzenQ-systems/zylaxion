@@ -289,8 +289,7 @@ def _stage_self_heal(ledger: Ledger, binary: str, user: str) -> None:
                 else:
                     ledger.fail_row(
                         f"{user} turns the sound on through the relaxed door",
-                        f"rc={rc}: {out[:200]} — the foreground player's own "
-                        f"stderr: {pout[:600]}",
+                        f"rc={rc}: {out[:200]} — the foreground player's own stderr: {pout[:600]}",
                     )
             else:
                 ledger.fail_row(

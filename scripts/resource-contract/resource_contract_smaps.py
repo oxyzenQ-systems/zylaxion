@@ -37,8 +37,7 @@ def parse_smaps(text: str) -> dict[str, object]:
         # anonymous class). Rss-style rows carry exactly one colon
         # field and end in kB.
         parts = line.split()
-        if (len(parts) >= 5 and ":" not in parts[0] and len(parts[1]) == 4
-                and parts[1][0] in "rwx"):
+        if len(parts) >= 5 and ":" not in parts[0] and len(parts[1]) == 4 and parts[1][0] in "rwx":
             # The name is everything after the inode: a mapping name may
             # carry spaces ("/memfd:x (deleted)", the named-anon class)
             # — joined whole, or the analyst reads a truncated tail. The
@@ -46,8 +45,7 @@ def parse_smaps(text: str) -> dict[str, object]:
             # (a truncated console line, a kernel-specific shape) can be
             # named beyond doubt from the report itself.
             name = " ".join(parts[5:]) if len(parts) >= 6 else "[anon]"
-            row = rows.setdefault(
-                name, {"rss_kb": 0, "anon_kb": 0, "private_kb": 0})
+            row = rows.setdefault(name, {"rss_kb": 0, "anon_kb": 0, "private_kb": 0})
             if not row.get("line"):
                 row["line"] = line.strip()[:120]
             continue
@@ -67,13 +65,17 @@ def parse_smaps(text: str) -> dict[str, object]:
     if not rows:
         return {}
     mappings = [
-        {"name": n, "rss_kb": v["rss_kb"], "anon_kb": v["anon_kb"],
-         "private_kb": v["private_kb"], "line": v.get("line", "")}
+        {
+            "name": n,
+            "rss_kb": v["rss_kb"],
+            "anon_kb": v["anon_kb"],
+            "private_kb": v["private_kb"],
+            "line": v.get("line", ""),
+        }
         for n, v in rows.items()
     ]
     mappings.sort(key=lambda m: m["rss_kb"], reverse=True)
-    return {"total_rss_kb": sum(m["rss_kb"] for m in mappings),
-            "mappings": mappings}
+    return {"total_rss_kb": sum(m["rss_kb"] for m in mappings), "mappings": mappings}
 
 
 def read_smaps_decomposition(pid: int) -> dict[str, object] | None:
@@ -98,5 +100,8 @@ def read_smaps_decomposition(pid: int) -> dict[str, object] | None:
         return None
     if not parsed:
         return None
-    return {"rollup": rollup, "mappings": parsed["mappings"],
-            "total_rss_kb": parsed["total_rss_kb"]}
+    return {
+        "rollup": rollup,
+        "mappings": parsed["mappings"],
+        "total_rss_kb": parsed["total_rss_kb"],
+    }

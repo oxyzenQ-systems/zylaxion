@@ -138,9 +138,7 @@ class _StormHeartbeat:
         self.peak_presses = 0
 
     def start(self) -> None:
-        self._thread = threading.Thread(
-            target=self._loop, name="storm-heartbeat", daemon=True
-        )
+        self._thread = threading.Thread(target=self._loop, name="storm-heartbeat", daemon=True)
         self._thread.start()
 
     def _loop(self) -> None:
@@ -209,9 +207,7 @@ def battery(ledger: Ledger, binary: str, user: str) -> None:
     _storm(ledger, binary, user)
 
 
-def _open_the_door(
-    ledger: Ledger, binary: str, user: str, posture: int
-) -> bool:
+def _open_the_door(ledger: Ledger, binary: str, user: str, posture: int) -> bool:
     """Replant the tap, start the sound with the explicit-preset
     variant, and walk the attached verbs. False = the lane ends here
     (the refusal world or an assembly failure), already reported."""
@@ -233,15 +229,13 @@ def _open_the_door(
         if posture != 0:
             if rc == 1 and "unprivileged bpf" in out:
                 ledger.pass_row(
-                    "on --preset as the real user refuses at the kernel's "
-                    "unprivileged-bpf gate",
+                    "on --preset as the real user refuses at the kernel's unprivileged-bpf gate",
                     f"posture {posture}: the classified refusal world, "
                     "the storm honestly does not run",
                 )
             else:
                 ledger.fail_row(
-                    "on --preset as the real user refuses at the kernel's "
-                    "unprivileged-bpf gate",
+                    "on --preset as the real user refuses at the kernel's unprivileged-bpf gate",
                     f"posture {posture}, rc={rc}: {out[:200]}",
                 )
             _run([binary, "detach"])
@@ -314,7 +308,9 @@ def _storm(ledger: Ledger, binary: str, user: str) -> None:
         if not started:
             ledger.fail_row(
                 "three uinput keyboards type concurrently (the storm's writers)",
-                injector_a.error or injector_b.error or injector_c.error
+                injector_a.error
+                or injector_b.error
+                or injector_c.error
                 or "could not create the devices",
             )
             injector_a.shutdown()
@@ -354,38 +350,76 @@ def _storm(ledger: Ledger, binary: str, user: str) -> None:
         # session cap edge, the session refusal, the force lift, and
         # the force ceiling.
         _control_write(
-            ledger, binary, user,
+            ledger,
+            binary,
+            user,
             "preset --switch cherry_mx_black (one map write mid-storm)",
-            ["preset", "--switch", "cherry_mx_black"], 0, "",
+            ["preset", "--switch", "cherry_mx_black"],
+            0,
+            "",
         )
-        _control_write(ledger, binary, user, "volume 42 mid-storm",
-                       ["volume", "--percent", "42"], 0, "")
-        _control_write(ledger, binary, user, "volume 0 (the silence floor) mid-storm",
-                       ["volume", "--percent", "0"], 0, "")
-        _control_write(ledger, binary, user, "volume 200 (the cap edge) mid-storm",
-                       ["volume", "--percent", "200"], 0, "")
         _control_write(
-            ledger, binary, user,
+            ledger, binary, user, "volume 42 mid-storm", ["volume", "--percent", "42"], 0, ""
+        )
+        _control_write(
+            ledger,
+            binary,
+            user,
+            "volume 0 (the silence floor) mid-storm",
+            ["volume", "--percent", "0"],
+            0,
+            "",
+        )
+        _control_write(
+            ledger,
+            binary,
+            user,
+            "volume 200 (the cap edge) mid-storm",
+            ["volume", "--percent", "200"],
+            0,
+            "",
+        )
+        _control_write(
+            ledger,
+            binary,
+            user,
             "volume 201 refused by the session gate mid-storm",
             # The gate refusal is fatal INPUT (the parser's exit-2
             # convention, the same polarity the fatal-input matrix
             # pins): the CI VM legs caught the probe wanting rc 1 -
             # the probe drifted from the source it audits, the product
             # did not move.
-            ["volume", "--percent", "201"], 2, "safety cap",
+            ["volume", "--percent", "201"],
+            2,
+            "safety cap",
         )
         _control_write(
-            ledger, binary, user,
+            ledger,
+            binary,
+            user,
             "volume 201 --force-this lifts the cap mid-storm",
-            ["volume", "--percent", "201", "--force-this"], 0, "",
+            ["volume", "--percent", "201", "--force-this"],
+            0,
+            "",
         )
         _control_write(
-            ledger, binary, user,
+            ledger,
+            binary,
+            user,
             "volume 10001 --force-this refused at the force ceiling mid-storm",
-            ["volume", "--percent", "10001", "--force-this"], 2, "force cap",
+            ["volume", "--percent", "10001", "--force-this"],
+            2,
+            "force cap",
         )
-        _control_write(ledger, binary, user, "volume restored to 42 mid-storm",
-                       ["volume", "--percent", "42"], 0, "")
+        _control_write(
+            ledger,
+            binary,
+            user,
+            "volume restored to 42 mid-storm",
+            ["volume", "--percent", "42"],
+            0,
+            "",
+        )
 
         time.sleep(1.5)
         poll_b = _presses(binary, user)
@@ -399,8 +433,7 @@ def _storm(ledger: Ledger, binary: str, user: str) -> None:
             storm_dir_ok = False
             ledger.fail_row(
                 "poll B reads the telemetry RISING between two mid-storm polls",
-                f"poll A {poll_a}, poll B {poll_b} — the count did not rise "
-                "under the writers",
+                f"poll A {poll_a}, poll B {poll_b} — the count did not rise under the writers",
             )
 
         pcm_witness = ""
@@ -460,8 +493,7 @@ def _storm(ledger: Ledger, binary: str, user: str) -> None:
             if rc == 0 and pins_gone:
                 ledger.pass_row(
                     f"the churn cycle {cycle} tears the tap down under load",
-                    "detach rc 0, the kernel holds no residue while the "
-                    "writers still type",
+                    "detach rc 0, the kernel holds no residue while the writers still type",
                 )
             else:
                 storm_dir_ok = False
@@ -546,42 +578,31 @@ def _storm(ledger: Ledger, binary: str, user: str) -> None:
             else:
                 storm_dir_ok = False
                 writers = "; ".join(
-                    f"{name} {inj.summary()} +{inj.presses - since_replant} "
-                    f"since replant"
+                    f"{name} {inj.summary()} +{inj.presses - since_replant} since replant"
                     for name, inj, since_replant in (
                         ("a", injector_a, presses_at_replant[0]),
                         ("b", injector_b, presses_at_replant[1]),
                         ("c", injector_c, presses_at_replant[2]),
                     )
                 )
-                pins = (
-                    sorted(os.listdir(PIN_DIR)) if os.path.isdir(PIN_DIR) else []
-                )
+                pins = sorted(os.listdir(PIN_DIR)) if os.path.isdir(PIN_DIR) else []
                 status_body = " | ".join(
-                    line.strip()[:64]
-                    for line in last_out.splitlines()[:8]
-                    if line.strip()
+                    line.strip()[:64] for line in last_out.splitlines()[:8] if line.strip()
                 )
                 # The execution witness: run_cnt on the pinned program
                 # separates 'the program never runs' (link/trampoline
                 # problem) from 'the program runs but the counters
                 # freeze' (map-identity problem). Absent bpftool says so
                 # and costs nothing.
-                prog_rc, prog_out = _run(
-                    ["bpftool", "prog", "show", "pinned", f"{PIN_DIR}/tap"]
-                )
+                prog_rc, prog_out = _run(["bpftool", "prog", "show", "pinned", f"{PIN_DIR}/tap"])
                 prog_witness = (
-                    prog_out.replace("\n", " ")[:180]
-                    if prog_rc == 0
-                    else f"bpftool rc={prog_rc}"
+                    prog_out.replace("\n", " ")[:180] if prog_rc == 0 else f"bpftool rc={prog_rc}"
                 )
                 link_rc, link_out = _run(
                     ["bpftool", "link", "show", "pinned", f"{PIN_DIR}/tap_link"]
                 )
                 link_witness = (
-                    link_out.replace("\n", " ")[:140]
-                    if link_rc == 0
-                    else f"bpftool rc={link_rc}"
+                    link_out.replace("\n", " ")[:140] if link_rc == 0 else f"bpftool rc={link_rc}"
                 )
                 ledger.fail_row(
                     f"the churn cycle {cycle} catches again on the fresh maps",

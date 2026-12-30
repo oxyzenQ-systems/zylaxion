@@ -41,7 +41,7 @@ from fractions import Fraction
 
 # ── exact arithmetic helpers ──────────────────────────────────────────
 
-U = Fraction(1, 2 ** 53)  # IEEE binary64 unit roundoff (half-spacing rel)
+U = Fraction(1, 2**53)  # IEEE binary64 unit roundoff (half-spacing rel)
 
 
 def to_f64(fr: Fraction) -> float:
@@ -53,9 +53,9 @@ def to_f64(fr: Fraction) -> float:
 def over_bound(fr: Fraction, digits: int = 18) -> Fraction:
     """Round a Fraction UP to a clean decimal over-bound (the emitted
     certified bound must be >= the true bound, never under)."""
-    scaled = fr * (10 ** digits)
+    scaled = fr * (10**digits)
     bumped = math.ceil(scaled)  # exact ceil on the integer scale
-    return Fraction(bumped, 10 ** digits)
+    return Fraction(bumped, 10**digits)
 
 
 def rust_lit(x: float) -> str:
@@ -80,6 +80,7 @@ def bits_f64(b: int) -> float:
 
 
 # ── series coefficients (exact rationals) ────────────────────────────
+
 
 def factorial(n: int) -> int:
     r = 1
@@ -130,7 +131,7 @@ def arctan_inv(x: int) -> Fraction:
         total += term
         xp /= x2
         tail = abs(term) * x2 / (x2 - 1)
-        if tail < Fraction(1, 10 ** 220):
+        if tail < Fraction(1, 10**220):
             break
         k += 1
     return total
@@ -167,23 +168,21 @@ LOG2E_F = to_f64(Fraction(1) / LN2)
 # sanity: the splits must be exact where the laws demand it
 assert (int(f64_bits(PI2_HI_F)) & ((1 << 14) - 1)) == 0, "PI2_HI must carry 14 trailing zero bits"
 assert (int(f64_bits(LN2_HI_F)) & ((1 << 21) - 1)) == 0, "LN2_HI must carry 21 trailing zero bits"
-assert PI2_HI + PI2_LO + PI2_LO2 - PI2 < Fraction(1, 10 ** 130), "pi/2 split must exceed 130 bits"
-assert LN2_HI + LN2_LO - LN2 < Fraction(1, 10 ** 130), "ln2 split must exceed 130 bits"
+assert PI2_HI + PI2_LO + PI2_LO2 - PI2 < Fraction(1, 10**130), "pi/2 split must exceed 130 bits"
+assert LN2_HI + LN2_LO - LN2 < Fraction(1, 10**130), "ln2 split must exceed 130 bits"
 
 # ── certified bounds (exact Fraction math) ────────────────────────────
 
 exp_trunc = EXP_R ** (EXP_N + 1) / factorial(EXP_N + 1)
 exp_min_result = Fraction(7046, 10000)  # under-estimate of e^-0.35 = 0.70468
 exp_terms = Fraction(142, 100)  # over-bound of e^0.35 = 1.41906
-EXP_REL_BOUND = over_bound(
-    exp_trunc / exp_min_result + 2 * EXP_N * U * exp_terms / exp_min_result
-)
+EXP_REL_BOUND = over_bound(exp_trunc / exp_min_result + 2 * EXP_N * U * exp_terms / exp_min_result)
 
 atanh_trunc = 2 * (ATANH_Z ** (2 * ATANH_N + 3) / (2 * ATANH_N + 3))
 atanh_terms = Fraction(348, 1000)  # over-bound of 2*atanh(0.172) = 0.34711
 LN_ABS_BOUND = over_bound(atanh_trunc + 2 * (ATANH_N + 1) * U * atanh_terms + 3 * U)
 
-t_max = SIN_R ** 2
+t_max = SIN_R**2
 sin_s_min = Fraction(85, 100)  # |S| >= 1 - t/6 - t^2/120 ... >= 0.85 on t <= 0.64
 sin_terms = Fraction(112, 100)  # over-bound of sinh(0.8)/0.8 = 1.1101
 SIN_CORE_BOUND = over_bound(
@@ -216,7 +215,9 @@ TAN_ABS_BOUND = over_bound(SIN_CORE_BOUND + COS_CORE_BOUND + 2 * RED_RHO + 2 * U
 POW_ABS_BOUND = over_bound(
     # c^r = exp(r * ln c): the ln error scaled by r <= 64, plus the
     # product rounding, plus the exp relative bound on |result| <= 1
-    Fraction(64) * LN_ABS_BOUND + 64 * LN2 * U + U
+    Fraction(64) * LN_ABS_BOUND
+    + 64 * LN2 * U
+    + U
     + (Fraction(1) / Fraction(10000)) * 0  # placeholder keeps the sum exact
     + EXP_REL_BOUND
 )
@@ -337,6 +338,7 @@ def det_pow(c, r):
 
 # ── measured vs certified: dense probes against f64 libm ─────────────
 
+
 def measure(fn, oracle, points, name):
     worst = 0.0
     worst_x = 0.0
@@ -368,15 +370,42 @@ def main():
     print("  measured (dense probes vs f64 libm):")
     grid = 50_000
     m = 0.0
-    m = max(m, measure(det_exp, math.exp, [-64.0 + i * 64.0 / grid for i in range(grid + 1)], "exp"))
-    m = max(m, measure(det_ln, math.log, [10 ** (-9 + 9 * i / grid) for i in range(grid + 1)] + [1.0 - i / grid for i in range(grid)], "ln"))
+    m = max(
+        m, measure(det_exp, math.exp, [-64.0 + i * 64.0 / grid for i in range(grid + 1)], "exp")
+    )
+    m = max(
+        m,
+        measure(
+            det_ln,
+            math.log,
+            [10 ** (-9 + 9 * i / grid) for i in range(grid + 1)]
+            + [1.0 - i / grid for i in range(grid)],
+            "ln",
+        ),
+    )
     m = max(m, measure(det_sin, math.sin, [i * 4 * math.pi / grid for i in range(grid + 1)], "sin"))
     m = max(m, measure(det_cos, math.cos, [i * 4 * math.pi / grid for i in range(grid + 1)], "cos"))
-    m = max(m, measure(det_tan, math.tan, [i * 0.45 * math.pi / grid for i in range(grid + 1)], "tan"))
-    m = max(m, measure(lambda c: det_pow(c, 1.1023), lambda c: c ** 1.1023,
-                       [10 ** (-9 + 4 * i / grid) for i in range(grid + 1)], "pow(c,1.1)"))
-    m = max(m, measure(lambda r: det_pow(0.995, r), lambda r: 0.995 ** r,
-                       [i * 16.0 / grid for i in range(grid + 1)], "pow(0.995,r)"))
+    m = max(
+        m, measure(det_tan, math.tan, [i * 0.45 * math.pi / grid for i in range(grid + 1)], "tan")
+    )
+    m = max(
+        m,
+        measure(
+            lambda c: det_pow(c, 1.1023),
+            lambda c: c**1.1023,
+            [10 ** (-9 + 4 * i / grid) for i in range(grid + 1)],
+            "pow(c,1.1)",
+        ),
+    )
+    m = max(
+        m,
+        measure(
+            lambda r: det_pow(0.995, r),
+            lambda r: 0.995**r,
+            [i * 16.0 / grid for i in range(grid + 1)],
+            "pow(0.995,r)",
+        ),
+    )
     worst32 = 0.0
     for i in range(grid + 1):
         x = i * 0.45 * math.pi / grid
@@ -407,22 +436,27 @@ HEADER = """\
 
 def _arr(name, coeffs, comment):
     desc = ",\n    ".join(rust_lit(to_f64(c)) for c in reversed(coeffs))
-    return (
-        f"/// {comment}\n"
-        f"pub(crate) const {name}: [f64; {len(coeffs)}] = [\n    {desc},\n];\n\n"
-    )
+    return f"/// {comment}\npub(crate) const {name}: [f64; {len(coeffs)}] = [\n    {desc},\n];\n\n"
 
 
 def emit_tables():
     body = HEADER
-    body += _arr("EXP_COEFFS", EXP_COEFFS,
-                 "exp core on r in [-0.35, 0.35]: sum r^k / k!, ascending k")
-    body += _arr("ATANH_COEFFS", ATANH_COEFFS,
-                 "atanh core for ln: atanh(z) = z * sum z^2k / (2k+1), ascending k")
-    body += _arr("SIN_COEFFS", SIN_COEFFS,
-                 "sin core: sin(red) = red * sum (red^2)^k * (-1)^k / (2k+1)!, ascending k")
-    body += _arr("COS_COEFFS", COS_COEFFS,
-                 "cos core: cos(red) = sum (red^2)^k * (-1)^k / (2k)!, ascending k")
+    body += _arr(
+        "EXP_COEFFS", EXP_COEFFS, "exp core on r in [-0.35, 0.35]: sum r^k / k!, ascending k"
+    )
+    body += _arr(
+        "ATANH_COEFFS",
+        ATANH_COEFFS,
+        "atanh core for ln: atanh(z) = z * sum z^2k / (2k+1), ascending k",
+    )
+    body += _arr(
+        "SIN_COEFFS",
+        SIN_COEFFS,
+        "sin core: sin(red) = red * sum (red^2)^k * (-1)^k / (2k+1)!, ascending k",
+    )
+    body += _arr(
+        "COS_COEFFS", COS_COEFFS, "cos core: cos(red) = sum (red^2)^k * (-1)^k / (2k)!, ascending k"
+    )
     body += f"""/// Cody-Waite pi/2 triple: HI carries 14 trailing zero bits (k*HI is
 /// exact for |k| <= 2^14), LO + LO2 carry the rest; the three parts
 /// sum to the correctly-rounded f64 pi/2 beyond 130 bits.
@@ -472,50 +506,104 @@ def emit_vectors():
     its bits are the bits the Rust module must produce."""
     single = []  # (name, x_bits, y_bits)
     power = []  # (c_bits, r_bits, y_bits)
-    for x in [0.0, -1e-12, -0.001, -0.005208333, -0.0226757, -0.0231,
-              -0.125, -0.3466, -0.35, -1.0, -3.0, -2.9999999,
-              -8.0, -32.0, -63.999, -64.0]:
+    for x in [
+        0.0,
+        -1e-12,
+        -0.001,
+        -0.005208333,
+        -0.0226757,
+        -0.0231,
+        -0.125,
+        -0.3466,
+        -0.35,
+        -1.0,
+        -3.0,
+        -2.9999999,
+        -8.0,
+        -32.0,
+        -63.999,
+        -64.0,
+    ]:
         single.append(("exp", f64_bits(x), f64_bits(det_exp(x))))
-    for x in [1.0, 0.9999, 0.9994, 0.995, 0.99, 0.5, 0.47, 0.04,
-              0.7071067811865476, 0.7071067811865475,
-              1.4142135623730951 / 2, 1.4142135623730951 / 4,
-              1e-8, 2.0 ** -30]:
+    for x in [
+        1.0,
+        0.9999,
+        0.9994,
+        0.995,
+        0.99,
+        0.5,
+        0.47,
+        0.04,
+        0.7071067811865476,
+        0.7071067811865475,
+        1.4142135623730951 / 2,
+        1.4142135623730951 / 4,
+        1e-8,
+        2.0**-30,
+    ]:
         single.append(("ln", f64_bits(x), f64_bits(det_ln(x))))
     pi2 = PI2_HI_F
-    for x in [0.0, 1e-12, 1e-6, 0.1, 0.2849, 0.7853981633974483,
-              pi2 - 1e-12, pi2, pi2 + 1e-12, 1.413716694115407,
-              math.pi, 1.5 * pi2, 2.0 * math.pi, 3.0 * pi2,
-              4.0 * math.pi, 4.0 * math.pi - 1e-9]:
+    for x in [
+        0.0,
+        1e-12,
+        1e-6,
+        0.1,
+        0.2849,
+        0.7853981633974483,
+        pi2 - 1e-12,
+        pi2,
+        pi2 + 1e-12,
+        1.413716694115407,
+        math.pi,
+        1.5 * pi2,
+        2.0 * math.pi,
+        3.0 * pi2,
+        4.0 * math.pi,
+        4.0 * math.pi - 1e-9,
+    ]:
         single.append(("sin", f64_bits(x), f64_bits(det_sin(x))))
         single.append(("cos", f64_bits(x), f64_bits(det_cos(x))))
-    for x in [0.0, 1e-9, 0.7853981633974483, 1.0, 1.2, 1.4,
-              1.413716694115407, 0.45 * math.pi]:
+    for x in [0.0, 1e-9, 0.7853981633974483, 1.0, 1.2, 1.4, 1.413716694115407, 0.45 * math.pi]:
         single.append(("tan", f64_bits(x), f64_bits(det_tan(x))))
-    for c, r in [(0.0, 1.1023), (1.0, 5.5125), (0.9994, 1.0),
-                 (0.9994, 4.3537414965986395), (0.995, 1.0884),
-                 (0.99, 2.75625), (0.04, 0.0226757),
-                 (0.04, 1.0 / 88.2), (0.5, 5.5125), (0.9999, 4.3537)]:
+    for c, r in [
+        (0.0, 1.1023),
+        (1.0, 5.5125),
+        (0.9994, 1.0),
+        (0.9994, 4.3537414965986395),
+        (0.995, 1.0884),
+        (0.99, 2.75625),
+        (0.04, 0.0226757),
+        (0.04, 1.0 / 88.2),
+        (0.5, 5.5125),
+        (0.9999, 4.3537),
+    ]:
         power.append((f64_bits(c), f64_bits(r), f64_bits(det_pow(c, r))))
 
-    lines = [HEADER,
-             "// The golden bit vectors: (x_bits, y_bits) pairs the test tree\n"
-             "// pins bit for bit, plus the two-input det_pow table. Produced\n"
-             "// by the generator's own simulation of the algorithm (same\n"
-             "// IEEE-754 ops, same order, same round-half-away).\n\n",
-             "/// One single-input golden vector: the input's bit pattern and\n"
-             "/// the exact bits the lane must return.\n"
-             "pub struct DetVector {\n    pub name: &'static str,\n    pub xb: u64,\n    pub yb: u64,\n}\n\n"
-             "/// One det_pow golden vector: base bits, exponent bits, result bits.\n"
-             "pub struct PowVector {\n    pub cb: u64,\n    pub rb: u64,\n    pub yb: u64,\n}\n\n",
-             "pub(crate) const VECTORS: &[DetVector] = &[\n"]
+    lines = [
+        HEADER,
+        "// The golden bit vectors: (x_bits, y_bits) pairs the test tree\n"
+        "// pins bit for bit, plus the two-input det_pow table. Produced\n"
+        "// by the generator's own simulation of the algorithm (same\n"
+        "// IEEE-754 ops, same order, same round-half-away).\n\n",
+        "/// One single-input golden vector: the input's bit pattern and\n"
+        "/// the exact bits the lane must return.\n"
+        "pub struct DetVector {\n    pub name: &'static str,\n    pub xb: u64,\n    pub yb: u64,\n}\n\n"
+        "/// One det_pow golden vector: base bits, exponent bits, result bits.\n"
+        "pub struct PowVector {\n    pub cb: u64,\n    pub rb: u64,\n    pub yb: u64,\n}\n\n",
+        "pub(crate) const VECTORS: &[DetVector] = &[\n",
+    ]
     for name, xb, yb in single:
         x = bits_f64(xb)
-        lines.append(f'    DetVector {{ name: "{name}({rust_lit(x)})", xb: {xb:#018x}, yb: {yb:#018x} }},\n')
+        lines.append(
+            f'    DetVector {{ name: "{name}({rust_lit(x)})", xb: {xb:#018x}, yb: {yb:#018x} }},\n'
+        )
     lines.append("];\n\npub(crate) const POW_VECTORS: &[PowVector] = &[\n")
     for cb, rb, yb in power:
         c = bits_f64(cb)
         r = bits_f64(rb)
-        lines.append(f'    PowVector {{ cb: {cb:#018x}, rb: {rb:#018x}, yb: {yb:#018x} }}, // pow({rust_lit(c)}, {rust_lit(r)})\n')
+        lines.append(
+            f"    PowVector {{ cb: {cb:#018x}, rb: {rb:#018x}, yb: {yb:#018x} }}, // pow({rust_lit(c)}, {rust_lit(r)})\n"
+        )
     lines.append("];\n")
     with open("test/engine/detmath_vectors.rs", "w") as f:
         f.write("".join(lines))

@@ -180,12 +180,10 @@ def _discovery(ledger: Ledger, binary: str) -> None:
             rc == 1 and "Some checks failed" in out
         )
         if verdict_ok and summary_ok:
-            verdict = (
-                "kernel verified supported"
-                if supported
-                else "kernel verified unsupported"
+            verdict = "kernel verified supported" if supported else "kernel verified unsupported"
+            ledger.pass_row(
+                "doctor prints the kernel verdict", f"{verdict}, rc {rc} matches the summary"
             )
-            ledger.pass_row("doctor prints the kernel verdict", f"{verdict}, rc {rc} matches the summary")
         else:
             ledger.fail_row(
                 "doctor prints the kernel verdict",
@@ -213,9 +211,7 @@ def _fatal_input(ledger: Ledger, binary: str) -> None:
                 ledger.fail_row(name, f"rc={rc}: {out[:80]}")
 
         rc, out = run_cli(binary, ["sttus"])
-        suggestion = (
-            "did you mean" in out or "a similar subcommand exists" in out
-        )
+        suggestion = "did you mean" in out or "a similar subcommand exists" in out
         if rc == 2 and suggestion:
             ledger.pass_row("typo verb gets the did-you-mean tip", "suggestion carried")
         else:
@@ -226,9 +222,7 @@ def _fatal_input(ledger: Ledger, binary: str) -> None:
 
         rc, out = run_cli(binary, ["on", "--preset"])
         if rc == 2 and "a value is required" in out:
-            ledger.pass_row(
-                "on --preset without a value refused at parse", "exit 2"
-            )
+            ledger.pass_row("on --preset without a value refused at parse", "exit 2")
         else:
             ledger.fail_row(
                 "on --preset without a value refused at parse",
@@ -364,20 +358,14 @@ def _loading_lane(ledger: Ledger, binary: str) -> None:
                 binary, ["--check-update"], env_extra=env_extra
             )
             plain = re.sub(r"\x1b\[[0-9;]*m", "", pty_text)
-            starts = [
-                i
-                for i in range(len(plain))
-                if plain.startswith("\r" + label_prefix, i)
-            ]
+            starts = [i for i in range(len(plain)) if plain.startswith("\r" + label_prefix, i)]
             if rc == 1 and "do not use sudo" in out_stdout + plain and not starts:
                 ledger.pass_row(
                     f"{name} — the root polarity",
                     "the guard refuses before the lane arms, the pty stays frame-free",
                 )
                 continue
-            stdout_clean = (
-                rc == 0 and "\r" not in out_stdout and label_prefix not in out_stdout
-            )
+            stdout_clean = rc == 0 and "\r" not in out_stdout and label_prefix not in out_stdout
             seat_ok = True
             clear_ok = True
             if starts:
@@ -390,17 +378,19 @@ def _loading_lane(ledger: Ledger, binary: str) -> None:
                         break
                     frames.append(plain[i + draw_head : close])
                 if seat == "-":
-                    seat_ok = seat_ok and bool(frames) and all(
-                        ch in "-\\|/" for frame in frames for ch in frame
+                    seat_ok = (
+                        seat_ok
+                        and bool(frames)
+                        and all(ch in "-\\|/" for frame in frames for ch in frame)
                     )
                     # The drawn line's cells: the bracket prefix, the
                     # frame's one cell, the closing bracket.
                     clear_width = len(label_prefix) + 1 + 1
                 else:
-                    seat_ok = seat_ok and bool(frames) and all(
-                        0x2800 <= ord(ch) <= 0x28FF
-                        for frame in frames
-                        for ch in frame
+                    seat_ok = (
+                        seat_ok
+                        and bool(frames)
+                        and all(0x2800 <= ord(ch) <= 0x28FF for frame in frames for ch in frame)
                     )
                     clear_width = len(label_prefix) + 2 + 1
                 clear = "\r" + " " * clear_width + "\r"
@@ -461,14 +451,8 @@ def _loading_estate(ledger: Ledger, binary: str) -> None:
             label_prefix = f"[{seat}... "
             rc, out_stdout, pty_text = _pty_stderr_run(binary, [verb])
             plain = re.sub(r"\x1b\[[0-9;]*m", "", pty_text)
-            starts = [
-                i
-                for i in range(len(plain))
-                if plain.startswith("\r" + label_prefix, i)
-            ]
-            stdout_clean = (
-                "\r" not in out_stdout and label_prefix not in out_stdout
-            )
+            starts = [i for i in range(len(plain)) if plain.startswith("\r" + label_prefix, i)]
+            stdout_clean = "\r" not in out_stdout and label_prefix not in out_stdout
             seat_ok = True
             clear_ok = True
             if starts:
@@ -483,10 +467,10 @@ def _loading_estate(ledger: Ledger, binary: str) -> None:
                 # The helix seat: every frame is two braille cells
                 # (the UTF-8 door's table; a strand is three bytes per
                 # cell, so the drawn CELL width is two cells).
-                seat_ok = seat_ok and bool(frames) and all(
-                    0x2800 <= ord(ch) <= 0x28FF
-                    for frame in frames
-                    for ch in frame
+                seat_ok = (
+                    seat_ok
+                    and bool(frames)
+                    and all(0x2800 <= ord(ch) <= 0x28FF for frame in frames for ch in frame)
                 )
                 clear_width = len(label_prefix) + 2 + 1
                 clear = "\r" + " " * clear_width + "\r"
@@ -605,9 +589,7 @@ def _tapless_doors(ledger: Ledger, binary: str, full_mode: bool) -> None:
 
         rc, out = run_cli(binary, ["status"])
         if rc == 0 and out:
-            ledger.pass_row(
-                "status without tap prints the honest posture", "rc 0"
-            )
+            ledger.pass_row("status without tap prints the honest posture", "rc 0")
         else:
             ledger.fail_row(
                 "status without tap prints the honest posture",

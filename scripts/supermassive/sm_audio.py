@@ -53,16 +53,24 @@ _KEY_A = 30
 _INJECT_KEYS = (_KEY_Q, _KEY_W, _KEY_E, _KEY_R, _KEY_A)
 
 _AUDIO_EXTENSIONS = (
-    ".wav", ".wave", ".ogg", ".oga", ".flac", ".mp3", ".aiff", ".aif",
-    ".opus", ".mka", ".au", ".snd",
+    ".wav",
+    ".wave",
+    ".ogg",
+    ".oga",
+    ".flac",
+    ".mp3",
+    ".aiff",
+    ".aif",
+    ".opus",
+    ".mka",
+    ".au",
+    ".snd",
 )
 
 
 def _run(cmd: list[str], timeout: int = 60) -> tuple[int, str]:
     try:
-        proc = subprocess.run(
-            cmd, capture_output=True, text=True, timeout=timeout
-        )
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         return proc.returncode, (proc.stdout + proc.stderr).strip()
     except (OSError, subprocess.TimeoutExpired) as exc:
         return 127, f"{type(exc).__name__}: {exc}"
@@ -182,9 +190,7 @@ class _KeyboardInjector:
             self.fd = -1
 
 
-def battery(
-    ledger: Ledger, binary: str, user: str, tree_root: str, root_lane: bool = True
-) -> None:
+def battery(ledger: Ledger, binary: str, user: str, tree_root: str, root_lane: bool = True) -> None:
     """The whole real-usage family; rows land on the ledger.
 
     The root lane rides all three stages; the rootless self-test lane
@@ -273,9 +279,7 @@ def _zero_config(ledger: Ledger, binary: str) -> None:
                 # The doctor's rc is its verdict's polarity (0 all
                 # clear, 1 some check failed — both honest shapes);
                 # every other discovery verb must exit 0.
-                honest = proc.returncode == 0 or (
-                    args == ["doctor"] and proc.returncode == 1
-                )
+                honest = proc.returncode == 0 or (args == ["doctor"] and proc.returncode == 1)
                 if not honest:
                     surfaces_ok = False
                     detail = f"{args} rc={proc.returncode}"
@@ -442,14 +446,12 @@ def _real_usage(ledger: Ledger, binary: str, user: str) -> None:
             # gate, the rc stays 1, and the chain below it cannot run.
             if rc == 1 and "unprivileged bpf" in out:
                 ledger.pass_row(
-                    "on as the real user refuses at the kernel's "
-                    "unprivileged-bpf gate",
+                    "on as the real user refuses at the kernel's unprivileged-bpf gate",
                     f"posture {posture}: {out.splitlines()[0][:54]}",
                 )
             else:
                 ledger.fail_row(
-                    "on as the real user refuses at the kernel's "
-                    "unprivileged-bpf gate",
+                    "on as the real user refuses at the kernel's unprivileged-bpf gate",
                     f"posture {posture}, rc={rc}: {out[:400]}",
                 )
             _run([binary, "detach"])
@@ -463,8 +465,7 @@ def _real_usage(ledger: Ledger, binary: str, user: str) -> None:
                 # would be the product refusing what the kernel
                 # allows.
                 ledger.pass_row(
-                    f"{user} turns the sound on at posture {posture} "
-                    "(the narrowed gate)",
+                    f"{user} turns the sound on at posture {posture} (the narrowed gate)",
                     "the era-aware law: no refusal the kernel would not make",
                 )
             else:
@@ -475,8 +476,7 @@ def _real_usage(ledger: Ledger, binary: str, user: str) -> None:
         else:
             if posture != 0 and narrowed:
                 ledger.fail_row(
-                    f"{user} turns the sound on at posture {posture} "
-                    "(the narrowed gate)",
+                    f"{user} turns the sound on at posture {posture} (the narrowed gate)",
                     f"rc={rc}: {out[:400]}",
                 )
                 _run([binary, "detach"])
@@ -574,7 +574,7 @@ def _real_usage(ledger: Ledger, binary: str, user: str) -> None:
             ledger.fail_row(
                 "the synthesizer renders real PCM frames",
                 f"no ALSA PCM reached RUNNING or XRUN — states seen per "
-                f"card: { {c: sorted(s) for c, s in sorted(states_seen.items())} or 'none'} "
+                f"card: { {c: sorted(s) for c, s in sorted(states_seen.items())} or 'none' } "
                 f"(a stream that never rendered reads OPEN/CLOSED)",
             )
 
@@ -650,6 +650,7 @@ def _real_usage(ledger: Ledger, binary: str, user: str) -> None:
                 "on after detach refuses honestly (back to the tap-less door)",
                 f"rc={rc}: {out[:120]}",
             )
+
 
 def _unpriv_bpf_disabled() -> int:
     """The kernel's unprivileged-bpf posture (night-badas-4 round 5).
@@ -757,8 +758,7 @@ def _narrowed_unpriv_gate() -> bool:
 def _raw_pinned_map_op(user: str) -> tuple[int, str]:
     """One plain-user pinned-fd op, measured: the kernel's answer,
     not the model's."""
-    return _run(["sudo", "-u", user, "python3", "-c", _RAW_OP_SNIPPET],
-                timeout=30)
+    return _run(["sudo", "-u", user, "python3", "-c", _RAW_OP_SNIPPET], timeout=30)
 
 
 def _write_sysctl(value: str) -> tuple[int, str]:

@@ -74,8 +74,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sm_audio import battery as audio_battery  # noqa: E402
 from sm_btf import battery as btf_battery  # noqa: E402
-from sm_idle import battery as idle_battery  # noqa: E402
-from sm_repro import battery as repro_battery  # noqa: E402
 from sm_env import (  # noqa: E402
     asound_cards,
     bpffs_mounted,
@@ -86,8 +84,10 @@ from sm_env import (  # noqa: E402
     parse_kernel_release,
     run,
 )
+from sm_idle import battery as idle_battery  # noqa: E402
 from sm_journey import battery as journey_battery  # noqa: E402
 from sm_report import Ledger, Step  # noqa: E402
+from sm_repro import battery as repro_battery  # noqa: E402
 from sm_static import battery as static_battery  # noqa: E402
 from sm_storm import battery as storm_battery  # noqa: E402
 from sm_tap import battery as tap_battery  # noqa: E402
@@ -128,9 +128,7 @@ def _env_probes(ledger: Ledger) -> None:
         if btf_present():
             ledger.pass_row("vmlinux BTF is present", "the fentry chain step is available")
         else:
-            ledger.info(
-                "vmlinux BTF is absent", "the chain falls back to kprobes — still proven"
-            )
+            ledger.info("vmlinux BTF is absent", "the chain falls back to kprobes — still proven")
 
         if lockdown_blocks_bpf():
             ledger.fail_row(
@@ -163,9 +161,7 @@ def _ensure_user(ledger: Ledger, user: str) -> None:
     with Step(ledger, f"the real user ({user})"):
         rc, out = run(["id", "-u", user])
         if rc != 0:
-            rc, out = run(
-                ["useradd", "-m", "-s", "/bin/bash", user], timeout=30
-            )
+            rc, out = run(["useradd", "-m", "-s", "/bin/bash", user], timeout=30)
             if rc != 0:
                 ledger.fail_row(
                     f"the real user {user} exists",

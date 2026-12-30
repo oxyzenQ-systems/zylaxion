@@ -180,9 +180,7 @@ def battery(ledger: Ledger, binary: str, user: str) -> None:
         time.sleep(1.5)
         pid = _player_pid(user)
         if not pid:
-            ledger.fail_row(
-                "the witness's player runs", "no zylaxion process under the user"
-            )
+            ledger.fail_row("the witness's player runs", "no zylaxion process under the user")
             _run([binary, "detach"])
             return
 
@@ -266,8 +264,7 @@ def battery(ledger: Ledger, binary: str, user: str) -> None:
         elif watch[0] <= 1:
             ledger.pass_row(
                 "the watcher stays at the 60 s backstop while silent",
-                f"voluntary +{watch[0]} (<= 1, the last-resort backstop) over "
-                f"{SILENT_WINDOW_S}s",
+                f"voluntary +{watch[0]} (<= 1, the last-resort backstop) over {SILENT_WINDOW_S}s",
             )
         else:
             ledger.fail_row(
@@ -302,9 +299,7 @@ def battery(ledger: Ledger, binary: str, user: str) -> None:
                 name: cstates_after.get(name, 0) - cstates_before.get(name, 0)
                 for name in sorted(set(cstates_before) | set(cstates_after))
             }
-            pretty = ", ".join(
-                f"{name} +{d_us}us" for name, d_us in deltas.items() if d_us > 0
-            )
+            pretty = ", ".join(f"{name} +{d_us}us" for name, d_us in deltas.items() if d_us > 0)
             ledger.info(
                 "the cpuidle residency rows (measured, recorded — not gated)",
                 pretty or "no residency growth in the exposed states",

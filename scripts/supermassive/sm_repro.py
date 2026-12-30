@@ -11,8 +11,6 @@ RECORDED, never swallowed: the stamps are the gate, the full binary
 equality is the stronger property the toolchain may or may not grant.
 """
 
-import re
-
 from sm_env import run
 from sm_report import Ledger, Step
 

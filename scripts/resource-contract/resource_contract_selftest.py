@@ -30,17 +30,6 @@ sys.dont_write_bytecode = True
 # the engine family.
 sys.path.insert(0, __file__.rsplit("/", 1)[0] if "/" in __file__ else ".")
 
-from resource_contract_proc import (  # noqa: E402
-    CLK_TCK,
-    PAGE_SIZE,
-    bytes_to_mb,
-    cpu_percent,
-    kb_to_mb,
-    parse_bpftool_bytes,
-    parse_stat_field,
-    read_stat,
-    read_status_rss,
-)
 from resource_contract import (  # noqa: E402
     RRC_REPORT_BEGIN,
     RRC_REPORT_END,
@@ -52,6 +41,17 @@ from resource_contract import (  # noqa: E402
     window_cpu_pct,
     window_rss,
     write_report,
+)
+from resource_contract_proc import (  # noqa: E402
+    CLK_TCK,
+    PAGE_SIZE,
+    bytes_to_mb,
+    cpu_percent,
+    kb_to_mb,
+    parse_bpftool_bytes,
+    parse_stat_field,
+    read_stat,
+    read_status_rss,
 )
 from resource_contract_smaps import (  # noqa: E402
     parse_smaps,
@@ -76,12 +76,12 @@ def self_test() -> int:
     # exit_code) — the shape every measured kernel prints; the
     # context switches do NOT live here.
     rest = ["0"] * 50
-    rest[0] = "R"      # state (field 3)
-    rest[7] = "10"     # minflt (field 10)
-    rest[9] = "45"     # majflt (field 12)
-    rest[11] = "30"    # utime (field 14)
-    rest[12] = "20"    # stime (field 15)
-    rest[17] = "8"     # num_threads (field 20)
+    rest[0] = "R"  # state (field 3)
+    rest[7] = "10"  # minflt (field 10)
+    rest[9] = "45"  # majflt (field 12)
+    rest[11] = "30"  # utime (field 14)
+    rest[12] = "20"  # stime (field 15)
+    rest[17] = "8"  # num_threads (field 20)
     line = "12345 (zy lax ion) " + " ".join(rest)
     stat = parse_stat_field(line)
     check("stat parser: utime", stat is not None and stat["utime"] == 30)
@@ -96,26 +96,22 @@ def self_test() -> int:
     # caught (a canned line that disagreed with the real shape).
     with open(f"/proc/{os.getpid()}/stat", encoding="utf-8") as _fh:
         _own = _fh.read()
-    check("stat parser: the real self line parses",
-          parse_stat_field(_own) is not None)
-    check("stat reader: the real self process reads",
-          read_stat(os.getpid()) is not None)
-    check("status reader: the real self process reads",
-          read_status_rss(os.getpid()) is not None)
+    check("stat parser: the real self line parses", parse_stat_field(_own) is not None)
+    check("stat reader: the real self process reads", read_stat(os.getpid()) is not None)
+    check("status reader: the real self process reads", read_status_rss(os.getpid()) is not None)
 
     # The bpftool parsers: every output shape the tool versions print.
-    check("bpftool modern memory",
-          parse_bpftool_bytes("memory: 12288\nflags: 0x1") == 12288)
-    check("bpftool mid-era memlocked",
-          parse_bpftool_bytes("memlocked: 4096") == 4096)
-    check("bpftool pages",
-          parse_bpftool_bytes("pages: 3") == 3 * PAGE_SIZE)
+    check("bpftool modern memory", parse_bpftool_bytes("memory: 12288\nflags: 0x1") == 12288)
+    check("bpftool mid-era memlocked", parse_bpftool_bytes("memlocked: 4096") == 4096)
+    check("bpftool pages", parse_bpftool_bytes("pages: 3") == 3 * PAGE_SIZE)
     check("bpftool none", parse_bpftool_bytes("flags: 0x1") is None)
 
     # The math helpers: the tick-to-percent law and the unit moves.
-    check("cpu percent: one core over one second",
-          abs(cpu_percent(2 * 100, 2.0) - 100.0) < 1e-9
-          if CLK_TCK == 100 else True, f"CLK_TCK {CLK_TCK}")
+    check(
+        "cpu percent: one core over one second",
+        abs(cpu_percent(2 * 100, 2.0) - 100.0) < 1e-9 if CLK_TCK == 100 else True,
+        f"CLK_TCK {CLK_TCK}",
+    )
     check("cpu percent: zero wall", cpu_percent(100, 0.0) == 0.0)
     check("kb to mb", abs(kb_to_mb(5120) - 5.0) < 1e-9)
     check("bytes to mb", abs(bytes_to_mb(4 * 1024 * 1024) - 4.0) < 1e-9)
@@ -123,8 +119,7 @@ def self_test() -> int:
     # The injector byte shapes: the exact structs the kernel parses.
     dev = Injector._user_dev()
     check("uinput_user_dev shape", len(dev) == 1116, f"{len(dev)} bytes")
-    check("input_event shape",
-          len(struct.pack("qqHHi", 0, 0, 1, 30, 1)) == 24)
+    check("input_event shape", len(struct.pack("qqHHi", 0, 0, 1, 30, 1)) == 24)
     inj = Injector("selftest", 5.0)
     check("injector period", abs(inj.period - 0.2) < 1e-9)
     check("injector zero rate period", Injector("x", 0.0).period == 0.2)
@@ -152,8 +147,7 @@ def self_test() -> int:
     pct, honest = window_cpu_pct(samples)
     check("window cpu honest", honest)
     expected = cpu_percent(60, 2.0)
-    check("window cpu value", abs(pct - expected) < 1e-6,
-          f"pct {pct:.2f} expected {expected:.2f}")
+    check("window cpu value", abs(pct - expected) < 1e-6, f"pct {pct:.2f} expected {expected:.2f}")
     peak, hwm = window_rss(samples)
     check("window rss peak+hwm", peak == 1100 and hwm == 1100)
     dead = [Sample(t, 0, None, None, 0, 0, 0, 0, False)]
@@ -191,25 +185,31 @@ def self_test() -> int:
         "Rss:                   4 kB\n"
     )
     dec = parse_smaps(canned)
-    check("smaps parses names", len(dec["mappings"]) == 3,
-          f"got {len(dec['mappings'])}")
+    check("smaps parses names", len(dec["mappings"]) == 3, f"got {len(dec['mappings'])}")
     top = dec["mappings"][0]
-    check("smaps aggregates per name",
-          top["name"] == "/usr/bin/zylaxion" and top["rss_kb"] == 768,
-          f"top {top}")
+    check(
+        "smaps aggregates per name",
+        top["name"] == "/usr/bin/zylaxion" and top["rss_kb"] == 768,
+        f"top {top}",
+    )
     anon = dec["mappings"][1]
-    check("smaps anon class named", anon["name"] == "[anon]"
-          and anon["anon_kb"] == 100 and anon["private_kb"] == 128,
-          f"anon {anon}")
+    check(
+        "smaps anon class named",
+        anon["name"] == "[anon]" and anon["anon_kb"] == 100 and anon["private_kb"] == 128,
+        f"anon {anon}",
+    )
     named = [m for m in dec["mappings"] if "memfd" in m["name"]]
-    check("smaps joins spaced names", len(named) == 1
-          and named[0]["name"] == "/memfd:sound (deleted)",
-          f"got {named}")
-    check("smaps carries the raw header line",
-          named[0]["line"].startswith("7f0000300000"),
-          f"got {named[0]['line'][:40]}")
-    check("smaps total", dec["total_rss_kb"] == 960,
-          f"total {dec['total_rss_kb']}")
+    check(
+        "smaps joins spaced names",
+        len(named) == 1 and named[0]["name"] == "/memfd:sound (deleted)",
+        f"got {named}",
+    )
+    check(
+        "smaps carries the raw header line",
+        named[0]["line"].startswith("7f0000300000"),
+        f"got {named[0]['line'][:40]}",
+    )
+    check("smaps total", dec["total_rss_kb"] == 960, f"total {dec['total_rss_kb']}")
     check("smaps empty text is honest", parse_smaps("") == {})
 
     # The sampler: the window slice and the thread's lifecycle.
@@ -234,10 +234,17 @@ def self_test() -> int:
     saved = sys.stdout
     sys.stdout = Cap()  # type: ignore[assignment]
     try:
-        write_report(argparse.Namespace(
-            report="/tmp/rrc-selftest.json", binary="unit-binary",
-            user="zed", sample_ms=50,
-        ), led2, sampler, {"probe": True})
+        write_report(
+            argparse.Namespace(
+                report="/tmp/rrc-selftest.json",
+                binary="unit-binary",
+                user="zed",
+                sample_ms=50,
+            ),
+            led2,
+            sampler,
+            {"probe": True},
+        )
     finally:
         sys.stdout = saved
     blob = "".join(lines)

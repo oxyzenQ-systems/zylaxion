@@ -45,7 +45,10 @@ def run(cmd: list[str], timeout: int = RUN_TIMEOUT) -> tuple[int, str]:
     """A guarded shell out: (rc, combined output). Never raises."""
     try:
         proc = subprocess.run(
-            cmd, capture_output=True, text=True, timeout=timeout,
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
         )
         return proc.returncode, (proc.stdout + proc.stderr).strip()
     except (OSError, subprocess.TimeoutExpired) as exc:
@@ -66,7 +69,7 @@ def parse_stat_field(raw: str) -> dict[str, int] | None:
     close = raw.rfind(")")
     if close < 0:
         return None
-    rest = raw[close + 1:].split()
+    rest = raw[close + 1 :].split()
     if len(rest) < 50:
         return None
     try:
@@ -177,8 +180,7 @@ def tap_memory_bytes(bpftool: str) -> tuple[int, int, list[str], str]:
     for name in entries:
         path = f"{PIN_DIR}/{name}"
         for verb in ("map", "prog", "link"):
-            rc, out = run([bpftool, verb, "show", "pinned", path, "--full"],
-                          timeout=30)
+            rc, out = run([bpftool, verb, "show", "pinned", path, "--full"], timeout=30)
             if rc != 0:
                 continue
             size = parse_bpftool_bytes(out)
@@ -192,6 +194,5 @@ def tap_memory_bytes(bpftool: str) -> tuple[int, int, list[str], str]:
             break
         else:
             rc, out = run([bpftool, "map", "show", "pinned", path], timeout=30)
-            rows.append(f"{name}: unmeasurable (map rc={rc}: "
-                        f"{out[:60] if out else 'no output'})")
+            rows.append(f"{name}: unmeasurable (map rc={rc}: {out[:60] if out else 'no output'})")
     return total, counted, rows, ""

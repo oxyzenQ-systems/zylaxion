@@ -56,6 +56,11 @@ import sys
 import threading
 import time
 
+# The uinput injector is a same-directory sibling (one stage family per
+# module, the scripts LOC cap's policy); sys.path[0] is this directory
+# when the file runs as a script.
+from resource_contract_injector import Injector  # noqa: E402
+
 # The root-owned pycache guard (night-cafe-1): no bytecode caches
 # beside the scripts, at any privilege level.
 sys.dont_write_bytecode = True
@@ -81,19 +86,11 @@ from resource_contract_smaps import (  # noqa: E402
     read_smaps_decomposition,
 )
 
-
 # The verb output contracts (src/commands/sound/lifecycle.rs): the
 # ready row and the player pid `on` prints on success.
 ON_READY_RE = re.compile(r"sound (?:on|already on)")
 ON_PID_RE = re.compile(r"new player pid (\d+)")
 
-UI_SET_EVBIT = 0x40045564
-UI_SET_KEYBIT = 0x40045565
-UI_DEV_CREATE = 0x5501
-UI_DEV_DESTROY = 0x5502
-EV_SYN = 0x00
-EV_KEY = 0x01
-INJECT_KEYS = (30, 31, 32, 33, 34, 35, 36)  # KEY_A..KEY_G
 
 RRC_REPORT_BEGIN = "RRC-REPORT-BEGIN"
 RRC_REPORT_END = "RRC-REPORT-END"
@@ -108,6 +105,7 @@ class Ledger:
     relay) and kept for the JSON report. A FAIL bumps the verdict
     counter; a SKIP names its reason but never fails the session
     (the honest-skip law)."""
+
     def __init__(self) -> None:
         self.results: list[dict[str, str]] = []
         self.contracts: list[dict[str, object]] = []
@@ -123,26 +121,34 @@ class Ledger:
             line += f" ({detail})"
         print(line, flush=True)
 
-    def contract(self, name: str, limit: str, measured: str,
-                 passed: bool) -> None:
+    def contract(self, name: str, limit: str, measured: str, passed: bool) -> None:
         """One contract row: limit, measured number, verdict. Every
         row lands whether it passes or fails — the failing number IS
         the finding."""
-        self.contracts.append({
-            "name": name, "limit": limit, "measured": measured,
-            "verdict": "PASS" if passed else "FAIL",
-        })
+        self.contracts.append(
+            {
+                "name": name,
+                "limit": limit,
+                "measured": measured,
+                "verdict": "PASS" if passed else "FAIL",
+            }
+        )
         if not passed:
             self.fails += 1
-        print(f"RRC-CONTRACT: {name} limit {limit} measured {measured} - "
-              f"{'PASS' if passed else 'FAIL'}", flush=True)
+        print(
+            f"RRC-CONTRACT: {name} limit {limit} measured {measured} - "
+            f"{'PASS' if passed else 'FAIL'}",
+            flush=True,
+        )
 
     def info(self, text: str) -> None:
         print(f"RRC: {text}", flush=True)
 
     def verdict_line(self, ok: bool, detail: str = "") -> None:
-        print("RRC-VERDICT: " + ("PASS" if ok else "FAIL")
-              + (f" ({detail})" if detail else ""), flush=True)
+        print(
+            "RRC-VERDICT: " + ("PASS" if ok else "FAIL") + (f" ({detail})" if detail else ""),
+            flush=True,
+        )
 
     def ok(self) -> bool:
         return self.fails == 0
@@ -156,12 +162,20 @@ class Sample:
     switches, faults, threads. rss is None when the pid raced a read
     (the row stays, the math skips it)."""
 
-    __slots__ = ("t", "ticks", "rss", "hwm", "vctx", "nvctx",
-                 "majflt", "threads", "alive")
+    __slots__ = ("t", "ticks", "rss", "hwm", "vctx", "nvctx", "majflt", "threads", "alive")
 
-    def __init__(self, t: float, ticks: int, rss: int | None,
-                 hwm: int | None, vctx: int, nvctx: int, majflt: int,
-                 threads: int, alive: bool) -> None:
+    def __init__(
+        self,
+        t: float,
+        ticks: int,
+        rss: int | None,
+        hwm: int | None,
+        vctx: int,
+        nvctx: int,
+        majflt: int,
+        threads: int,
+        alive: bool,
+    ) -> None:
         self.t = t
         self.ticks = ticks
         self.rss = rss
@@ -195,14 +209,22 @@ class Sampler:
             stat = read_stat(self.pid)
             pair = read_status_rss(self.pid)
             if stat is None or pair is None:
-                self.samples.append(Sample(now(), 0, None, None, 0, 0, 0,
-                                           0, False))
+                self.samples.append(Sample(now(), 0, None, None, 0, 0, 0, 0, False))
                 self.stop.wait(self.interval)
                 continue
-            self.samples.append(Sample(
-                now(), stat["utime"] + stat["stime"], pair[0], pair[1],
-                pair[2], pair[3], stat["majflt"], stat["threads"], True,
-            ))
+            self.samples.append(
+                Sample(
+                    now(),
+                    stat["utime"] + stat["stime"],
+                    pair[0],
+                    pair[1],
+                    pair[2],
+                    pair[3],
+                    stat["majflt"],
+                    stat["threads"],
+                    True,
+                )
+            )
             self.stop.wait(max(0.0, nxt - now()))
 
     def halt(self) -> None:
@@ -238,16 +260,16 @@ def window_rss(samples: list[Sample]) -> tuple[int | None, int | None]:
     return max(rss), (max(hwm) if hwm else None)
 
 
-def anchor_spread_kb(samples: list[Sample], t_start: float,
-                     anchors: tuple[float, ...]) -> tuple[int | None, list[str]]:
+def anchor_spread_kb(
+    samples: list[Sample], t_start: float, anchors: tuple[float, ...]
+) -> tuple[int | None, list[str]]:
     """The LTS stability reading: the RSS at named anchor times and
     the spread max-min across them — the growth contract's number."""
     rows: list[str] = []
     vals: list[int] = []
     for a in anchors:
         target = t_start + a
-        near = [s for s in samples if s.alive and s.rss is not None
-                and abs(s.t - target) <= 1.0]
+        near = [s for s in samples if s.alive and s.rss is not None and abs(s.t - target) <= 1.0]
         if not near:
             rows.append(f"t+{a:g}s: no sample")
             continue
@@ -259,122 +281,12 @@ def anchor_spread_kb(samples: list[Sample], t_start: float,
     return max(vals) - min(vals), rows
 
 
-# ── the uinput injector (the proven storm shape) ─────────────────────
-
-
-class Injector:
-    """One uinput virtual keyboard typing at a wall-clock rate until
-    stopped. The setup and event formats are the exact bytes the
-    supermassive storm verified live, carried here so the resource
-    contract drives the same kernel input path the E2E drives."""
-
-    def __init__(self, name: str, rate_per_writer: float) -> None:
-        self.name = name
-        self.period = 1.0 / rate_per_writer if rate_per_writer > 0 else 0.2
-        self.fd = -1
-        self.stop = threading.Event()
-        self.thread: threading.Thread | None = None
-        self.error = ""
-        self.presses = 0
-
-    def start(self) -> bool:
-        try:
-            import fcntl
-            self.fd = os.open("/dev/uinput", os.O_WRONLY | os.O_NONBLOCK)
-            for label, req, arg in (
-                ("UI_SET_EVBIT EV_KEY", UI_SET_EVBIT, EV_KEY),
-                ("UI_SET_EVBIT EV_SYN", UI_SET_EVBIT, EV_SYN),
-            ):
-                try:
-                    fcntl.ioctl(self.fd, req, arg)
-                except OSError as exc:
-                    raise OSError(f"{label}: {exc}") from exc
-            for key in INJECT_KEYS:
-                try:
-                    fcntl.ioctl(self.fd, UI_SET_KEYBIT, key)
-                except OSError as exc:
-                    raise OSError(f"UI_SET_KEYBIT {key}: {exc}") from exc
-            os.write(self.fd, self._user_dev())
-            fcntl.ioctl(self.fd, UI_DEV_CREATE)
-        except (OSError, ImportError) as exc:
-            self.error = f"{type(exc).__name__}: {exc}"
-            if self.fd >= 0:
-                os.close(self.fd)
-                self.fd = -1
-            return False
-        self.thread = threading.Thread(target=self._type_loop, daemon=True)
-        self.thread.start()
-        return True
-
-    @staticmethod
-    def _user_dev() -> bytes:
-        """struct uinput_user_dev — 1116 bytes exact, the shape the
-        first live injection validated."""
-        import struct
-        setup = struct.pack(
-            "80sHHHHI" + "64I" * 4,
-            b"zylaxion-resource-contract",
-            0x06,  # BUS_VIRTUAL
-            0x1A,  # id.vendor
-            0x5A,  # id.product
-            0x01,  # id.version
-            0,  # ff_effects_max
-            *([0] * 256),
-        )
-        assert len(setup) == 1116, f"uinput_user_dev is {len(setup)} bytes"
-        return setup
-
-    @staticmethod
-    def _emit(fd: int, ev_type: int, code: int, value: int) -> None:
-        """struct input_event, 64-bit shape — 24 bytes, the kernel
-        timestamps it on write."""
-        import struct
-        os.write(fd, struct.pack("qqHHi", 0, 0, ev_type, code, value))
-
-    def _type_loop(self) -> None:
-        """The deadline-scheduled writer: the next press lands on the
-        wall-clock grid (never sleep-accumulated drift), each press
-        and release rides one SYN frame."""
-        idx = 0
-        while not self.stop.is_set():
-            nxt = now() + self.period
-            try:
-                self._emit(self.fd, EV_KEY, INJECT_KEYS[idx % len(INJECT_KEYS)], 1)
-                self._emit(self.fd, EV_SYN, 0, 0)
-                self.presses += 1
-                rel_deadline = now() + self.period / 4.0
-                rest = rel_deadline - now()
-                if rest > 0:
-                    self.stop.wait(rest)
-                self._emit(self.fd, EV_KEY, INJECT_KEYS[idx % len(INJECT_KEYS)], 0)
-                self._emit(self.fd, EV_SYN, 0, 0)
-            except OSError as exc:
-                self.error = f"{type(exc).__name__}: {exc}"
-                return
-            idx += 1
-            rest = nxt - now()
-            if rest > 0:
-                self.stop.wait(rest)
-
-    def shutdown(self) -> None:
-        self.stop.set()
-        if self.thread is not None:
-            self.thread.join(timeout=5)
-        if self.fd >= 0:
-            try:
-                import fcntl
-                fcntl.ioctl(self.fd, UI_DEV_DESTROY)
-                os.close(self.fd)
-            except OSError:
-                pass
-            self.fd = -1
-
-
 # ── the session phases ───────────────────────────────────────────────
 
 
-def run_as_user(user: str, binary: str, args: list[str],
-                timeout: int = RUN_TIMEOUT) -> tuple[int, str]:
+def run_as_user(
+    user: str, binary: str, args: list[str], timeout: int = RUN_TIMEOUT
+) -> tuple[int, str]:
     return run(["sudo", "-u", user, binary, *args], timeout=timeout)
 
 
@@ -409,8 +321,9 @@ def phase_surface(led: Ledger, args: argparse.Namespace) -> None:
     """The clean-stage law: the payload answers, the kernel is above
     the floor, the tap pins exist, no stale player — never measure a
     dirty stage."""
-    led.info(f"host: kernel {os.uname().release}, "
-             f"python {sys.version.split()[0]}, CLK_TCK {CLK_TCK}")
+    led.info(
+        f"host: kernel {os.uname().release}, python {sys.version.split()[0]}, CLK_TCK {CLK_TCK}"
+    )
     if not os.path.isfile(args.binary) or not os.access(args.binary, os.X_OK):
         led.result("the payload exists and is executable", "FAIL", args.binary)
         return
@@ -418,18 +331,17 @@ def phase_surface(led: Ledger, args: argparse.Namespace) -> None:
 
     rc, out = run([args.binary, "-V"], timeout=30)
     if rc == 0 and out:
-        led.result("the payload answers -V", "PASS",
-                   out.splitlines()[0][:60] if out else "")
+        led.result("the payload answers -V", "PASS", out.splitlines()[0][:60] if out else "")
     else:
         led.result("the payload answers -V", "FAIL", f"rc={rc}: {out[:120]}")
 
     rc, out = run([args.binary, "status"], timeout=60)
     if rc == 0 and "verified unsupported" not in out:
-        led.result("status answers honestly", "PASS",
-                   out.splitlines()[0][:60] if out else "")
+        led.result("status answers honestly", "PASS", out.splitlines()[0][:60] if out else "")
     elif rc == 0:
         led.result(
-            "the kernel is at or above the documented floor", "FAIL",
+            "the kernel is at or above the documented floor",
+            "FAIL",
             "status says verified unsupported - the below-floor refusal "
             "world has its own lanes, this one measures",
         )
@@ -440,11 +352,11 @@ def phase_surface(led: Ledger, args: argparse.Namespace) -> None:
 
     pins = os.listdir(PIN_DIR) if os.path.isdir(PIN_DIR) else []
     if pins:
-        led.result("the tap pins exist under " + PIN_DIR, "PASS",
-                   f"{len(pins)} pinned object(s)")
+        led.result("the tap pins exist under " + PIN_DIR, "PASS", f"{len(pins)} pinned object(s)")
     else:
         led.result(
-            "the tap pins exist under " + PIN_DIR, "FAIL",
+            "the tap pins exist under " + PIN_DIR,
+            "FAIL",
             "the pin directory is absent or empty - the init's attach did "
             "not land; measuring a tap-less session is noise",
         )
@@ -454,8 +366,11 @@ def phase_surface(led: Ledger, args: argparse.Namespace) -> None:
     if rc != 0:
         led.result("no stale player runs at session start", "PASS")
     else:
-        led.result("no stale player runs at session start", "FAIL",
-                   f"pid(s) {out[:60]} already running - a dirty stage")
+        led.result(
+            "no stale player runs at session start",
+            "FAIL",
+            f"pid(s) {out[:60]} already running - a dirty stage",
+        )
 
 
 def phase_tap_memory(led: Ledger, args: argparse.Namespace) -> None:
@@ -467,8 +382,11 @@ def phase_tap_memory(led: Ledger, args: argparse.Namespace) -> None:
     if not os.path.exists(bpftool):
         bpftool = found.strip() if (rc == 0 and found.startswith("/")) else ""
     if not bpftool:
-        led.result("tap memory measured by bpftool", "SKIP",
-                   "no bpftool on this guest - recorded unmeasured")
+        led.result(
+            "tap memory measured by bpftool",
+            "SKIP",
+            "no bpftool on this guest - recorded unmeasured",
+        )
         return
     total, counted, rows, reason = tap_memory_bytes(bpftool)
     for row in rows:
@@ -478,7 +396,8 @@ def phase_tap_memory(led: Ledger, args: argparse.Namespace) -> None:
         return
     if counted == 0:
         led.result(
-            "tap memory measured by bpftool", "SKIP",
+            "tap memory measured by bpftool",
+            "SKIP",
             f"{len(rows)} pin(s) present, none spoke a memory field - "
             "recorded unmeasured, never a zero-byte pass",
         )
@@ -487,7 +406,9 @@ def phase_tap_memory(led: Ledger, args: argparse.Namespace) -> None:
     led.info(f"tap memory: {counted}/{len(rows)} object(s) measured")
     led.contract(
         "kernel tap memory (maps + prog + link)",
-        f"< {args.tap_mb:g} MB", f"{mb:.3f} MB", mb < args.tap_mb,
+        f"< {args.tap_mb:g} MB",
+        f"{mb:.3f} MB",
+        mb < args.tap_mb,
     )
 
 
@@ -505,8 +426,7 @@ def death_diagnosis(led: Ledger, args: argparse.Namespace) -> None:
         fh = None
     try:
         proc = subprocess.Popen(
-            ["sudo", "-u", args.user, "env", "RUST_LOG=debug",
-             args.binary, "_play"],
+            ["sudo", "-u", args.user, "env", "RUST_LOG=debug", args.binary, "_play"],
             stdout=fh or subprocess.DEVNULL,
             stderr=subprocess.STDOUT if fh else subprocess.DEVNULL,
             stdin=subprocess.DEVNULL,
@@ -529,7 +449,8 @@ def death_diagnosis(led: Ledger, args: argparse.Namespace) -> None:
     if fh is not None:
         fh.close()
     led.result(
-        "death diagnosis: the foreground player reproduction", "PASS",
+        "death diagnosis: the foreground player reproduction",
+        "PASS",
         f"{'exited rc=' + str(rc) + ' during the watch' if died else 'survived the 5 s watch'}"
         " - the words follow",
     )
@@ -551,29 +472,37 @@ def phase_cold(led: Ledger, args: argparse.Namespace) -> tuple[int, float]:
     failed and the session stops)."""
     residue = spawn_overhead_s(args.user)
     if residue is not None:
-        led.info(f"sudo spawn residue (best of three /bin/true): "
-                 f"{residue * 1000:.0f} ms - context for the cold row")
+        led.info(
+            f"sudo spawn residue (best of three /bin/true): "
+            f"{residue * 1000:.0f} ms - context for the cold row"
+        )
     t0 = now()
     rc, out = run_as_user(args.user, args.binary, ["on"], timeout=120)
     cold = now() - t0
     if rc != 0 or not ON_READY_RE.search(out):
-        led.result("on reaches the ready answer", "FAIL",
-                   f"rc={rc} after {cold * 1000:.0f} ms: {out[:200]}")
+        led.result(
+            "on reaches the ready answer",
+            "FAIL",
+            f"rc={rc} after {cold * 1000:.0f} ms: {out[:200]}",
+        )
         return 0, cold
     pid = player_pid_of(args.user, out)
-    led.result("on reaches the ready answer", "PASS",
-               f"cold wall {cold * 1000:.0f} ms, player pid {pid}")
+    led.result(
+        "on reaches the ready answer", "PASS", f"cold wall {cold * 1000:.0f} ms, player pid {pid}"
+    )
     led.info(f"on output: {out[:200]}")
     led.contract(
         "cold start (spawn to ready, end-to-end)",
-        f"< {args.cold_ms:g} ms", f"{cold * 1000:.0f} ms",
+        f"< {args.cold_ms:g} ms",
+        f"{cold * 1000:.0f} ms",
         cold * 1000.0 < args.cold_ms,
     )
     return pid, cold
 
 
-def phase_warmup(led: Ledger, args: argparse.Namespace,
-                 sampler: Sampler, stop: threading.Event) -> dict[str, object] | None:
+def phase_warmup(
+    led: Ledger, args: argparse.Namespace, sampler: Sampler, stop: threading.Event
+) -> dict[str, object] | None:
     """The idle contract: sound on, zero keystrokes, the silent
     window — the parked loop's CPU percent under the LTS bar, the
     window's RSS the settled baseline the freeze witness reads. On
@@ -591,27 +520,31 @@ def phase_warmup(led: Ledger, args: argparse.Namespace,
     samples = sampler.window(t0, now())
     pct, honest = window_cpu_pct(samples)
     if not honest:
-        led.result("idle CPU sampled", "FAIL",
-                   "fewer than two alive samples - the player died")
+        led.result("idle CPU sampled", "FAIL", "fewer than two alive samples - the player died")
         return None
     led.contract(
         "idle CPU (sound on, silent window)",
-        f"< {args.cpu_idle_pct:g}% of one core", f"{pct:.3f}%",
+        f"< {args.cpu_idle_pct:g}% of one core",
+        f"{pct:.3f}%",
         pct < args.cpu_idle_pct,
     )
     peak, hwm = window_rss(samples)
     if peak is not None:
-        led.info(f"warmup settled: RSS peak {peak} kB, HWM {hwm} kB, "
-                 f"{len([s for s in samples if s.alive])} samples")
+        led.info(
+            f"warmup settled: RSS peak {peak} kB, HWM {hwm} kB, "
+            f"{len([s for s in samples if s.alive])} samples"
+        )
 
     # The precision instrument: WHERE the resident kilobytes live.
     # One one-shot read, no session-budget impact — the memory
     # contracts ride VmHWM exactly as before.
     decomp = read_smaps_decomposition(sampler.pid)
     if decomp is None:
-        led.info("warmup smaps: the decomposition was unreadable "
-                 "(the pid raced death or /proc refused) - recorded "
-                 "unmeasured, never a zero-byte pass")
+        led.info(
+            "warmup smaps: the decomposition was unreadable "
+            "(the pid raced death or /proc refused) - recorded "
+            "unmeasured, never a zero-byte pass"
+        )
         return None
     rollup = decomp["rollup"]
     led.info(
@@ -627,8 +560,9 @@ def phase_warmup(led: Ledger, args: argparse.Namespace,
     return decomp
 
 
-def phase_active(led: Ledger, args: argparse.Namespace,
-                 sampler: Sampler, stop: threading.Event) -> None:
+def phase_active(
+    led: Ledger, args: argparse.Namespace, sampler: Sampler, stop: threading.Event
+) -> None:
     """The high-operational window: the sustained LTS-schedule half,
     the burst half at five times the schedule, the anchor stability
     triple. The injectors keep the input path busy; the sleeps ride
@@ -641,22 +575,23 @@ def phase_active(led: Ledger, args: argparse.Namespace,
     sustained = sampler.window(t0, now())
     pct, honest = window_cpu_pct(sustained)
     if not honest:
-        led.result("sustained CPU sampled", "FAIL",
-                   "fewer than two alive samples - the player died")
-        led.result("RSS anchors sampled", "FAIL",
-                   "the player died before the anchors")
-        led.result("burst CPU sampled", "FAIL",
-                   "the player died before the burst")
+        led.result(
+            "sustained CPU sampled", "FAIL", "fewer than two alive samples - the player died"
+        )
+        led.result("RSS anchors sampled", "FAIL", "the player died before the anchors")
+        led.result("burst CPU sampled", "FAIL", "the player died before the burst")
         return
     led.contract(
         "active CPU (sustained, the LTS 5 keys/s schedule)",
-        f"< {args.cpu_active_pct:g}% of one core", f"{pct:.3f}%",
+        f"< {args.cpu_active_pct:g}% of one core",
+        f"{pct:.3f}%",
         pct < args.cpu_active_pct,
     )
 
     # The anchor stability triple (the LTS t=5/30/60 shape, scaled):
     spread, rows = anchor_spread_kb(
-        sampler.samples, t0,
+        sampler.samples,
+        t0,
         (args.sustain_s / 4.0, args.sustain_s / 2.0, args.sustain_s - 1.0),
     )
     for row in rows:
@@ -669,8 +604,9 @@ def phase_active(led: Ledger, args: argparse.Namespace,
             kb_to_mb(spread) < args.rss_growth_mb,
         )
     else:
-        led.result("RSS anchors sampled", "FAIL",
-                   "fewer than two readable anchors - the player died")
+        led.result(
+            "RSS anchors sampled", "FAIL", "fewer than two readable anchors - the player died"
+        )
 
     # The burst half: five times the schedule, the derived bar.
     t2 = now()
@@ -679,23 +615,26 @@ def phase_active(led: Ledger, args: argparse.Namespace,
         return
     pct_b, honest_b = window_cpu_pct(sampler.window(t2, now()))
     if not honest_b:
-        led.result("burst CPU sampled", "FAIL",
-                   "fewer than two alive samples - the player died")
+        led.result("burst CPU sampled", "FAIL", "fewer than two alive samples - the player died")
         return
     led.contract(
         "burst CPU (5x the LTS schedule)",
-        f"< {args.cpu_storm_pct:g}% of one core", f"{pct_b:.3f}%",
+        f"< {args.cpu_storm_pct:g}% of one core",
+        f"{pct_b:.3f}%",
         pct_b < args.cpu_storm_pct,
     )
     if pct > 0:
         factor = (pct_b / args.cpu_storm_pct) / (pct / args.cpu_active_pct)
-        led.info(f"superlinearity factor (burst vs sustained, "
-                 f"contract-normalized): {factor:.2f}x "
-                 f"(1.0x is the linear law)")
+        led.info(
+            f"superlinearity factor (burst vs sustained, "
+            f"contract-normalized): {factor:.2f}x "
+            f"(1.0x is the linear law)"
+        )
 
 
-def phase_drain(led: Ledger, args: argparse.Namespace,
-                sampler: Sampler, stop: threading.Event) -> None:
+def phase_drain(
+    led: Ledger, args: argparse.Namespace, sampler: Sampler, stop: threading.Event
+) -> None:
     """The freeze witness and the stateless law: a silent settle
     window must not grow the RSS, then `off`, then the player must
     self-exit inside the watch budget — nothing resident, measured."""
@@ -703,19 +642,20 @@ def phase_drain(led: Ledger, args: argparse.Namespace,
     stop.wait(args.settle_s)
     win = sampler.window(t0, now())
     peak, _hwm = window_rss(win)
-    base = [s.rss for s in sampler.samples
-            if s.alive and s.rss is not None and s.t <= t0]
+    base = [s.rss for s in sampler.samples if s.alive and s.rss is not None and s.t <= t0]
     if peak is not None and base:
         grew = kb_to_mb(peak - min(base))
         led.contract(
             "freeze witness (silent settle grows nothing)",
-            f"< {args.rss_growth_mb:g} MB", f"{grew:.3f} MB",
+            f"< {args.rss_growth_mb:g} MB",
+            f"{grew:.3f} MB",
             grew < args.rss_growth_mb,
         )
 
     rc, out = run_as_user(args.user, args.binary, ["off"], timeout=60)
-    led.result("off lands", "PASS" if rc == 0 else "FAIL",
-               "" if rc == 0 else f"rc={rc}: {out[:160]}")
+    led.result(
+        "off lands", "PASS" if rc == 0 else "FAIL", "" if rc == 0 else f"rc={rc}: {out[:160]}"
+    )
 
     deadline = now() + args.exit_watch_s
     gone = False
@@ -729,20 +669,21 @@ def phase_drain(led: Ledger, args: argparse.Namespace,
         elapsed = args.exit_watch_s - (deadline - now())
         led.contract(
             "the player self-exits after off (nothing resident)",
-            f"< {args.exit_watch_s:g} s", f"{elapsed:.1f} s", True,
+            f"< {args.exit_watch_s:g} s",
+            f"{elapsed:.1f} s",
+            True,
         )
     else:
-        rc, stuck = run(["pgrep", "-u", args.user, "-x", "zylaxion"],
-                        timeout=15)
+        rc, stuck = run(["pgrep", "-u", args.user, "-x", "zylaxion"], timeout=15)
         led.contract(
             "the player self-exits after off (nothing resident)",
             f"< {args.exit_watch_s:g} s",
-            f"still running - pid(s) {stuck[:40]}", False,
+            f"still running - pid(s) {stuck[:40]}",
+            False,
         )
 
 
-def session_peak(led: Ledger, sampler: Sampler,
-                 args: argparse.Namespace) -> None:
+def session_peak(led: Ledger, sampler: Sampler, args: argparse.Namespace) -> None:
     """The session RSS contracts: the owner's realtime precision bar
     and the LTS ceiling. The peak rides the kernel's own high-water
     mark (VmHWM) — the truthful maximum the 50 ms sampler can miss a
@@ -752,29 +693,37 @@ def session_peak(led: Ledger, sampler: Sampler,
     hwm = [s.hwm for s in sampler.samples if s.hwm is not None]
     rss = [s.rss for s in sampler.samples if s.rss is not None]
     if not hwm:
-        led.result("the player was sampled at least once", "FAIL",
-                   "no readable RSS sample the whole session")
+        led.result(
+            "the player was sampled at least once",
+            "FAIL",
+            "no readable RSS sample the whole session",
+        )
         return
     peak_mb = kb_to_mb(max(hwm))
     sampled_mb = kb_to_mb(max(rss)) if rss else peak_mb
-    led.info(f"session RSS: HWM {max(hwm)} kB ({peak_mb:.3f} MB), "
-             f"sampled peak {max(rss) if rss else 0} kB "
-             f"({sampled_mb:.3f} MB), {len(hwm)} readable samples")
+    led.info(
+        f"session RSS: HWM {max(hwm)} kB ({peak_mb:.3f} MB), "
+        f"sampled peak {max(rss) if rss else 0} kB "
+        f"({sampled_mb:.3f} MB), {len(hwm)} readable samples"
+    )
     measured = f"{peak_mb:.3f} MB HWM ({sampled_mb:.3f} MB sampled)"
     led.contract(
         "player peak RSS (the owner's realtime precision bar)",
-        f"< {args.rss_tight_mb:g} MB", measured,
+        f"< {args.rss_tight_mb:g} MB",
+        measured,
         peak_mb < args.rss_tight_mb,
     )
     led.contract(
         "player peak RSS (the LTS ceiling)",
-        f"< {args.rss_ceiling_mb:g} MB", measured,
+        f"< {args.rss_ceiling_mb:g} MB",
+        measured,
         peak_mb < args.rss_ceiling_mb,
     )
 
 
-def write_report(args: argparse.Namespace, led: Ledger,
-                 sampler: Sampler, extra: dict[str, object]) -> None:
+def write_report(
+    args: argparse.Namespace, led: Ledger, sampler: Sampler, extra: dict[str, object]
+) -> None:
     """The machine-readable evidence: one compact JSON line inside
     the fenced block (the serial console rides it out) plus the
     report file. The sample list is downsampled; the contracts were
@@ -795,9 +744,17 @@ def write_report(args: argparse.Namespace, led: Ledger,
         "verdict": "PASS" if led.ok() else "FAIL",
         "extra": extra,
         "samples": [
-            {"t": round(s.t, 3), "ticks": s.ticks, "rss_kb": s.rss,
-             "hwm_kb": s.hwm, "vctx": s.vctx, "nvctx": s.nvctx,
-             "majflt": s.majflt, "threads": s.threads, "alive": s.alive}
+            {
+                "t": round(s.t, 3),
+                "ticks": s.ticks,
+                "rss_kb": s.rss,
+                "hwm_kb": s.hwm,
+                "vctx": s.vctx,
+                "nvctx": s.nvctx,
+                "majflt": s.majflt,
+                "threads": s.threads,
+                "alive": s.alive,
+            }
             for s in kept
         ],
     }
@@ -837,8 +794,9 @@ class Session:
             if now() - self.t_start >= budget:
                 self.budget_breach = True
                 self._done.set()
-                self.led.info(f"the session budget ({budget:g} s) was "
-                              f"breached - every window wakes now")
+                self.led.info(
+                    f"the session budget ({budget:g} s) was breached - every window wakes now"
+                )
                 return
 
     def _breached(self) -> bool:
@@ -865,8 +823,7 @@ class Session:
                 return self._finish(sampler, injectors, {})
             sampler = Sampler(pid, args.sample_ms)
             sampler.start()
-            led.info(f"sampler attached to pid {pid} "
-                     f"({args.sample_ms} ms interval)")
+            led.info(f"sampler attached to pid {pid} ({args.sample_ms} ms interval)")
 
             decomp = phase_warmup(led, args, sampler, self._done)
             if self._breached():
@@ -876,16 +833,16 @@ class Session:
                 return self._finish(sampler, injectors, {})
 
             rate_each = args.sustain_rate / 2.0
-            injectors = [Injector("rrc-a", rate_each),
-                         Injector("rrc-b", rate_each)]
+            injectors = [Injector("rrc-a", rate_each), Injector("rrc-b", rate_each)]
             if not (injectors[0].start() and injectors[1].start()):
                 errors = [i.error for i in injectors if i.error]
-                led.result("two uinput keyboards opened", "FAIL",
-                           "; ".join(errors)[:200])
+                led.result("two uinput keyboards opened", "FAIL", "; ".join(errors)[:200])
                 return self._finish(sampler, injectors, {})
-            led.result("two uinput keyboards opened", "PASS",
-                       f"{args.sustain_rate:g} keys/s sustained, "
-                       f"{args.sustain_rate * 5:g} keys/s burst")
+            led.result(
+                "two uinput keyboards opened",
+                "PASS",
+                f"{args.sustain_rate:g} keys/s sustained, {args.sustain_rate * 5:g} keys/s burst",
+            )
             phase_active(led, args, sampler, self._done)
             if self._breached():
                 return self._finish(sampler, injectors, {})
@@ -916,21 +873,25 @@ class Session:
     def _premature(self) -> bool:
         """True when the surface phase already failed the payload —
         the remaining phases would measure nothing."""
-        return any(r["name"] == "the payload exists and is executable"
-                   and r["status"] == "FAIL" for r in self.led.results)
+        return any(
+            r["name"] == "the payload exists and is executable" and r["status"] == "FAIL"
+            for r in self.led.results
+        )
 
-    def _finish(self, sampler: Sampler | None, injectors: list[Injector],
-                extra: dict[str, object]) -> int:
+    def _finish(
+        self, sampler: Sampler | None, injectors: list[Injector], extra: dict[str, object]
+    ) -> int:
         if self.budget_breach:
             self.led.result(
-                "the session stayed inside the five-minute law", "FAIL",
+                "the session stayed inside the five-minute law",
+                "FAIL",
                 f"the {self.args.max_session:g} s budget was breached",
             )
         ok = self.led.ok() and not self.budget_breach
         write_report(self.args, self.led, sampler or Sampler(0, 1000), extra)
         self.led.verdict_line(
-            ok, f"{now() - self.t_start:.1f} s session, "
-            f"{len(self.led.contracts)} contract row(s)",
+            ok,
+            f"{now() - self.t_start:.1f} s session, {len(self.led.contracts)} contract row(s)",
         )
         return 0 if ok else 1
 
@@ -940,8 +901,7 @@ class Session:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="the realtime resource contract engine "
-        "(night-cyber-blade-4)",
+        description="the realtime resource contract engine (night-cyber-blade-4)",
     )
     p.add_argument("--binary", default="/usr/bin/zylaxion")
     p.add_argument("--user", default="zed")

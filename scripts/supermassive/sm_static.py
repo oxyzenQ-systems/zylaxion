@@ -57,9 +57,23 @@ from sm_report import Ledger, Step  # noqa: E402
 # Libraries that would make sampled playback possible. Any hit is a
 # claim breach: the synthesis needs none of these.
 _FORBIDDEN_LINK_LIBS = (
-    "sndfile", "avcodec", "avformat", "mpg123", "vorbis", "FLAC",
-    "libopus", "opusfile", "libmad", "modplug", "openmpt", "audiofile",
-    "gstreamer", "openal", "SDL", "portaudio", "libinput",
+    "sndfile",
+    "avcodec",
+    "avformat",
+    "mpg123",
+    "vorbis",
+    "FLAC",
+    "libopus",
+    "opusfile",
+    "libmad",
+    "modplug",
+    "openmpt",
+    "audiofile",
+    "gstreamer",
+    "openal",
+    "SDL",
+    "portaudio",
+    "libinput",
 )
 
 # Crates that would resurrect the deleted daemon/config era. Checked
@@ -73,17 +87,31 @@ _FORBIDDEN_LINK_LIBS = (
 # documented exception (README, "serde_core / serde_derive"), and
 # exact-name matching against this tuple leaves them untouched.
 _FORBIDDEN_CRATES = (
-    "toml", "libinput", "notify", "daemonize", "dbus", "zbus",
-    "serde_yaml", "serde", "serde_json", "config", "xdg",
-    "directories", "shellexpand",
+    "toml",
+    "libinput",
+    "notify",
+    "daemonize",
+    "dbus",
+    "zbus",
+    "serde_yaml",
+    "serde",
+    "serde_json",
+    "config",
+    "xdg",
+    "directories",
+    "shellexpand",
 )
 
 # Byte strings that must never appear in the binary: the deleted
 # config surface, a socket, the old input library, the pidfile era,
 # and the stale restart advice night-hunt-1 retired.
 _FORBIDDEN_BIN_STRINGS = (
-    b"config.toml", b"zylaxion.conf", b"zylaxion.toml",
-    b"zylaxion.sock", b"libinput", b"pidfile",
+    b"config.toml",
+    b"zylaxion.conf",
+    b"zylaxion.toml",
+    b"zylaxion.sock",
+    b"libinput",
+    b"pidfile",
     b"systemctl --user restart",
 )
 
@@ -103,9 +131,7 @@ def _list_preset_names(binary: str) -> list[str]:
     the header/note prose is unindented — the shape is parsed, not
     guessed.
     """
-    proc = subprocess.run(
-        [binary, "list-presets"], capture_output=True, text=True, timeout=45
-    )
+    proc = subprocess.run([binary, "list-presets"], capture_output=True, text=True, timeout=45)
     names: list[str] = []
     for line in proc.stdout.splitlines():
         match = re.fullmatch(r"  ([A-Za-z0-9_]+)  .+(?:  <- active)?", line)
@@ -130,19 +156,19 @@ def _needed_libraries(blob: bytes) -> list[str] | None:
     dynamic = None
     for i in range(e_phnum):
         base = e_phoff + i * e_phentsize
-        p_type = int.from_bytes(blob[base:base + 4], "little")
+        p_type = int.from_bytes(blob[base : base + 4], "little")
         if p_type == 2:  # PT_DYNAMIC
-            p_offset = int.from_bytes(blob[base + 8:base + 16], "little")
-            p_filesz = int.from_bytes(blob[base + 32:base + 40], "little")
-            dynamic = blob[p_offset:p_offset + p_filesz]
+            p_offset = int.from_bytes(blob[base + 8 : base + 16], "little")
+            p_filesz = int.from_bytes(blob[base + 32 : base + 40], "little")
+            dynamic = blob[p_offset : p_offset + p_filesz]
             break
     if dynamic is None:
         return []
     strtab = 0
     needed: list[int] = []
     for off in range(0, len(dynamic) - 16, 16):
-        tag = int.from_bytes(dynamic[off:off + 8], "little", signed=True)
-        val = int.from_bytes(dynamic[off + 8:off + 16], "little")
+        tag = int.from_bytes(dynamic[off : off + 8], "little", signed=True)
+        val = int.from_bytes(dynamic[off + 8 : off + 16], "little")
         if tag == 5:  # DT_STRTAB — vaddr; for the first LOAD map this
             strtab = val  # equals the file offset in practice
         elif tag == 1:  # DT_NEEDED
@@ -152,11 +178,11 @@ def _needed_libraries(blob: bytes) -> list[str] | None:
     file_strtab = None
     for i in range(e_phnum):
         base = e_phoff + i * e_phentsize
-        if int.from_bytes(blob[base:base + 4], "little") != 1:  # PT_LOAD
+        if int.from_bytes(blob[base : base + 4], "little") != 1:  # PT_LOAD
             continue
-        p_vaddr = int.from_bytes(blob[base + 16:base + 24], "little")
-        p_filesz = int.from_bytes(blob[base + 32:base + 40], "little")
-        p_offset = int.from_bytes(blob[base + 8:base + 16], "little")
+        p_vaddr = int.from_bytes(blob[base + 16 : base + 24], "little")
+        p_filesz = int.from_bytes(blob[base + 32 : base + 40], "little")
+        p_offset = int.from_bytes(blob[base + 8 : base + 16], "little")
         if p_vaddr <= strtab < p_vaddr + p_filesz:
             file_strtab = p_offset + (strtab - p_vaddr)
             break
@@ -165,7 +191,7 @@ def _needed_libraries(blob: bytes) -> list[str] | None:
     out: list[str] = []
     for off in needed:
         end = blob.index(b"\x00", file_strtab + off)
-        out.append(blob[file_strtab + off:end].decode("ascii", "replace"))
+        out.append(blob[file_strtab + off : end].decode("ascii", "replace"))
     return out
 
 
@@ -177,7 +203,7 @@ def _embedded_bpf_objects(blob: bytes) -> list[int]:
         idx = blob.find(b"\x7fELF", start)
         if idx < 0 or idx + 20 > len(blob):
             break
-        machine = int.from_bytes(blob[idx + 18:idx + 20], "little")
+        machine = int.from_bytes(blob[idx + 18 : idx + 20], "little")
         if machine == _EM_BPF:
             hits.append(idx)
         start = idx + 4
@@ -197,8 +223,7 @@ def battery(ledger: Ledger, binary: str, tree_root: str, root_lane: bool) -> Non
                 f"{binary} does not parse as ELF64 little-endian",
             )
         else:
-            banned = [lib for lib in libs
-                      if any(pat in lib for pat in _FORBIDDEN_LINK_LIBS)]
+            banned = [lib for lib in libs if any(pat in lib for pat in _FORBIDDEN_LINK_LIBS)]
             if banned:
                 ledger.fail_row(
                     "no audio decoder is linked into the binary",
@@ -214,9 +239,7 @@ def battery(ledger: Ledger, binary: str, tree_root: str, root_lane: bool) -> Non
     with Step(ledger, "pure math — the compiled registry is complete in the binary"):
         names = _list_preset_names(binary)
         registry_src = Path(tree_root) / "src" / "profiles" / "registry.rs"
-        source_names = set(
-            re.findall(r'^\s{8}"([A-Za-z0-9_]+)",$', registry_src.read_text(), re.M)
-        )
+        source_names = set(re.findall(r'^\s{8}"([A-Za-z0-9_]+)",$', registry_src.read_text(), re.M))
         binary_names = set(names)
         missing_from_blob = sorted(n for n in names if n.encode() not in blob)
         drift = sorted(source_names ^ binary_names)
@@ -269,8 +292,11 @@ def battery(ledger: Ledger, binary: str, tree_root: str, root_lane: bool) -> Non
     # ── Claim 2: the prebuilt object is the same species ────────────
     with Step(ledger, "eBPF — the prebuilt object is a clean BPF ELF"):
         prebuilt = Path(tree_root) / "ebpf-prebuilt"
-        objects = [p for p in sorted(prebuilt.iterdir())
-                   if p.is_file() and p.name != "manifest.toml"] if prebuilt.is_dir() else []
+        objects = (
+            [p for p in sorted(prebuilt.iterdir()) if p.is_file() and p.name != "manifest.toml"]
+            if prebuilt.is_dir()
+            else []
+        )
         if not objects:
             ledger.skip_row(
                 "the prebuilt tap object is a clean ELF-BPF image",
@@ -280,9 +306,7 @@ def battery(ledger: Ledger, binary: str, tree_root: str, root_lane: bool) -> Non
             bad: list[str] = []
             for obj in objects:
                 data = obj.read_bytes()
-                if data[:4] != b"\x7fELF" or int.from_bytes(
-                    data[18:20], "little"
-                ) != _EM_BPF:
+                if data[:4] != b"\x7fELF" or int.from_bytes(data[18:20], "little") != _EM_BPF:
                     bad.append(f"{obj.name}: not an ELF-BPF object")
                 elif b"RIFF" in data or b"WAVE" in data:
                     bad.append(f"{obj.name}: carries audio magic")

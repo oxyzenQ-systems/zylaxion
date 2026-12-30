@@ -135,6 +135,7 @@ sections. The sections and their home gates:
 | 19 | Commit trailer gate (no vendor attribution trailer; fixture matrix, then HEAD) | `scripts/gates/check-commit-trailers.sh` |
 | 20 | Tracked names (no secret or junk name tracked, whatever put it there) | `scripts/gates/check-tracked-names.sh` |
 | 21 | Markdown lint (markdownlint-cli2, repo `.markdownlint.json`; frozen records excluded; skips without the tool) | `markdownlint-cli2` |
+| 22 | Python lint + format (ruff check E4/E7/E9/F/I under `.ruff.toml`, then `ruff format --check`; skips without the tool) | `ruff` |
 
 A new gate joins this table and the orchestrator in the same commit —
 a gate that is not wired is a wish, not a gate.

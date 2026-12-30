@@ -21,7 +21,6 @@ via `strict_skips` whether a skip is acceptable for its lane).
 from __future__ import annotations
 
 import sys
-import time
 
 # The root-owned pycache guard (night-cafe-1, the same law the
 # supermassive-test entry and sm_static carry): a direct run of this
@@ -69,13 +68,13 @@ class Ledger:
             self.skips += 1
         tail = f" — {detail}" if detail else ""
         if kind == "PASS":
-            color, kind_out = _GREEN, "PASS"
+            kind_out = "PASS"
         elif kind == "FAIL":
-            color, kind_out = _RED, "FAIL"
+            kind_out = "FAIL"
         elif kind == "SKIP":
-            color, kind_out = _YELLOW, "SKIP"
+            kind_out = "SKIP"
         else:
-            color, kind_out = "", "NOTE"
+            kind_out = "NOTE"
         print(f"[{kind_out}] {name}{tail}", flush=True)
         # The MASS sentinel carries only PASS/FAIL/SKIP — a NOTE is
         # provenance for the log, never a verdict the grep should see.
@@ -84,19 +83,12 @@ class Ledger:
 
     def verdict_line(self) -> str:
         if self.failures:
-            return (
-                f"MASS-VERDICT: FAIL ({self.failures} probe(s) failed, "
-                f"{self.skips} skipped)"
-            )
+            return f"MASS-VERDICT: FAIL ({self.failures} probe(s) failed, {self.skips} skipped)"
         if self.skips and self.strict_skips:
             return (
-                f"MASS-VERDICT: FAIL ({self.skips} probe(s) skipped and "
-                f"this lane accepts no skips)"
+                f"MASS-VERDICT: FAIL ({self.skips} probe(s) skipped and this lane accepts no skips)"
             )
-        return (
-            f"MASS-VERDICT: PASS ({len(self.rows)} probe(s), "
-            f"{self.skips} skipped)"
-        )
+        return f"MASS-VERDICT: PASS ({len(self.rows)} probe(s), {self.skips} skipped)"
 
     def finish(self) -> int:
         """Print the verdict, return the process exit code."""

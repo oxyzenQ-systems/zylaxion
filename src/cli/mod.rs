@@ -16,9 +16,9 @@
 //! [`LICENSE_LINE`] (night-ux-orion-2). Two
 //! surfaces share ONE body so they cannot drift:
 //! `-V` / `--version` intercepted in `main.rs` renders the brand header
-//! in purple on a TTY via [`print_version_report`], and clap's own
-//! version rendering (every other path) carries the same lines through
-//! [`long_version`].
+//! in purple on a TTY via [`print_version_report`] — the one version
+//! surface: `-V` is a global field, so every position prints the same
+//! report from the same site.
 //!
 //! The help surface is the zelynic single-tier law (night-improve-15):
 //! clap's auto help and its `help` subcommand are disabled — the only
@@ -76,9 +76,8 @@ pub(crate) const LICENSE_LINE: &str = "License: AGPL-3.0-only OR LicenseRef-Comm
 const COPYRIGHT_LINE: &str = "Copyright (c) 2025-2026 rezky_nightky (oxyzenQ)";
 
 /// The plain-text body of the version report (everything after the
-/// brand header). Separated from [`long_version`] /
-/// [`print_version_report`] so tests can assert the full line set
-/// without capturing output.
+/// brand header). Separated from [`print_version_report`] so tests
+/// can assert the full line set without capturing output.
 ///
 /// `Build-time:` is stamped by `build.rs` via Howard Hinnant's
 /// civil_from_days algorithm — `YYYY-MM-DD HH:MMZ` (ISO 8601, UTC;

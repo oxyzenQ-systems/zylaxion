@@ -152,6 +152,12 @@
 #       set E4/E7/E9/F/I, never ruff's drifting defaults) over every
 #       scripts/**/*.py, then ruff format --check; skips, with a line,
 #       when ruff is not on PATH)
+#   23. Rust version sync (night-oQs-1 —
+#       scripts/gates/check-rust-version-sync.sh: the stable toolchain's
+#       hand-edited pins held equal - rust-toolchain.toml's channel (a
+#       concrete X.Y.Z, never an alias), Cargo.toml's rust-version, and
+#       every workflow install pin under either spelling; a bump that
+#       leaves one behind fails here instead of on a CI lane)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -453,6 +459,10 @@ run_section 22 "Python lint + format" \
         else
                 echo "skip: ruff not installed"
         fi'
+
+# ── 23. Rust version sync (night-oQs-1) ────────────────────────────────────
+run_section 23 "Rust version sync" \
+        bash scripts/gates/check-rust-version-sync.sh
 
 # ── Verdict ─────────────────────────────────────────────────────────────
 echo ""

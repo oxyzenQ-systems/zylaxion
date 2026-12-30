@@ -110,7 +110,7 @@ writes the survivors back. The write law:
 
 ## The wiring (the Sunday cadence)
 
-The maintenance lane (`Dragon Guard - Dependency Maintenance`, cron
+The maintenance lane (`oQs Guard - Dependency Maintenance`, cron
 `0 3 * * 0` — Sunday 03:00 UTC = 10:00 WIB) runs the refresher as the
 step after `cargo test` and before `Commit and push`, gated on
 `scan_only != true` like every ship step. The owner's sequencing law:

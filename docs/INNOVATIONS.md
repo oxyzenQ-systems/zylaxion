@@ -668,7 +668,7 @@ proved end to end on a real patched binary by
 `scripts/audit/tamper-sig-probe.sh` (the CI check job's tamper-sig
 probe leg).
 night-depth-hardening-Z1 deepens the matrix with the process-identity
-depth (D4): the `Dragon Guard - Reproducible Release Chain` lane builds
+depth (D4): the `oQs Guard - Reproducible Release Chain` lane builds
 the static musl v3 shape on two independent hosts from one pinned
 recipe (`scripts/release/repro-build.sh`, toolchain + epoch + redacted
 paths + locked deps) and `cmp`s them byte-identical in CI — the
@@ -784,7 +784,7 @@ mode shares.
 laws (night-depth-hardening-2).** Unit tests sample; this lane
 quantifies. Three pure law functions prove over their WHOLE
 reachable input spaces under Kani (bounded model checking — the
-verifier lane `Dragon Guard - Kani`, every push in the micro-matrix
+verifier lane `oQs Guard - Kani`, every push in the micro-matrix
 and the deep job alike since night-depth-hardening-4's bodies
 reshape retired the on-demand gate): the volume clamp
 cell, where every f32
@@ -972,7 +972,7 @@ the no-config preset resolution (entry 27), the pool's NaN-silence
 mix net, and the envelope decay chain were pinned by tests — sampled,
 not quantified. This lane closes that gap under the same verifier
 (sixteen new harnesses in `src/engine/kani_proofs.rs`, the same
-`Dragon Guard - Kani` lane): the marker wire format round-trips
+`oQs Guard - Kani` lane): the marker wire format round-trips
 inside the pinned 1..=9 band and refuses every code outside it, over
 the whole u32 space; the three errno classifiers classify the WHOLE
 i32 errno domain exactly per the kernel's own table (EPERM/EACCES

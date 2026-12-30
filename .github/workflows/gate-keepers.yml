@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# DRAGON GUARD - GATE-KEEPERS — the wholesale non-code gate, CI-side
+# OQS GUARD - GATE-KEEPERS — the wholesale non-code gate, CI-side
 # =============================================================================
 #
 # night-badas-5 (the zelynic gate-keepers.yml lineage, NIGHT-improve-13
@@ -31,7 +31,7 @@
 # were validated with.
 # =============================================================================
 ---
-name: Dragon Guard - Gate-keepers
+name: oQs Guard - Gate-keepers
 
 "on":
   push:

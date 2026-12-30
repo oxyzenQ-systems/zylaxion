@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# Dragon Guard - Miri — undefined-behavior verification of the pure-Rust core
+# oQs Guard - Miri — undefined-behavior verification of the pure-Rust core
 # =============================================================================
 #
 # The runner contract (night-dragon-maintenance-1, the sibling zejtron's
@@ -53,7 +53,7 @@
 # no env var involved, and the interpreter build's flags stay
 # untouched because the gate never rides RUSTFLAGS at all.
 
-name: Dragon Guard - Miri
+name: oQs Guard - Miri
 
 on:
   push:

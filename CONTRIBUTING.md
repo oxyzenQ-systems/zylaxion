@@ -70,13 +70,13 @@ scripts/
                          language, pins, headers)
   dev/                 — maintainer tooling (version-to.sh)
   package/             — install/uninstall scripts
-.github/workflows/     — the CI estate (Dragon Guard family)
+.github/workflows/     — the CI estate (oQs Guard family)
 ```
 
 ## The Discipline (what the gate-keepers enforce)
 
 These are not suggestions — every commit in the history rides them,
-and the `Dragon Guard - Gate-keepers` CI workflow re-checks every
+and the `oQs Guard - Gate-keepers` CI workflow re-checks every
 push:
 
 1. **English-only tree.** Comments, docs, script text, and string

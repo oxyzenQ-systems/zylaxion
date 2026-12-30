@@ -30,7 +30,7 @@
 # scripts/gates/check-actions-pins.sh.
 
 ---
-name: Dragon Guard - CI
+name: oQs Guard - CI
 
 "on":
   push:

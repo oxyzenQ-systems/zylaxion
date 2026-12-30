@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# DRAGON GUARD - CROSS-ARCH PARITY (arm64) — the byte-identity proof lane
+# OQS GUARD - CROSS-ARCH PARITY (arm64) — the byte-identity proof lane
 # =============================================================================
 #
 # night-depth-mariana-2 built this lane; night-frontier-Z5 completes
@@ -29,7 +29,7 @@
 # scripts/gates/check-actions-pins.sh.
 # =============================================================================
 ---
-name: Dragon Guard - Cross-Arch Parity (arm64)
+name: oQs Guard - Cross-Arch Parity (arm64)
 
 "on":
   push:

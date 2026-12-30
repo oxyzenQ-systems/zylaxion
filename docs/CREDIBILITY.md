@@ -99,7 +99,7 @@ that never reports its own misses is the one that cannot be trusted.
 - **2026-11-29 — a CI-only step lost its build line.** The tamper-sig
   probe step dropped its `cargo build` when the check job was unified
   into one gate; `cargo test` leaves hashed test binaries under
-  `deps/`, not the plain bin path, and the Dragon Guard run failed at
+  `deps/`, not the plain bin path, and the oQs Guard run failed at
   the probe. Same-day fix, and the step comment now states the
   `deps/` path fact. Lesson recorded: every CI-only code path is a
   path no local lane exercises — it must carry its own proof step or
@@ -366,7 +366,7 @@ that never reports its own misses is the one that cannot be trusted.
   `d34214b`. And night-independent-8's law gained its second,
   stronger proof: pull request #15 (`chore/deps-2026-12-12`,
   opened by the owner identity at 12:41:09Z as the proof seat) was
-  closed by the dispatched Dragon Guard - PR Hygiene run
+  closed by the dispatched oQs Guard - PR Hygiene run
   48975430548 itself — the law comment posted by
   `github-actions[bot]` (the per-run GITHUB_TOKEN, the zero-secret
   production lane, not the owner's script seat that proved #13),

@@ -84,7 +84,7 @@ upstream GitHub release.
      graph gate. `-q` suppresses the per-step banners; verdict-bearing
      lines still emit.
   CI runs this same invocation as the required check on main (the
-  `Dragon Guard - CI` check job is named `build.sh check-all -q`),
+  `oQs Guard - CI` check job is named `build.sh check-all -q`),
   with both optional tools installed and pinned — the local gate and
   the CI gate are one contract.
 - **`scripts/dev/version-to.sh vMAJOR.MINOR.PATCH`:** Single-source-of-truth version bumper.
@@ -217,7 +217,7 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   `cla-exempt` label. Before this lane the acceptance was verified
   by nothing — a chain-of-title hole for the commercial relicensing
   of contributed code.
-- **Gate-keepers CI (night-badas-5):** `Dragon Guard - Gate-keepers`
+- **Gate-keepers CI (night-badas-5):** `oQs Guard - Gate-keepers`
   (gate-keepers.yml) runs on EVERY push and PR, UNFILTERED — the
   wholesale non-code gates (permissions, headers, LOC caps, language,
   emoji, actions pins, release parity, name-case, README price echo)
@@ -226,7 +226,7 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   a docs-only change, the exact class of commit they police. Zero
   build minutes: bash, git, python3 and four pinned lint tools.
 - **Scanner rule:** a scanner workflow carries the surface it scans
-  (the zelynic NIGHT-improve-11 law) — `Dragon Guard - Security
+  (the zelynic NIGHT-improve-11 law) — `oQs Guard - Security
   Audit` (audit.yml, cargo-audit `--deny warnings` over every tracked
   lockfile — the five-lock estate: root, fuzz/, ebpf/,
   proofs/, scripts/audit/harness/) scans on every
@@ -318,12 +318,12 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   any day of the week and ships nothing.
 - **Maintenance schedule:** Weekly Sunday 03:00 UTC = 10:00 WIB.
 - **Bot identity:** Commits as `github-actions[bot]`.
-- **Workflow titles:** the `Dragon Guard - <lane>` family, exactly as
+- **Workflow titles:** the `oQs Guard - <lane>` family, exactly as
   in the zelynic reference (CI, Supermassive, Supermassive E2E, Miri,
   Release, Reproducible Release Chain, Cross-Arch Parity (arm64),
   Dependency Maintenance, crates.io publish, Gate-keepers,
   Security Audit, Fuzz, Kani) — one family, one grep surface (docs/GLOSSARY.md,
-  "Dragon Guard").
+  "oQs Guard").
 - **Supermassive lane names:** the hosted deep battery runs as many
   small lanes in `supermassive.yml` (`supermassive lane - ...`), and
   the KVM floor lives in `supermassive-e2e.yml` (night-ci-split-1).
@@ -334,7 +334,7 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   Arch / 6.8 noble GA runtime records, night-runner-1). No musl twins
   in the E2E matrix: glibc is the only libc the matrix ships.
 - **Reproducible release chain lane (night-depth-hardening-Z1):**
-  `Dragon Guard - Reproducible Release Chain` (reproducible.yml) runs
+  `oQs Guard - Reproducible Release Chain` (reproducible.yml) runs
   on EVERY push: two independent hosts follow ONE pinned recipe
   (`scripts/release/repro-build.sh` — pinned toolchain, SOURCE_DATE_EPOCH,
   static musl v3, redacted paths, locked deps, the sha256-pinned alsa

@@ -36,7 +36,7 @@
 # scripts/gates/check-actions-pins.sh).
 
 ---
-name: Dragon Guard - Realtime Resource Contract
+name: oQs Guard - Realtime Resource Contract
 
 "on":
   push:

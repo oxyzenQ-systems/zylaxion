@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# Dragon Guard - Fuzz — the fuzzer/hacker mode (night-dragon-maintenance-5)
+# oQs Guard - Fuzz — the fuzzer/hacker mode (night-dragon-maintenance-5)
 # =============================================================================
 #
 # The sibling zejtron's mature fuzz lane ported to this estate, on the
@@ -70,7 +70,7 @@
 # flags through RUSTFLAGS, and the pro-* alias CPU tiers stay
 # untouched because the gate never touches that channel at all.
 
-name: Dragon Guard - Fuzz
+name: oQs Guard - Fuzz
 
 'on':
   push:

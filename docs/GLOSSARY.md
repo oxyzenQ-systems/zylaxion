@@ -20,7 +20,7 @@ drifts between docs is a bug.
 
 ## The build
 
-- **Dragon Guard** — the CI workflow family name (ci, maintenance,
+- **oQs Guard** — the CI workflow family name (ci, maintenance,
   supermassive, supermassive e2e, release, reproducible,
   rates-parity-arm64, miri, audit, fuzz, gate-keepers, crates-io,
   kani, codeql, proofs, lane-janitor, resource-contract, cla-dco).

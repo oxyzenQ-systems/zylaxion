@@ -9,7 +9,7 @@
 # reference (scripts/release/wait-for-ci.sh) — the same collision
 # class exists here: when the owner pushes the release commit and its
 # tag together (git push origin main vX.Y.Z), the tag pipeline starts
-# while the branch CI (Dragon Guard - CI) is still running on the
+# while the branch CI (oQs Guard - CI) is still running on the
 # same SHA — without this gate the crates.io publish ships with zero
 # serialization, and a crates.io publish is IRREVERSIBLE (a bad
 # version can only be yanked, never replaced). This script serializes

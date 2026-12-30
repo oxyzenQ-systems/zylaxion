@@ -25,7 +25,7 @@
 # The live mode's temp cleanup rides a script-scope path (the
 # zylaxium fc1b8a0 lesson: a function-local trap path is unbound
 # before the trap fires under set -u — the gate is born fixed).
-name: Dragon Guard - CLA/DCO Gate
+name: oQs Guard - CLA/DCO Gate
 
 on:
   pull_request:

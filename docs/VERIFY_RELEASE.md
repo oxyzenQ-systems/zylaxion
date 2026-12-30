@@ -123,7 +123,7 @@ embedded object was patched after the build reports AUTHENTIC identity
 layers and still exits 1 (the family any-failed-depth law) with the
 verdict line naming the `D4 tap-object` row and its reason — the row
 reads `refused` with both digests named. CI proves this end to end:
-the `Dragon Guard - CI` check job
+the `oQs Guard - CI` check job
 runs `scripts/audit/tamper-sig-probe.sh`, which patches one byte of a
 real built binary and demands the refusal by name.
 
@@ -251,7 +251,7 @@ The checksums above establish **artifact identity** — these exact bytes
 are the bytes the release published — and the D3 anchor
 (`scripts/dev/verify-reproducible-build.sh`) proves the build self-reports
 honestly. night-depth-hardening-Z1 upgrades the claim to **process
-identity** (D4): the `Dragon Guard - Reproducible Release Chain` lane
+identity** (D4): the `oQs Guard - Reproducible Release Chain` lane
 (`.github/workflows/reproducible.yml`) builds the static musl v3 shape on
 TWO INDEPENDENT HOSTS from ONE pinned recipe
 (`scripts/release/repro-build.sh`) — the pinned toolchain

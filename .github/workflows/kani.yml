@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# Dragon Guard - Kani (night-depth-hardening-2/3): the proven datapath lane.
+# oQs Guard - Kani (night-depth-hardening-2/3): the proven datapath lane.
 # The bounded-model-checking verifier compiles the pure law harnesses in
 # src/engine/kani_proofs.rs and src/engine/kani_laws.rs — twenty of
 # them after night-depth-hardening-4's tail split — and proves each
@@ -46,7 +46,7 @@
 # model-check the vendors' internals, not this tree's code: theater, not
 # proof. The Kani half is the honest half and it is wired below.
 
-name: Dragon Guard - Kani
+name: oQs Guard - Kani
 
 on:
   push:

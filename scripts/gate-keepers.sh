@@ -8,7 +8,7 @@
 #
 # Every section is a hard gate: a non-zero exit anywhere fails the run.
 # All warnings are failures; none are ignored. Run it before every
-# commit; CI (Dragon Guard - CI) enforces its own lanes on every push:
+# commit; CI (oQs Guard - CI) enforces its own lanes on every push:
 # fmt, clippy, tests, actionlint/yamllint/codespell, the supply-chain
 # scan, and the supermassive build matrix.
 #

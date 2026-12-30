@@ -3,7 +3,7 @@
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 # =============================================================================
 #
-# Dragon Guard - Proofs (night-netrunner-Z2): the sampled tier's
+# oQs Guard - Proofs (night-netrunner-Z2): the sampled tier's
 # per-push verdict vehicle, the zelynic night-frontier-Z6 lineage
 # adapted to this tree. The for-all tier rides kani.yml (twenty
 # cfg(kani) harnesses over the root crate's own laws); this lane owns
@@ -48,7 +48,7 @@
 # ubuntu.com zones for hours on the incident record — the guards are
 # the estate's standing load-bearing steps, not theater.
 
-name: Dragon Guard - Proofs
+name: oQs Guard - Proofs
 
 on:
   push:

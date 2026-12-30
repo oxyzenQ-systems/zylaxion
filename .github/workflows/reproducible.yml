@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# DRAGON GUARD - REPRODUCIBLE RELEASE CHAIN (night-depth-hardening-Z1, D4)
+# OQS GUARD - REPRODUCIBLE RELEASE CHAIN (night-depth-hardening-Z1, D4)
 # =============================================================================
 #
 # D3 (scripts/dev/verify-reproducible-build.sh) proves ARTIFACT identity:
@@ -34,7 +34,7 @@
 # scripts/gates/check-actions-pins.sh.
 
 ---
-name: Dragon Guard - Reproducible Release Chain
+name: oQs Guard - Reproducible Release Chain
 
 "on":
   push:

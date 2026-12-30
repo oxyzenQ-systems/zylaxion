@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# CodeQL security analysis — Dragon Guard - CodeQL
+# CodeQL security analysis — oQs Guard - CodeQL
 # =============================================================================
 #
 # The security-scanning lane, shaped after the zelynic estate's mature
@@ -36,7 +36,7 @@
 # spent), so the autobuild sees the same build the rest of the estate
 # sees instead of a crippled half-build.
 
-name: Dragon Guard - CodeQL
+name: oQs Guard - CodeQL
 
 'on':
   push:
@@ -63,7 +63,7 @@ env:
 
 jobs:
   analyze:
-    name: Dragon Guard - CodeQL Analyze
+    name: oQs Guard - CodeQL Analyze
     # The estate's pinned runner label (never a floating
     # ubuntu-latest): OS upgrades here stay deliberate, matrix-tested
     # changes, the same law the rest of the estate carries.

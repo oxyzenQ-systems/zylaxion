@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 # night-improve-12c (the zelynic release masterclass lineage): the
-# Dragon Guard name replaces the plain "Release", the matrix becomes
+# oQs Guard name replaces the plain "Release", the matrix becomes
 # the x86-64-v3/v4 arch-baseline pair, and the pipeline gains the
 # version contract, the embedded-label verification, the flat tarball
 # invariant, and the GPG detached-signature lane.
@@ -19,7 +19,7 @@
 # pipeline leaves a draft behind, never a silent half-published
 # release. Pre-releases are also pinned off the "latest" pointer
 # explicitly at un-draft time.
-name: Dragon Guard - Release
+name: oQs Guard - Release
 
 on:
   push:

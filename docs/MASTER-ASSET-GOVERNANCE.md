@@ -107,7 +107,7 @@ memory.
 The freeze is a rule the build enforces, not a sentence in a
 document: gate-keepers section 15 verifies all three lanes and the
 byte-identity of the frozen master with its active copy on every
-local wholesale run and on every push in CI (the Dragon Guard -
+local wholesale run and on every push in CI (the oQs Guard -
 Gate-keepers lane installs the pinned b3sum 1.8.7, sha256-pinned, so
 the evidence seat never sleeps). Any edit to a master or evidence
 byte turns the build red, with the one healing recipe named

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# DRAGON GUARD - SECURITY AUDIT — the supply-chain CVE watch
+# OQS GUARD - SECURITY AUDIT — the supply-chain CVE watch
 # =============================================================================
 #
 # night-badas-5 (the zelynic audit.yml lineage): the cargo-audit scan
@@ -44,7 +44,7 @@
 # lanes wake on commits alone — no Sunday clock rides this lane.
 # =============================================================================
 ---
-name: Dragon Guard - Security Audit
+name: oQs Guard - Security Audit
 
 "on":
   push:

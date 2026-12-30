@@ -73,7 +73,7 @@ release pipeline's version-contract check before any build cost.
 
 ## The release lane
 
-`Dragon Guard - Release` fires on `v*` tags (plus the
+`oQs Guard - Release` fires on `v*` tags (plus the
 workflow_dispatch recovery lane — re-run on the tag ref, nothing
 re-pushed). The pipeline: validate the channel and the version
 contract, build the x86-64-v3/v4 gnu legs with `--locked` and the
@@ -161,7 +161,7 @@ without it. Feature-flag off what a dependency pulls but zylaxion
 never uses (the env_logger `default-features = false` shape is the
 precedent).
 
-The weekly lane (`Dragon Guard - Dependency Maintenance`) refreshes
+The weekly lane (`oQs Guard - Dependency Maintenance`) refreshes
 EVERY tracked lock, not just the root one (night-zen-1): the repo
 carries five lock surfaces (root, fuzz/, ebpf/, proofs/,
 scripts/audit/harness/), and a bare `cargo update` at the root left

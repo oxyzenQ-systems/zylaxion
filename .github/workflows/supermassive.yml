@@ -55,7 +55,7 @@
 # estate — kept current by scripts/gates/check-actions-pins.sh.
 
 ---
-name: Dragon Guard - Supermassive
+name: oQs Guard - Supermassive
 
 "on":
   push:

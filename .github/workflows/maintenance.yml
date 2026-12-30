@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 ---
-name: Dragon Guard - Dependency Maintenance
+name: oQs Guard - Dependency Maintenance
 
 "on":
   workflow_dispatch:
@@ -476,7 +476,7 @@ jobs:
 
   # night-independent-8, the weekly queue reset (the supersede law's
   # second seat, night-master-infra-1's janitor engine): the daily
-  # Dragon Guard - Lane Janitor workflow is the law's first seat, but
+  # oQs Guard - Lane Janitor workflow is the law's first seat, but
   # a schedule GitHub has not yet registered cannot be the only one -
   # the zylaxium and zejtron estates both missed a first daily anchor
   # after their janitor lanes landed (a schedule-event run can sit at

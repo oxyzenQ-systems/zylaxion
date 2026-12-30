@@ -45,7 +45,7 @@
 # scripts/gates/check-actions-pins.sh.
 
 ---
-name: Dragon Guard - Supermassive E2E
+name: oQs Guard - Supermassive E2E
 
 "on":
   push:

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # =============================================================================
-# Dragon Guard - crates.io publish (night-revert-1)
+# oQs Guard - crates.io publish (night-revert-1)
 # =============================================================================
 #
 # night-revert-1 (the owner's call: the night-simple-1 removal was a
@@ -52,7 +52,7 @@
 # truth; no rustup override anywhere, the same law every other
 # workflow runs under).
 
-name: Dragon Guard - crates.io publish
+name: oQs Guard - crates.io publish
 
 on:
   push:

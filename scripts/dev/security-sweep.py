@@ -6,7 +6,7 @@
 # ZYLAXION SECURITY SWEEP - AXP1-ZnQ (Architect's eXecution Protocol 1),
 # the owner's supply-chain sentinel
 #
-"""The maintenance lane's security classification pass (Dragon Guard
+"""The maintenance lane's security classification pass (oQs Guard
 - Dependency Maintenance).
 
 The owner's contract for the Sunday run is a smart bot, not a bare

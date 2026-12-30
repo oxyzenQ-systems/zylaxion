@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+# SPDX-License-Identifier: AGPL-3.0-only OR Commercial
+#
+# Line endings: zylaxion is a Linux-only project, so every text file
+# is LF in the repository. A file added with CRLF line endings (a
+# Windows editor, a misconfigured checkout) is normalized to LF on
+# commit instead of landing as a whole-file diff of junk bytes.
+* text=auto eol=lf
+
+# Binary assets: never normalized, never diffed as text.
+*.png binary
+*.o binary
+*.ots binary
+*.gz binary

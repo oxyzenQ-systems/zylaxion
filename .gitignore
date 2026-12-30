@@ -1,6 +1,12 @@
-# Build artifacts
-/target
-/ebpf/target
+# Build artifacts (every cargo workspace: root, ebpf/, fuzz/, proofs/,
+# scripts/audit/harness/ - an unanchored pattern covers a nested
+# target/ whether or not that workspace carries its own .gitignore)
+target/
+
+# Object files outside the prebuilt lane are build products; the one
+# tracked object is the verified eBPF tap (ebpf-prebuilt/manifest.toml)
+*.o
+!ebpf-prebuilt/*.o
 
 # Rust formatter backups
 **/*.rs.bk
@@ -10,6 +16,19 @@
 
 # Mutation testing
 **/mutants.out*/
+
+# Coverage and profiling tool output (cargo-llvm-cov, tarpaulin, grcov)
+*.profraw
+*.gcda
+*.gcno
+lcov.info
+cobertura.xml
+tarpaulin-report.html
+/coverage/
+
+# Release artifact staging (dist/ is built locally when release.yml
+# runs outside CI; never tracked)
+dist/
 
 # AI agent artifacts
 worklog.md
@@ -26,6 +45,42 @@ agent-ctx/
 .supermaven/
 .vale/
 
+# IDE and editor swap files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating system cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary, backup and conflict residue (editors, patch, merge)
+*.tmp
+*.bak
+*.orig
+*.rej
+*.log
+core
+core.[0-9]*
+
+# Secrets - the owner's law: a credential never rides a commit. This
+# block is the first wall (a stray key cannot be staged by a careless
+# git add); gate-keepers' tracked-names seat is the second, so a file
+# that slipped past -f fails the push by name.
+.env
+.env.*
+!.env.example
+.secret
+*.secret
+secrets/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
 # Audit harness raw proof output (scripts/audit/out/)
 scripts/audit/out/
 
@@ -37,7 +92,15 @@ scripts/audit/out/
 /reproducible-zylaxion
 /zylaxion-sha256-host-*.txt
 
-# Python bytecode (the supermassive engine is source, never bytecode)
+# Python bytecode and tool caches (the supermassive engine is source,
+# never bytecode; the cache classes ride the same law)
 __pycache__/
 *.pyc
+*.pyo
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
 BRAND_ORIGIN.md.ots.bak

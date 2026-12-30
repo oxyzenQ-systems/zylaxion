@@ -132,6 +132,13 @@
 #       pass-everything is itself a finding, then scans HEAD - the
 #       wholesale arm behind the .githooks/commit-msg shim, the one
 #       that still sees a commit made with --no-verify)
+#   20. Tracked names (night-cybermaster-1 —
+#       scripts/gates/check-tracked-names.sh: the second wall behind
+#       .gitignore. No git-TRACKED path may carry a secret name (.env,
+#       .secret, *.pem, *.key, id_rsa*, id_ed25519*) or a junk name
+#       (__pycache__, *.pyc, target/, *.o outside ebpf-prebuilt/,
+#       editor and OS residue); a `git add -f` around the ignore
+#       fails the push by name)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -404,6 +411,12 @@ run_section 18 "README price echo" \
 #        Then HEAD: the wholesale arm behind the commit-msg shim.
 run_section 19 "Commit trailer gate" \
         bash -c 'bash scripts/gates/check-commit-trailers.sh --self-test && bash scripts/gates/check-commit-trailers.sh --check'
+
+# ── 20. Tracked names (night-cybermaster-1) ────────────────────────────────
+#        The second wall behind .gitignore: a secret or junk name that
+#        is already tracked fails here, whatever put it there.
+run_section 20 "Tracked names" \
+        bash scripts/gates/check-tracked-names.sh
 
 # ── Verdict ─────────────────────────────────────────────────────────────
 echo ""

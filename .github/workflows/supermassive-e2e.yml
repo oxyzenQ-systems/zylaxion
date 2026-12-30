@@ -262,6 +262,13 @@ jobs:
         # the 6.1 (Debian bookworm) / 6.6 (Ubuntu mainline) / 6.8 (noble GA)
         # runtime records the kernel checklist left pending, each
         # booting the FULL battery on its pinned artifact.
+        # night-cybermaster-1 adds the mainline head seat the same
+        # way: kernel 7.4 (the mainline release of 2026-12-20), the
+        # Ubuntu mainline frozen image + modules debs, sha256-pinned
+        # - the same artifact family and staging shapes as the 6.6
+        # seat. The archive's-head leg resolves the runner's own
+        # distro pocket, which never carries mainline, so without
+        # this seat no lane booted a 7.x kernel at all.
         leg:
           - title: supermassive e2e - low specs (the 5.15 documented floor)
             pocket: floor
@@ -275,6 +282,8 @@ jobs:
             pocket: lts-6.6
           - title: supermassive e2e - LTS span (the 6.8 noble GA witness)
             pocket: lts-6.8
+          - title: supermassive e2e - mainline head (the 7.4 witness)
+            pocket: mainline-7.4
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7, night-improve-8 SHA pin
@@ -555,6 +564,18 @@ jobs:
             PIN_MURL="https://kernel.ubuntu.com/mainline/v6.6.162/amd64/linux-modules-6.6.162-0606162-generic_6.6.162-0606162.202611062058_amd64.deb"
             PIN_MSHA="8f897923673feec6dd7ea20ea0febc881d8cc71cd3986359c40522dd574a1601"
             PIN_MNAME="mainline-6.6.162-modules.deb"
+          elif [ "${{ matrix.leg.pocket }}" = "mainline-7.4" ]; then
+            # The mainline head (kernel.org: 7.4, mainline, released
+            # 2026-12-20). The Ubuntu mainline frozen build
+            # 7.4.0-070400.202612202132 - image + modules debs, the
+            # same split and the same staging shapes as the 6.6 seat
+            # (CHECKSUMS-Sha256 of the build directory, both pinned).
+            PIN_URL="https://kernel.ubuntu.com/mainline/v7.4/amd64/linux-image-unsigned-7.4.0-070400-generic_7.4.0-070400.202612202132_amd64.deb"
+            PIN_SHA="a1a2830f406fec766c0bd1dc5c90926b35a8b2cd4b3b695df97513d6b8313c0e"
+            PIN_NAME="mainline-7.4.0-image.deb"
+            PIN_MURL="https://kernel.ubuntu.com/mainline/v7.4/amd64/linux-modules-7.4.0-070400-generic_7.4.0-070400.202612202132_amd64.deb"
+            PIN_MSHA="1812f0cf1f50c5dc07be712b5910b21df1011cf3661de03302be5b91e85d68ab"
+            PIN_MNAME="mainline-7.4.0-modules.deb"
           fi
           if [ -n "$PIN_URL" ]; then
             # The fetch rides the bounded belt (--connect-timeout and

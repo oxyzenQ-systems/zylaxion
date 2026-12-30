@@ -130,6 +130,9 @@ echo "127.0.0.1 zylaxion-vm" >> /etc/hosts 2>/dev/null || true
 #                 night-depth-cleanup-1A re-pinned the seat off the
 #                 stalled archive.archlinux.org host)
 #   lts-6.8     - the noble GA 6.8.0-31 family (the frozen pocket).
+#   mainline-7.4 - the Ubuntu mainline 7.4.0-070400 family: the
+#                 mainline head (kernel.org 7.4, 2026-12-20), pinned
+#                 so the battery runs on a 7.x kernel (night-cybermaster-1).
 kver=$(uname -r)
 major=${kver%%.*}
 minor=$(echo "$kver" | cut -d. -f2 | grep -oE '^[0-9]+' || echo 0)
@@ -177,6 +180,15 @@ lts-6.8)
                 note "kernel $kver (the 6.8 GA family, the noble witness)" PASS
         elif [ "$at_or_above_floor" = true ]; then
                 note "kernel (uname -r = $kver, above the floor but NOT the 6.8 family — the leg's staging drifted)" FAIL
+        else
+                note "kernel (uname -r = $kver, wanted >= 5.15)" FAIL
+        fi
+        ;;
+mainline-7.4)
+        if [ "$at_or_above_floor" = true ] && [ "${kver#7.4.}" != "$kver" ]; then
+                note "kernel $kver (the 7.4 mainline family, the head witness)" PASS
+        elif [ "$at_or_above_floor" = true ]; then
+                note "kernel (uname -r = $kver, above the floor but NOT the 7.4 family — the leg's staging drifted)" FAIL
         else
                 note "kernel (uname -r = $kver, wanted >= 5.15)" FAIL
         fi

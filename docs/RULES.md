@@ -331,8 +331,11 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   `supermassive e2e - low specs (the 5.15 documented floor)` and
   `supermassive e2e - best specs (the archive's head)` (night-badas-5),
   with the LTS-span witness seats beside them (the 6.1 bookworm / 6.6
-  Arch / 6.8 noble GA runtime records, night-runner-1). No musl twins
-  in the E2E matrix: glibc is the only libc the matrix ships.
+  mainline / 6.8 noble GA runtime records, night-runner-1) and the
+  mainline-head seat (`supermassive e2e - mainline head (the 7.4
+  witness)`, kernel 7.4 on the pinned Ubuntu mainline artifacts,
+  night-cybermaster-1). No musl twins in the E2E matrix: glibc is the
+  only libc the matrix ships.
 - **Reproducible release chain lane (night-depth-hardening-Z1):**
   `oQs Guard - Reproducible Release Chain` (reproducible.yml) runs
   on EVERY push: two independent hosts follow ONE pinned recipe

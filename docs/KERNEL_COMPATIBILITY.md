@@ -175,7 +175,8 @@ evented control plane, the engine's full chaos):
 | 6.1 LTS | Debian bookworm `6.1.0-50-amd64`, sha256-pinned deb | exact 6.1.* family |
 | 6.6 LTS | Ubuntu mainline `6.6.162-0606162-generic`, sha256-pinned image + modules debs | exact 6.6.* family |
 | 6.8 | noble main GA pocket (6.8.0-31), frozen | exact 6.8.* family |
-| newest served | the archive's head (dynamic doctrine) | at-or-above-floor |
+| 7.4 (mainline) | Ubuntu mainline `7.4.0-070400-generic`, sha256-pinned image + modules debs | exact 7.4.* family |
+| newest served | the runner's distro pocket (dynamic doctrine) | at-or-above-floor |
 | 5.4 (below the floor) | focal main GA pocket, frozen | refusal walk |
 
 The foreign-distro artifacts are sha256-pinned with the same law the

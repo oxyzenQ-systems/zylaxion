@@ -17,11 +17,11 @@
 #
 # This gate walks the platforms and asserts, per platform, that the
 # -C codegen tokens of the alias's rustflags equal the -C tokens of the
-# release matrix's rustflags. The -D warnings lint token is
-# deliberately OUT of scope: the release build adds it via matrix env,
-# the local alias deliberately does not (a local build has no business
-# failing on warnings) — the parity contract is about the OPTIMIZATION
-# tier, not the lint posture. release.yml's own "Verify arch-baseline
+# release matrix's rustflags. The -D warnings lint token is OUT of
+# scope on purpose: both sides carry it (the owner's build law — every
+# build denies warnings, locally exactly as in CI), and the parity
+# contract is about the OPTIMIZATION tier, not the lint posture, which
+# is one law for every route. release.yml's own "Verify arch-baseline
 # inputs" step holds the canonical constant per platform; this gate
 # holds the cross-file equality.
 #

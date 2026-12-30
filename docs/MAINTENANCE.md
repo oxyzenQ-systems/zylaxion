@@ -131,6 +131,9 @@ sections. The sections and their home gates:
 | 15 | Evidence hashes (IP-EVIDENCE, three hash lanes) | `scripts/gates/check-evidence-hashes.sh` |
 | 16 | Prebuilt eBPF parity (the freshness contract's push-time arm) | `scripts/gates/check-prebuilt-parity.sh` |
 | 17 | Dependency bans (the serde family law, reachability-guarded carve-outs) | `scripts/gates/check-dep-bans.sh` |
+| 18 | README price echo (COMMERCIAL_LICENSE.md is the one home for every price figure) | `scripts/gates/check-readme-prices.sh` |
+| 19 | Commit trailer gate (no vendor attribution trailer; fixture matrix, then HEAD) | `scripts/gates/check-commit-trailers.sh` |
+| 20 | Tracked names (no secret or junk name tracked, whatever put it there) | `scripts/gates/check-tracked-names.sh` |
 
 A new gate joins this table and the orchestrator in the same commit —
 a gate that is not wired is a wish, not a gate.

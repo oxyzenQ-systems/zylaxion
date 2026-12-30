@@ -69,6 +69,12 @@ concurrency:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   CARGO_TERM_COLOR: always
+  # The owner's build law (every build denies warnings) rides the
+  # kani driver through this env: kani carries no deny-warnings flag
+  # of its own, and cargo passes RUSTFLAGS into the driver's rustc
+  # invocation. No pro-* alias runs in this lane, so the env shadows
+  # nothing (the zyntralium proofs lane's probe-verified shape).
+  RUSTFLAGS: "-D warnings"
 
 jobs:
   kani:

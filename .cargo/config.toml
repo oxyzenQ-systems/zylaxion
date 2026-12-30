@@ -36,13 +36,19 @@
 # partial anyway (libasound still dlopens its PCM plugin tree at
 # runtime), so the lane was deleted rather than left as a trap.
 #
-# No file-level rustflags, and no [target.*] rustflags table either:
-# [profile.release] already pins codegen-units = 1, and every alias
-# carries its -C tokens as per-invocation --config build.rustflags
-# overrides (a global [build] mutation would leak into plain `cargo
-# build`). The zelynic target-level shadow trap (target.rustflags
-# silently ignoring build.rustflags) cannot fire here by
-# construction — this file defines no [target.*] rustflags.
+# File-level rustflags carry ONE token, the owner's build law
+# (night-cybermaster-1): every build denies warnings — a rustc warning
+# is a failed build, locally exactly as in CI. No [target.*] rustflags
+# table exists: [profile.release] already pins codegen-units = 1, and
+# every alias carries its -C tokens as per-invocation --config
+# build.rustflags overrides. A per-invocation --config REPLACES this
+# table's value for the same key (it does not merge), so every alias
+# repeats the lint token itself — the token rides every route the
+# graph compiles through. The zelynic target-level shadow trap
+# (target.rustflags silently ignoring build.rustflags) cannot fire
+# here by construction — this file defines no [target.*] rustflags.
+[build]
+rustflags = ["-D", "warnings"]
 #
 # Backing profiles live in the workspace root Cargo.toml
 # ([profile.pro-native-gnu] and the [profile.pro-linux-amd64-*]
@@ -62,7 +68,7 @@ pro-native-gnu = [
   "--config",
   "env.ZYLAXION_BUILD=\"local-pro-native-gnu\"",
   "--config",
-  "build.rustflags=[\"-C\",\"target-cpu=native\",\"-C\",\"link-arg=-Wl,-z,now\"]",
+  "build.rustflags=[\"-D\",\"warnings\",\"-C\",\"target-cpu=native\",\"-C\",\"link-arg=-Wl,-z,now\"]",
 ]
 
 # The portable baseline gnu shape (no CPU floor): the release
@@ -95,11 +101,11 @@ pro-linux-amd64-gnu = [
 # self-reports with the pro- family id the release one carries
 # (local-pro-linux-amd64-v3-gnu vs the release pro-linux-amd64-v3-gnu).
 #
-# The rustflags ride via --config build.rustflags (a per-invocation
-# override, never a global [build] mutation — plain `cargo build` stays
-# untouched). The -D warnings lint token is deliberately OUT of the
-# alias (a local build has no business failing on warnings); the parity
-# contract between these aliases and the release matrix is held by
+# The -C tokens ride via --config build.rustflags (a per-invocation
+# override of the file-level table above, so each alias repeats the
+# -D warnings lint token the law puts there — a --config value
+# replaces, it does not merge). The parity contract between these
+# aliases and the release matrix is held by
 # scripts/gates/check-release-parity.sh, which compares the full -C
 # token set — the codegen tokens AND the full-RELRO hardening token
 # (-Wl,-z,now: GOT resolved eagerly, mapped read-only before main;
@@ -113,7 +119,7 @@ pro-linux-amd64-v3-gnu = [
   "--config",
   "env.ZYLAXION_BUILD=\"local-pro-linux-amd64-v3-gnu\"",
   "--config",
-  "build.rustflags=[\"-C\",\"target-cpu=x86-64-v3\",\"-C\",\"link-arg=-Wl,-z,now\"]",
+  "build.rustflags=[\"-D\",\"warnings\",\"-C\",\"target-cpu=x86-64-v3\",\"-C\",\"link-arg=-Wl,-z,now\"]",
 ]
 pro-linux-amd64-v4-gnu = [
   "build",
@@ -124,7 +130,7 @@ pro-linux-amd64-v4-gnu = [
   "--config",
   "env.ZYLAXION_BUILD=\"local-pro-linux-amd64-v4-gnu\"",
   "--config",
-  "build.rustflags=[\"-C\",\"target-cpu=x86-64-v4\",\"-C\",\"link-arg=-Wl,-z,now\"]",
+  "build.rustflags=[\"-D\",\"warnings\",\"-C\",\"target-cpu=x86-64-v4\",\"-C\",\"link-arg=-Wl,-z,now\"]",
 ]
 
 # ── the arm64 native server alias (night-arm-1, the zelynic arm64
@@ -162,7 +168,7 @@ pro-native-arm64-gnu = [
   "--config",
   "env.ZYLAXION_BUILD=\"local-pro-native-arm64-gnu\"",
   "--config",
-  "build.rustflags=[\"-C\",\"target-cpu=native\",\"-C\",\"link-arg=-Wl,-z,now\"]",
+  "build.rustflags=[\"-D\",\"warnings\",\"-C\",\"target-cpu=native\",\"-C\",\"link-arg=-Wl,-z,now\"]",
 ]
 
 # The zactrix audit harness (scripts/audit/harness — the standalone

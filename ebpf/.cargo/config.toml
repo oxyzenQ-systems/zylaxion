@@ -33,13 +33,15 @@ target = "bpfel-unknown-none.json"
 # The LLVM BPF backend selects the atomic RMW instructions
 # (BPF_ATOMIC fetch-add, what the SMP-safe stats counters need) only
 # at cpu v3 — and v3 bytecode (alu32, kernel 5.1+) sits well inside
-# the 5.15 verified floor. This applies to direct builds with a clean
-# environment (cd ebpf && cargo build); when the parent build.rs
-# drives this build with an inherited RUSTFLAGS env (CI's "-D
-# warnings"), env shadows config — that path force-merges the same
-# flag in build.rs (the zelynic force_bpf_v3_rustflags pattern), so
-# both routes agree.
-rustflags = ["-C", "target-cpu=v3"]
+# the 5.15 verified floor. This table is the nested build's ONE
+# source of flags: the parent build.rs drops every inherited RUSTFLAGS
+# variable before it drives this crate (build/ebpf.rs,
+# drop_inherited_rustflags — the target-cpu poison guard), so an env
+# set in a parent shell never reaches bpf-linker, and the -D warnings
+# lint token (the owner's build law: every build denies warnings) has
+# to live HERE to ride the nested build. A direct build (cd ebpf &&
+# cargo build) reads the same table.
+rustflags = ["-C", "target-cpu=v3", "-D", "warnings"]
 
 [unstable]
 build-std = ["core"]

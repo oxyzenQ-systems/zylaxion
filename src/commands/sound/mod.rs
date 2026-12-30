@@ -184,8 +184,10 @@ pub(crate) fn stored_volume_or_fallback(read: Option<u32>, fallback: u32) -> u32
 ///   default action is terminate — signaling a STARTING player could
 ///   kill it mid-startup;
 /// - the orphan module's zombie-aware liveness probe answers before
-///   any signal flies (the night-total-lts-1 discipline: the map pid
-///   is untrusted input to a kill).
+///   any signal flies, and the identity gate follows it: the pid must
+///   carry the exact player cmdline (the night-total-lts-1 discipline,
+///   the gate detach already applies - the map pid is untrusted input
+///   to a kill, and the pin's owner can write any pid into it).
 ///
 /// Errors are ignored on purpose: a lost wake degrades to the
 /// watcher's parked poll and its 60 s backstop, never to a failed
@@ -199,6 +201,23 @@ pub(crate) fn wake_player(control: &Array<MapData, u32>) {
         || control.get(&STATE_SLOT, 0).unwrap_or(0) != STATE_RUNNING
         || !crate::session::orphan::pid_alive(pid as i32)
     {
+        return;
+    }
+    // The identity gate (night-oQs-1, the same gate detach applies to
+    // this same input): the map is writable by the pin's owner, and a
+    // root-run verb (sudo zylaxion off / preset / volume) must not
+    // become the deputy that signals a pid the owner wrote there. The
+    // candidate proves the exact player cmdline before anything flies.
+    let exe = std::env::current_exe().ok();
+    let cmdline = std::fs::read(format!("/proc/{pid}/cmdline")).ok();
+    if !crate::session::orphan::pid_is_our_player(
+        cmdline.as_deref(),
+        exe.as_deref().map(std::path::Path::as_os_str),
+    ) {
+        log::warn!(
+            "the registered pid {pid} does not carry the player cmdline — wake refused \
+             (identity gate); the watcher's backstop wake still lands"
+        );
         return;
     }
     let _ = kill(Pid::from_raw(pid as i32), Signal::SIGUSR1);

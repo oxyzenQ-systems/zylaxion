@@ -279,19 +279,19 @@ def _open_the_door(ledger: Ledger, binary: str, user: str, posture: int) -> bool
             )
 
         rc, out = _run_as_user(user, binary, ["doctor"])
-        summary_ok = (rc == 0 and "All checks passed" in out) or (
-            rc == 1 and "Some checks failed" in out
-        )
-        if summary_ok:
-            verdict = "all checks passed" if rc == 0 else "some checks failed"
+        # The diagnosis contract (the zyntralium doctor shape): rc 0
+        # always, no summary line; the rows and their fix tips carry
+        # the verdict.
+        summary_gone = "All checks passed" not in out and "Some checks failed" not in out
+        if rc == 0 and summary_gone:
             ledger.pass_row(
-                "doctor answers while the tap is live (the summary matches the rc)",
-                f"rc {rc}: {verdict}",
+                "doctor answers while the tap is live (the diagnosis contract)",
+                "rc 0, no summary line, the rows carry the verdict",
             )
         else:
             ledger.fail_row(
-                "doctor answers while the tap is live (the summary matches the rc)",
-                f"rc={rc}: {out[:200]}",
+                "doctor answers while the tap is live (the diagnosis contract)",
+                f"rc={rc}, summary-line-absent={summary_gone}: {out[:200]}",
             )
         return True
 

@@ -276,10 +276,10 @@ def _zero_config(ledger: Ledger, binary: str) -> None:
                     env=env,
                     timeout=45,
                 )
-                # The doctor's rc is its verdict's polarity (0 all
-                # clear, 1 some check failed — both honest shapes);
-                # every other discovery verb must exit 0.
-                honest = proc.returncode == 0 or (args == ["doctor"] and proc.returncode == 1)
+                # Every discovery verb exits 0 — doctor too, under the
+                # diagnosis contract (the zyntralium doctor shape: the
+                # failing rows carry the verdict, the rc never does).
+                honest = proc.returncode == 0
                 if not honest:
                     surfaces_ok = False
                     detail = f"{args} rc={proc.returncode}"

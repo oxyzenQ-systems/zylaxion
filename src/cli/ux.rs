@@ -248,9 +248,11 @@ fn env_argv() -> Vec<std::ffi::OsString> {
 // mirrors exit_clap_error minus the process::exit so render-level
 // contracts are testable: the plain-text clap render (which ends with
 // a bare newline) followed by the bridge's manual footer append —
-// reproducing clap's canonical "\n<footer>\n" tail. The test process
-// runs in the Mono lane (stderr captured), so pins hold byte-for-byte
-// in every lane: text identical, only the escape bytes differ.
+// reproducing clap's canonical "\n<footer>\n" tail. The footer's flag
+// token rides the grey tier, so it carries escape bytes whenever a
+// lane's capability gate is on (the Miri lane's is, the native test
+// process's is not); the harness strips the escape sequences, so the
+// pins compare the text in every lane, never the bytes.
 #[cfg(test)]
 fn render_via_bridge(argv: &[&str]) -> String {
     use clap::Parser as _;
@@ -268,7 +270,29 @@ fn render_via_bridge(argv: &[&str]) -> String {
     cmd.build();
     enrich_unknown_arg_suggestion(&mut err, &mut cmd, &owned);
     let rendered = err.format(&mut cmd).render().to_string();
-    format!("{rendered}\n{}\n", help_footer())
+    strip_csi(&format!("{rendered}\n{}\n", help_footer()))
+}
+
+/// The text of a rendered string with its CSI escape sequences
+/// removed (ESC '[' <parameters> <final byte>). Test-only: the
+/// production surface emits the styled bytes themselves.
+#[cfg(test)]
+fn strip_csi(rendered: &str) -> String {
+    let mut text = String::with_capacity(rendered.len());
+    let mut chars = rendered.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\x1b' && chars.peek() == Some(&'[') {
+            chars.next();
+            for next in chars.by_ref() {
+                if next.is_ascii_alphabetic() {
+                    break;
+                }
+            }
+        } else {
+            text.push(c);
+        }
+    }
+    text
 }
 
 #[cfg(test)]

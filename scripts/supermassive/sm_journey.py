@@ -189,12 +189,15 @@ def _stage_walk_block(ledger: Ledger, binary: str, user: str) -> None:
         # The zelynic row shape (night-dragon-maintenance-1): the reach
         # FAIL reads "uid ... cannot walk to the pins" under the
         # "pin reach:" row key; the fix row keeps the chmod remedy.
+        # Under the diagnosis contract (the zyntralium doctor shape)
+        # the rc is 0 always and no summary line exists, so the
+        # failing reach row itself is the verdict the probe pins.
         failed_reach = "cannot walk to the pins" in out and "chmod o+x" in out
         all_clear = "All checks passed" in out
-        if rc == 1 and failed_reach and not all_clear:
+        if rc == 0 and failed_reach and not all_clear:
             ledger.pass_row(
                 "doctor at mode 0700 fails the reach station (no blanket all-clear)",
-                f"rc 1, the fix named: sudo chmod o+x {BPFFS}",
+                f"rc 0, the reach row fails, the fix named: sudo chmod o+x {BPFFS}",
             )
         else:
             ledger.fail_row(

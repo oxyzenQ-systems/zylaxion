@@ -202,13 +202,14 @@ if [ "$leg" = "below-floor" ]; then
         fi
 
         # The kernel surfaces are all the refusal walk needs.
-        # doctor: rc 1 naming the floor (the kernel row is the first
-        # failure; the report keeps its other rows honest).
+        # doctor: the diagnosis contract (the zyntralium doctor shape)
+        # — rc 0 always, the failing kernel row names the floor and
+        # the report keeps its other rows honest.
         doctor_out=$(/usr/bin/zylaxion doctor 2>&1); doctor_rc=$?
-        if [ "$doctor_rc" -eq 1 ] && echo "$doctor_out" | grep -q "below the 5.15 minimum"; then
-                note "doctor refuses below the floor (rc 1, the 5.15 minimum named)" PASS
+        if [ "$doctor_rc" -eq 0 ] && echo "$doctor_out" | grep -q "below the 5.15 minimum"; then
+                note "doctor names the floor below it (rc 0, the 5.15 minimum in the kernel row)" PASS
         else
-                note "doctor refuses below the floor (rc $doctor_rc, wanted 1 + 'below the 5.15 minimum')" FAIL
+                note "doctor names the floor below it (rc $doctor_rc, wanted 0 + 'below the 5.15 minimum')" FAIL
         fi
         # attach: the kernel gate fires before any BPF syscall.
         attach_out=$(/usr/bin/zylaxion attach 2>&1); attach_rc=$?

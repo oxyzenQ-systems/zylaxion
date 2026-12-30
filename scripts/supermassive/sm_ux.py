@@ -158,17 +158,15 @@ def _discovery(ledger: Ledger, binary: str) -> None:
 
         rc, out = run_cli(binary, ["doctor"])
         # night-badas-4: the probe used to equate the doctor's rc with
-        # the KERNEL verdict's polarity ("verified supported" -> rc 0).
-        # The doctor's actual contract is the WHOLE report's health:
-        # rc 0 <=> the "All checks passed" summary line, rc 1 <=> the
-        # "Some checks failed" summary line — and on a runner with no
-        # audio device (and no XDG_RUNTIME_DIR) the kernel verdict can
-        # honestly be "verified supported" while the report still exits
-        # 1. The probe therefore pins the real contract: the eBPF row
-        # is present with its canonical verdict word (the zelynic row
-        # geometry, night-dragon-maintenance-1 — the row key carries
-        # the subject, the canonical verdict string carries the
-        # polarity), AND the summary line matches the rc.
+        # the KERNEL verdict's polarity ("verified supported" -> rc 0),
+        # then with a summary line's polarity. The doctor's contract is
+        # the zyntralium one: the report is a diagnosis, it always
+        # exits 0 and prints no summary line — the failing rows and
+        # their fix tips ARE the verdict. The probe therefore pins the
+        # eBPF row (the zelynic row geometry, night-dragon-maintenance-1
+        # — the row key carries the subject, the canonical verdict
+        # string carries the polarity), the rc and the absence of a
+        # summary line.
         ebpf_row = next(
             (line for line in out.splitlines() if line.strip().startswith("eBPF:")),
             "",
@@ -176,19 +174,15 @@ def _discovery(ledger: Ledger, binary: str) -> None:
         supported = "verified supported" in ebpf_row
         unsupported = "verified unsupported" in ebpf_row
         verdict_ok = supported or unsupported
-        summary_ok = (rc == 0 and "All checks passed" in out) or (
-            rc == 1 and "Some checks failed" in out
-        )
-        if verdict_ok and summary_ok:
+        summary_gone = "All checks passed" not in out and "Some checks failed" not in out
+        if verdict_ok and rc == 0 and summary_gone:
             verdict = "kernel verified supported" if supported else "kernel verified unsupported"
-            ledger.pass_row(
-                "doctor prints the kernel verdict", f"{verdict}, rc {rc} matches the summary"
-            )
+            ledger.pass_row("doctor prints the kernel verdict", f"{verdict}, rc 0, no summary line")
         else:
             ledger.fail_row(
                 "doctor prints the kernel verdict",
                 f"rc={rc}, kernel-verdict-line={verdict_ok}, "
-                f"summary-matches-rc={summary_ok}: {out[:80]}",
+                f"summary-line-absent={summary_gone}: {out[:80]}",
             )
 
 

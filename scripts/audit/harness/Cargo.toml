@@ -65,3 +65,9 @@ unexpected_cfgs = { level = "allow", check-cfg = ['cfg(kani)'] }
 
 [profile.release]
 opt-level = 3
+# night-oQs-1: the instruments measure the shipped arithmetic. The
+# root release profile keeps integer overflow checks on
+# (night-oQs-1, the zyntralium law); a harness built without them
+# certifies a codegen shape the player never runs. The ledgers must
+# pay the same cost they report.
+overflow-checks = true

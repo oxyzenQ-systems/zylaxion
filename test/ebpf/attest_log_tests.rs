@@ -201,3 +201,62 @@ fn the_digest_folds_the_previous_head() {
             .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
     );
 }
+
+/// night-oQs-1: the modes are pinned at creation, not inherited from
+/// root's umask — a fresh append under a fresh directory lands the
+/// documented 0755 directory holding a 0644 file, and a file the
+/// administrator already tightened (0600) keeps its mode across a
+/// later append. The assertions hold under ANY umask: that is the
+/// contract (sudo inherits the invoking shell's).
+#[test]
+#[cfg_attr(
+    miri,
+    ignore = "real file I/O in the system temp dir - the native CI lane owns it"
+)]
+fn a_fresh_append_pins_the_documented_modes_whatever_the_umask() {
+    use std::os::unix::fs::PermissionsExt as _;
+
+    let dir = std::env::temp_dir().join(format!(
+        "zylaxion-attest-log-dir-{}-{}",
+        std::process::id(),
+        line!()
+    ));
+    let _ = std::fs::remove_dir_all(&dir);
+    let path = dir.join("attestation.log");
+    append(&path, &sample_record("089badd", &"a".repeat(64))).expect("the first append lands");
+    assert_eq!(
+        std::fs::metadata(&dir)
+            .expect("the directory exists")
+            .permissions()
+            .mode()
+            & 0o777,
+        0o755,
+        "a fresh state directory is 0755 (the unprivileged read side traverses it)"
+    );
+    assert_eq!(
+        std::fs::metadata(&path)
+            .expect("the log exists")
+            .permissions()
+            .mode()
+            & 0o777,
+        0o644,
+        "a fresh log is 0644 (readable evidence, writable by root only)"
+    );
+
+    // The administrator's tightening survives: an existing 0600 file
+    // is appended to, never widened.
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600))
+        .expect("the fixture tightens the log");
+    append(&path, &sample_record("089badd", &"b".repeat(64))).expect("the second append lands");
+    assert_eq!(
+        std::fs::metadata(&path)
+            .expect("the log exists")
+            .permissions()
+            .mode()
+            & 0o777,
+        0o600,
+        "an existing file's mode is never changed by an append"
+    );
+    assert_eq!(verify_chain(&path).records, 2);
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -121,16 +121,37 @@ fn record_line(prev_b3: &str, rec: &AttestRecord) -> String {
 /// evidence, not a gate — an unwritable state directory (a read-only
 /// host, a stripped container) must never block a legitimate attach.
 /// The caller warns on `Err`; the attach proceeds.
+///
+/// night-oQs-1: the modes are PINNED at creation — a 0755 directory
+/// holding a 0644 file, whatever root's umask is. `sudo` inherits the
+/// invoking shell's umask, so the old umask-governed creation read as
+/// 0600/0700 under a hardened `umask 077` (the unprivileged read side
+/// lost its evidence) and as 0666/0777 under `umask 000` (everyone
+/// could append to, or replace, the chain). An existing directory or
+/// file keeps its mode: an administrator's deliberate tightening is
+/// never widened from here.
 pub(crate) fn append(path: &Path, rec: &AttestRecord) -> std::io::Result<()> {
+    use std::os::unix::fs::{OpenOptionsExt as _, PermissionsExt as _};
+
     let prev = current_head(path).unwrap_or_else(|| GENESIS.to_string());
     let line = record_line(&prev, rec);
-    if let Some(parent) = path.parent() {
+    if let Some(parent) = path.parent()
+        && !parent.exists()
+    {
         std::fs::create_dir_all(parent)?;
+        std::fs::set_permissions(parent, std::fs::Permissions::from_mode(0o755))?;
     }
+    let fresh = !path.exists();
     let mut file = std::fs::OpenOptions::new()
         .create(true)
         .append(true)
+        .mode(0o644)
         .open(path)?;
+    if fresh {
+        // open(2) masks the requested mode with the umask; the chmod
+        // lands the documented 0644 exactly (fresh file only).
+        file.set_permissions(std::fs::Permissions::from_mode(0o644))?;
+    }
     file.write_all(line.as_bytes())?;
     file.write_all(b"\n")?;
     file.sync_all()

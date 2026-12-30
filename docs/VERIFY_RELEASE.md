@@ -289,7 +289,7 @@ shared sha256
 `69cca2cf403688a07553e3c70da77b5fb248664ca205a02a8d604a3801d56d51` —
 and the lane has re-passed on every push since. The same recipe's
 local two-cold-pass verdict is recorded in
-`docs/audit-night-depth-hardening-Z1.md`.
+`docs/audits/audit-night-depth-hardening-Z1.md`.
 
 ## Verification tools required
 

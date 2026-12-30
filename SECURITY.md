@@ -82,7 +82,7 @@ The standing end-to-end security classification of this scope — the
 malware/spyware/ransomware/backdoor threat classes, the complete
 write/network/spawn/persistence inventories, and the re-runnable
 verification battery — is
-[docs/audit-night-internal-audit-1.md](docs/audit-night-internal-audit-1.md)
+[docs/audits/audit-night-internal-audit-1.md](docs/audits/audit-night-internal-audit-1.md)
 (2026-12-01): verdict clean in scope, with the accepted postures on
 record in its findings ledger.
 
@@ -141,11 +141,11 @@ critical-severity by default, regardless of exploit complexity.
 
 Security-relevant changes are recorded in the changelog under the
 release that fixed them. Historical audit evidence lives under
-`docs/` (the `audit-*` files); future audit rounds append there
+[docs/audits/](docs/audits/); future audit rounds append there
 rather than rewriting history.
 
-The weekly supply-chain watch (oQs-BW1 — Architect's eXecution
-Protocol 1; night-solid-defense-1) rides
+The weekly supply-chain watch (oQs-BW1 — oxyzenQ-systems Bot Work
+1; night-solid-defense-1) rides
 the Sunday maintenance lane: every tracked lockfile is audited against
 the RustSec advisory database twice (before and after the dependency
 sweep), an advisory the sweep cannot clear fails the run hard — CALL

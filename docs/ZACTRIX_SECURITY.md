@@ -717,7 +717,7 @@ loaded-vs-built byte hash remains the one residual a root host closes
 with a one-liner. And the night-last-total-lts-6 pass tightened the
 hand-over watch's glob to the desktop uid range (the greeter-uid
 failure mode — Dimension 1 of the third pass in
-docs/audit-night-total-lts.md): hosts that installed the earlier unit
+docs/audits/audit-night-total-lts.md): hosts that installed the earlier unit
 refresh it with the install lane before the next audit run so the
 parse-hygiene row keeps its byte-identical verdict.
 

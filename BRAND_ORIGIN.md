@@ -9,7 +9,7 @@ brand: who created it, when it was first adopted, and where the
 provenance evidence lives. It was written as part of the
 night-masterclass-branding-1 session (2026-12-17), the session whose
 other half is the nanosecond-domain honesty audit
-([docs/audit-night-masterclass-branding-1.md](docs/audit-night-masterclass-branding-1.md)).
+([docs/audits/audit-night-masterclass-branding-1.md](docs/audits/audit-night-masterclass-branding-1.md)).
 
 ## The record
 

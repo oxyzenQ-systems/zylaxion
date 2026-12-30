@@ -81,7 +81,7 @@ The standing end-to-end security classification — the threat classes
 (malware, spyware, ransomware, backdoor, obfuscation), the complete
 write/network/spawn/persistence inventories, and the re-runnable
 verification battery — lives in
-[audit-night-internal-audit-1.md](audit-night-internal-audit-1.md)
+[audit-night-internal-audit-1.md](audits/audit-night-internal-audit-1.md)
 (2026-12-01, head `34f5e19`: verdict clean in scope, the findings
 ledger records the accepted postures). The list below keeps the
 dated ledger of the misses the audit work found and fixed; a project

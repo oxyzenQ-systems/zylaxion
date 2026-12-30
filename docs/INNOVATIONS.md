@@ -1265,7 +1265,7 @@ lane's run step is the exact CI command
 
 **57. The concurrency census — the interleaving theorem weighed and
 answered NO, on the record (night-frontier-Z17;
-`docs/audit-night-frontier-Z17-census.md`).** The zelynic lineage
+`docs/audits/audit-night-frontier-Z17-census.md`).** The zelynic lineage
 names the one tier this estate's proof family did not have a
 verdict for: the interleaving theorem — an exhaustive,
 solver-checked proof that NO interleaving of a multi-actor

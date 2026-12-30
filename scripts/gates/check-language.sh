@@ -32,7 +32,7 @@
 # Excluded from both checks: .git/, target/, assets/, node_modules/,
 # __pycache__/ (build output, binary assets, compiled bytecode),
 # *.lock, the CHANGELOG.md root file and the frozen v6.0.0-era records
-# (docs/audit-v6.0.0*.md, docs/release-readiness-v6.0.0.md — frozen
+# (docs/audits/audit-v6.0.0*.md, docs/audits/release-readiness-v6.0.0.md — frozen
 # historical evidence, never rewritten, the same exclusion policy as
 # every other gate), and this script itself (the word set below would
 # match its own detector definition).

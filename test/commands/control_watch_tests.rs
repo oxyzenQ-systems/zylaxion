@@ -100,7 +100,7 @@ fn wake_latency_arithmetic_degrades_a_future_stamp_to_zero() {
 #[test]
 #[ignore = "evidence lane: cargo test --release --ignored --nocapture ns_resolution_distribution_evidence"]
 fn ns_resolution_distribution_evidence() {
-    // The audit evidence lane for docs/audit-night-masterclass-branding-1.md
+    // The audit evidence lane for docs/audits/audit-night-masterclass-branding-1.md
     // (night-masterclass-branding-1): the distribution of consecutive
     // now_ns() deltas, harvested on demand. The rows: min / p50 / p90 /
     // p99 of the positive deltas, the sub-microsecond share, and the

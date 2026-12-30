@@ -438,7 +438,7 @@ run_section 20 "Tracked names" \
 #        reference gate's shape); the frozen records are excluded.
 run_section 21 "Markdown lint" \
         bash -c 'if command -v markdownlint-cli2 >/dev/null 2>&1; then
-                markdownlint-cli2 "**/*.md" "!CHANGELOG.md" "!docs/archive/**" "!docs/audit-*.md" "!**/target/**"
+                markdownlint-cli2 "**/*.md" "!CHANGELOG.md" "!docs/archive/**" "!docs/audits/**" "!**/target/**"
         else
                 echo "skip: markdownlint-cli2 not installed"
         fi'

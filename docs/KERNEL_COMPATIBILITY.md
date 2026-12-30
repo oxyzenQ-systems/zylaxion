@@ -207,7 +207,7 @@ trip twice on the v80.5.10 release push) are recorded as the lane's
 own measurement artifact, not a kernel fact — the 5.15 kernel
 answers the lane's load and test run every time, and PROOF 9 rides
 the same machinery on the same seat and passes; the root cause and
-the fix sit in `docs/audit-night-depth-hardening-Z1.md` and the
+the fix sit in `docs/audits/audit-night-depth-hardening-Z1.md` and the
 credibility ledger.
 
 Pin provenance note (night-depth-cleanup-1A, 2026-11-22): the 6.6

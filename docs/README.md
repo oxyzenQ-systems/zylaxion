@@ -47,7 +47,7 @@ form.
 [SECURITY.md](../SECURITY.md) — the private reporting route, the
 scope (including the input-data discipline: no key content persists,
 no network in the audio path), and what is deliberately out of scope.
-[audit-night-internal-audit-1.md](audit-night-internal-audit-1.md) —
+[audit-night-internal-audit-1.md](audits/audit-night-internal-audit-1.md) —
 the standing end-to-end security classification (2026-12-01): the
 malware/spyware/ransomware/backdoor threat classes walked with
 evidence, the complete write/network/spawn/persistence inventories,
@@ -62,20 +62,20 @@ re-runnable command per claim, what the rootless instruments cannot
 prove (and which CI lanes carry it instead), the dated misses the
 internal audit found and fixed, and the deliberate scope lines that
 are decisions, not defects.
-[audit-night-independent-7.md](audit-night-independent-7.md) — the
+[audit-night-independent-7.md](audits/audit-night-independent-7.md) — the
 lane estate honesty re-verification (2026-12-12): the ruleset, the
 CI board and the wholesale gate suite re-read live, the one stale
 bypass claim caught and reconciled, the actions-pin engine verified
 functional and kept original, and the un-blessed weekly pull
 request gap named for the expiry law.
-[audit-night-independent-9.md](audit-night-independent-9.md) — the
+[audit-night-independent-9.md](audits/audit-night-independent-9.md) — the
 sig depth-matrix honesty verification (2026-12-12): the pinned
 maintainer key verified live against a real signed release commit in
 an isolated keyring, the zejtron gold standard cloned and diffed
 side by side, the family exit law (rows pass / unavailable /
 refused, TAMPERED names the refusing depth, both non-authentic
 classes exit 1) ported whole, and the re-runnable battery.
-[audit-night-depth-cleanup-Z-2.md](audit-night-depth-cleanup-Z-2.md)
+[audit-night-depth-cleanup-Z-2.md](audits/audit-night-depth-cleanup-Z-2.md)
 — the master depth cleaning pass over the living set (2026-12-15,
 post-night-frontier-Z9): the below-floor leg's fingerprint-row
 promise re-cut to the machine's shape across five sites plus the
@@ -83,7 +83,7 @@ energy header's tier promise, the LTS shelf list completed with
 PROOF 8/10/11/12, entry 56's suite count re-scoped to the stable
 included-core truth, and every refused sweep finding recorded with
 its reason.
-[audit-night-depth-cleanup-Z-2-reverify.md](audit-night-depth-cleanup-Z-2-reverify.md)
+[audit-night-depth-cleanup-Z-2-reverify.md](audits/audit-night-depth-cleanup-Z-2-reverify.md)
 — the re-verification of that pass at the new HEAD (2026-12-16,
 post-hardening-1 and post-infra-1): the countable shelf re-proven
 (345 tests, 41 files, 24 presets, 60 contiguous ledger entries),
@@ -91,7 +91,7 @@ the marker and path-existence sweeps clean with every hit
 classified as a documented residual, and the two new lanes' doc
 coverage completed (the README gate-suite row and the
 section-count single-home verified).
-[audit-night-masterclass-elegance-1.md](audit-night-masterclass-elegance-1.md)
+[audit-night-masterclass-elegance-1.md](audits/audit-night-masterclass-elegance-1.md)
 — the nanosecond claim's independent re-verification at v80.7.2
 (2026-12-18): the one full-ns lane re-walked line by line, the
 epoch pairing confirmed against the upstream kernel source
@@ -168,17 +168,19 @@ provenance evidence map, with the OpenTimestamps existence receipt
 riding beside it.
 [QA.md](../QA.md) — verified answers,
 one question one honest answer. [GLOSSARY.md](GLOSSARY.md) — the
-vocabulary. The historical audit evidence (`audit-v6.0.0*.md`,
-`audit-night-*.md`, `release-readiness-v6.0.0.md`, `archive/`)
-is the frozen record — never rewritten; future audit rounds
-append new files.
+vocabulary.
 
 ## The frozen-record class
 
-`CHANGELOG.md` (root) and the v6.0.0-era files are history: the
-gate-keepers exclude them from the emoji/language/header-demand lanes
-by name, because history is never rewritten to satisfy a linter. New
-facts get new entries, not edited ones.
+[audits/](audits/) holds the audit narratives and the v6.0.0-era
+records (`audit-night-*.md`, `audit-v6.0.0*.md`,
+`release-readiness-v6.0.0.md`), beside [archive/](archive/) and
+`CHANGELOG.md` (root). They are history: never rewritten, and a new
+audit round appends a new file under `audits/` instead of editing
+one. The gate-keepers exclude the class from the
+emoji/language/markdown-lint lanes by name, because history is never
+rewritten to satisfy a linter. New facts get new entries, not edited
+ones.
 
 <!-- ZYLAXION-DISCLAIMER -->
 <!--

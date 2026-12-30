@@ -320,7 +320,16 @@ strip = true
 lto = "fat"
 codegen-units = 1
 panic = "unwind"
-overflow-checks = false
+# night-oQs-1: ON, not off (the zyntralium release law, night-zen-lts-Z-4).
+# Debug and test builds always ran with the checks; the shipped binary
+# did not, so an integer overflow that a test would have caught as a
+# panic wrapped silently in a release. Nothing in the tree relies on
+# an implicit wrap (the release test suite and the golden corpus run
+# under this flag to prove it), so the checks cost a branch per op on
+# a frame cadence that will never notice, and a future edit that
+# forgets the discipline fails loudly instead of corrupting a counter
+# or an index. The pro-* profiles inherit release unchanged.
+overflow-checks = true
 incremental = false
 
 # night-improve-11: native-CPU host build profile backing the

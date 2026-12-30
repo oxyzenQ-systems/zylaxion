@@ -23,13 +23,13 @@ name = "zylaxion"
 version = "80.7.4"
 # night-improve-4: edition 2024 across the whole tree so the repo speaks
 # one edition (the zelynic lineage). The 2024 floor is Rust 1.85; the
-# pinned toolchain below (1.98.1) rides far above it.
+# pinned toolchain below (1.101.0) rides far above it.
 edition = "2024"
 # night-improve-4: the MSRV contract, pinned to the exact toolchain
-# rust-toolchain.toml installs (1.98.1). Bumping either half of the
+# rust-toolchain.toml installs (1.101.0). Bumping either half of the
 # pair is a two-file change: this field and that channel — never one
 # alone, or the declared floor and the tested floor drift apart.
-rust-version = "1.98.1"
+rust-version = "1.101.0"
 # night-ux-orion-2 named both doors in this field; the first crates.io
 # publish taught the registry law: the field accepts SPDX identifiers
 # only, and "Commercial" is not one — the server answered 400 "unknown

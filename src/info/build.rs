@@ -15,8 +15,8 @@
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// The rustc that compiled this binary, stamped by build.rs from the
-/// `RUSTC` env cargo itself drives — "rustc 1.98.1 (48a229cea
-/// 2026-09-01)" shape, or "unknown" only when the compiler could not
+/// `RUSTC` env cargo itself drives — "rustc 1.101.0 (4fe83d837
+/// 2026-12-22)" shape, or "unknown" only when the compiler could not
 /// answer `--version` (which cannot produce a binary either).
 fn rustc_version() -> &'static str {
     option_env!("ZYLAXION_RUSTC_VERSION").unwrap_or("unknown")

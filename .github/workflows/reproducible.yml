@@ -8,7 +8,7 @@
 # one host, two builds, stamps + cmp. This lane upgrades the claim to
 # PROCESS identity (D4): TWO INDEPENDENT HOSTS follow ONE pinned recipe
 # (scripts/release/repro-build.sh) — the pinned toolchain
-# (rust-toolchain.toml, 1.98.1), SOURCE_DATE_EPOCH = the commit
+# (rust-toolchain.toml, 1.101.0), SOURCE_DATE_EPOCH = the commit
 # timestamp, the static musl v3 shape built cold with redacted path
 # prefixes — and the verify job `cmp`s the two binaries. Byte-identical
 # means: the hash the release publishes is the hash anyone can rebuild

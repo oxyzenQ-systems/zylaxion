@@ -1244,7 +1244,7 @@ sees proptest); its harnesses compile the law files by `#[path]`
 (the SAME bytes the binary ships), so a law the proofs verify is a
 law the datapath runs. (3) The lane — `.github/workflows/proofs.yml`,
 per-push beside the Kani lane, rootless, stable-only on the pinned
-1.98.1 toolchain, capped at the fifteen-minute estate ceiling;
+1.101.0 toolchain, capped at the fifteen-minute estate ceiling;
 eleven properties over the included cores: the volume clamp and its
 band identity, the gain monotonicity, the end-to-end control-map
 write path (percent → gain → cell → restored f32, never each stage

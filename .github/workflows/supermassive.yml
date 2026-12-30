@@ -47,7 +47,7 @@
 # libinput event flow — those need hardware and stay the owner's desktop
 # verification; the kernel-span proof lives in supermassive-e2e.yml.
 #
-# Toolchain: no rustup override anywhere — rust-toolchain.toml's 1.98.1 pin
+# Toolchain: no rustup override anywhere — rust-toolchain.toml's 1.101.0 pin
 # governs every cargo invocation, so the battery always tests the exact
 # toolchain the MSRV contract promises.
 #

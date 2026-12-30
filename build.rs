@@ -348,7 +348,7 @@ fn normalize_short_sha(s: &str) -> Option<String> {
 }
 
 /// Ask the compiler cargo itself drives for its version string
-/// ("rustc 1.98.1 (48a229cea 2026-09-01)" shape). "unknown" only when the
+/// ("rustc 1.101.0 (4fe83d837 2026-12-22)" shape). "unknown" only when the
 /// compiler could not answer `--version` — which could not produce a
 /// binary either, so the degraded lane is unreachable in practice.
 fn rustc_stamp() -> String {

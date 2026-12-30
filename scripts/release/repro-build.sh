@@ -13,7 +13,7 @@
 # the "modified build without a trace" class retires here.
 #
 # What is pinned on every host that runs this recipe:
-#   - toolchain: rust-toolchain.toml (1.98.1, the repo's single version
+#   - toolchain: rust-toolchain.toml (1.101.0, the repo's single version
 #     source) + the x86_64-unknown-linux-musl target (self-contained
 #     rust-lld linking, no host musl-gcc needed for the RUST side);
 #   - epoch: SOURCE_DATE_EPOCH = the HEAD commit timestamp (git log -1

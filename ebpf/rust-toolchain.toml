@@ -11,7 +11,7 @@
 # register's mitigation, now real). Any cargo invocation with cwd
 # inside ebpf/ resolves this file automatically, including the
 # nested build the root build.rs drives — the root manifest's
-# rust-toolchain.toml (1.98.1 stable) keeps governing every build
+# rust-toolchain.toml (1.101.0 stable) keeps governing every build
 # outside this directory, so the default pipeline stays
 # stable-only.
 #

@@ -29,7 +29,7 @@ deliberately).
 
 ## Prerequisites
 
-- Rust 1.98.1 (pinned in `rust-toolchain.toml` — rustup picks it up on
+- Rust 1.101.0 (pinned in `rust-toolchain.toml` — rustup picks it up on
   the first command inside the checkout; no manual install).
 - Linux build headers for the audio lane, from your distro:
   `libasound2-dev` (ALSA — cpal's backend). night-improve-23 removed

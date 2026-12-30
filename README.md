@@ -557,6 +557,14 @@ passive, the player is disposable:
 
 ## Philosophy
 
+**Natural growth, No marketing, No hype.**
+
+This is not a toy. zylaxion grows the way infrastructure does: by
+being useful enough to keep, found by people who were looking for
+exactly this, and passed on by the people who run it daily. There are
+no campaigns, no growth tricks, no inflated claims. Every number in
+this README is one the test suite reproduces.
+
 **The boring and stealth.**
 
 zylaxion stays out of the user's way while doing serious work

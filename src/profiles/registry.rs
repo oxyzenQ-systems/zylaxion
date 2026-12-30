@@ -120,8 +120,8 @@ const fn preset(
 /// Values are transcribed byte-for-byte from the retired `config.toml`
 /// (night-improve-22) — the test tree pins each value in-range.
 ///
-/// night-private-research-2xblade: the Zactrix re-tune. The Phase 0
-/// audit (docs/ZACTRIX_AUDIT.md) measured 21 of 24 presets carrying
+/// night-private-research-2xblade: the oQs-ZADC re-tune. The Phase 0
+/// audit (docs/OQS_ZADC_AUDIT.md) measured 21 of 24 presets carrying
 /// 99+ percent of onset energy in the first 5 ms — the housing ring
 /// starved by low Q (wide bandwidths kill the ring in milliseconds).
 /// The re-tune raises the housing resonance — the one ring lever the
@@ -137,13 +137,13 @@ const fn preset(
 /// ("short bright pings, no body"), glass_tactile (a 5 kHz ring
 /// needs Q far beyond the 10.0 range cap; a low-band body would
 /// break the sharp-glass character). Every refusal is recorded in
-/// docs/ZACTRIX_AUDIT.md.
+/// docs/OQS_ZADC_AUDIT.md.
 ///
 /// night-private-research-2xblade-2 (the Range Question): the owner
 /// expanded the Q contract to [0.1, 30.0] after the stability battery
 /// proved the ceiling numerically clean (1M samples x three rates, raw
 /// model path — zero NaN/Inf/overflow, retention-law spread <= 0.02%,
-/// docs/ZACTRIX_AUDIT.md). Eight presets whose own text promises a
+/// docs/OQS_ZADC_AUDIT.md). Eight presets whose own text promises a
 /// ring (the scan set) were re-tuned against the audit's four bands,
 /// verifier-first: five rose to A (ibm_model_m, classic,
 /// buckling_spring, alps_skcm, retro_typewriter) — the housing ring
@@ -163,8 +163,8 @@ const fn preset(
 /// position, not by absence). topre stays untouched (the A-tier
 /// reference); the four identity refusals stay as authored. Every
 /// number landed through scripts/audit/harness --fit, judged by
-/// zactrix-verify.sh, and the deltas are named in
-/// docs/ZACTRIX_AUDIT.md.
+/// oqs-zadc-verify.sh, and the deltas are named in
+/// docs/OQS_ZADC_AUDIT.md.
 pub static PRESETS: [Preset; 24] = [
     // ── Classic series ────────────────────────────────────────────────
     preset(

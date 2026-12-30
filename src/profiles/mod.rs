@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-//! Acoustic profile definitions and DSP models for the Zactrix engine.
+//! Acoustic profile definitions and DSP models for the oQs-ZADC engine.
 //!
 //! This module provides the foundational types and traits that define how
 //! keyboard key events are transformed into audio. It contains zero I/O
@@ -14,8 +14,8 @@
 //! - [`registry`] — the compiled preset catalog (night-improve-22, the
 //!   no-config law: every shipped preset is compile-time data here).
 //! - [`SynthState`] — zero-alloc per-voice state passed through the render path.
-//! - [`ZactrixEngine`] — the reference implementation for mechanical
-//!   switches (the Zactrix Engine; [`MechanicalClick`] is its
+//! - [`OQsZADCEngine`] — the reference implementation for mechanical
+//!   switches (the oQs-ZADC Engine; [`MechanicalClick`] is its
 //!   historical-name alias).
 mod mechanical;
 mod model;
@@ -44,13 +44,13 @@ pub use registry::{
 #[allow(unused_imports)]
 pub use registry::Preset;
 
-// The ZactrixEngine re-export is the engine's public identity surface
-// (docs/ZACTRIX_AUDIT.md, the CHANGELOG record); the tree's internal
+// The OQsZADCEngine re-export is the engine's public identity surface
+// (docs/OQS_ZADC_AUDIT.md, the CHANGELOG record); the tree's internal
 // consumers read the MechanicalClick alias, so the non-test
 // compilation flags the identity name until an external consumer
 // lands — the same scoped allow the registry bridge above carries.
 #[allow(unused_imports)]
-pub use mechanical::{MechanicalClick, ZactrixEngine};
+pub use mechanical::{MechanicalClick, OQsZADCEngine};
 // night-depth-hardening-3: the kani verifier module
 // (src/engine/kani_proofs.rs, the cfg(kani) bounded proofs) imports the
 // noise-mapping law by its crate-visible name — the harness compiles as

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-verify.sh — the per-preset verifier of the Zactrix forge pass
+# oqs-zadc-verify.sh — the per-preset verifier of the oQs-ZADC forge pass
 # (night-private-research-2xblade, Phase 1). Renders ONE named preset
 # headlessly at 96 kHz through the real render path and reports the
 # same four physical movement metrics the Phase 0 audit measured, each
@@ -11,7 +11,7 @@
 # taste; that is not this pass.
 #
 # Usage:
-#   scripts/audit/zactrix-verify.sh topre
+#   scripts/audit/oqs-zadc-verify.sh topre
 #
 # The harness is the same standalone crate the audit uses; the main
 # package gains no dependency.

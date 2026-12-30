@@ -3,13 +3,13 @@
 
 //! Default mechanical keyboard click model.
 //!
-//! [`ZactrixEngine`] is the reference [`AcousticModel`](crate::profiles::AcousticModel)
+//! [`OQsZADCEngine`] is the reference [`AcousticModel`](crate::profiles::AcousticModel)
 //! implementation for standard mechanical key switches (Cherry MX style).
 //!
 //! # Synthesis Chain
 //!
 //! The sound is generated through three stages. The two upper stages
-//! carry the Zactrix time-variant spectral envelope (night-private-
+//! carry the oQs-ZADC (Zenlysium Adaptive Dynamic Curiosity) time-variant spectral envelope (night-private-
 //! research-2xblade): their cutoff and Q move along physics-derived
 //! curves, so the per-sample path evaluates tan() only while a curve
 //! is still moving — the frozen-coefficient lanes (night-depth-
@@ -27,16 +27,16 @@
 //!    physics:
 //!    - *Click filter* (bandpass): extracts the sharp attack transient from the
 //!      noise burst. Output is a mix of the highpass (70%) and bandpass (30%)
-//!      for a crisp, percussive character. Zactrix stage A: its cutoff starts
+//!      for a crisp, percussive character. oQs-ZADC stage A: its cutoff starts
 //!      broadband and collapses into the click band over ~3 ms while its Q
 //!      settles from a quarter of the preset resonance to it.
 //!    - *Spring filter* (bandpass): tuned lower to model the spring snapping
 //!      back and the keycap housing vibrating. This filter continues to ring
 //!      naturally after the excitation ends — the ringing IS the spring sound.
-//!      Zactrix stage B: its cutoff travels from the click band into the
+//!      oQs-ZADC stage B: its cutoff travels from the click band into the
 //!      spring band over ~5 ms while its Q wakes from a quarter of the
 //!      preset resonance to it.
-//!    - *Housing filter* (bandpass, v4.2.0+): the deep "thock" layer. Zactrix
+//!    - *Housing filter* (bandpass, v4.2.0+): the deep "thock" layer. oQs-ZADC
 //!      stage C: its curve is the constant itself — cutoff stays low, Q stays
 //!      high, and the long ring stays the existing envelope's job.
 //!
@@ -71,7 +71,7 @@
 //! reset the counter, then test B's `init_state` call would increment
 //! it before test A's trigger, giving test A's voice an unexpected
 //! seed. v5.0.1 moves the counter to a per-instance field on
-//! `ZactrixEngine`. In production there is only one instance (held
+//! `OQsZADCEngine`. In production there is only one instance (held
 //! behind an `ArcSwap` in the orchestrator), so behavior is identical.
 //! In tests, each instance has its own counter, so they don't interfere.
 
@@ -180,18 +180,18 @@ fn splitmix64(x: u64) -> u64 {
     z ^ (z >> 31)
 }
 
-/// The Zactrix Engine — the acoustic model for mechanical keyboard
+/// The oQs-ZADC Engine — the acoustic model for mechanical keyboard
 /// switches (night-private-research-2xblade, the forge pass).
 ///
-/// The Zactrix thesis: the spectrum evolves in time, driven by physics,
+/// The oQs-ZADC thesis: the spectrum evolves in time, driven by physics,
 /// verifier-first. A real actuation is broadband at first contact,
 /// collapses into the resonance bands within ~3 ms, and wakes the
 /// spring over ~5 ms — so the three TPT SVF stages this struct owns are
 /// driven by time-varying cutoff and Q curves (stage A: the impact
 /// collapse, stage B: the spring wake, stage C: the constant whose long
 /// ring stays the existing envelope's job), not by frozen coefficients.
-/// docs/ZACTRIX_AUDIT.md holds the measurement that earned this
-/// architecture and scripts/audit/zactrix-verify.sh judges it.
+/// docs/OQS_ZADC_AUDIT.md holds the measurement that earned this
+/// architecture and scripts/audit/oqs-zadc-verify.sh judges it.
 ///
 /// Generates a short click/spring sound using filtered noise excitation and
 /// exponential decay, typical of Cherry MX-style mechanical switches. This
@@ -199,7 +199,7 @@ fn splitmix64(x: u64) -> u64 {
 ///
 /// # Profile lookup
 ///
-/// A `ZactrixEngine` holds one [`KeyProfile`] — the active preset's
+/// A `OQsZADCEngine` holds one [`KeyProfile`] — the active preset's
 /// validated DSP table (night-improve-22: compile-time registry data,
 /// no per-key override map). Every key press returns this profile from
 /// [`get_profile`](crate::profiles::model::AcousticModel::get_profile);
@@ -209,7 +209,7 @@ fn splitmix64(x: u64) -> u64 {
 /// # Hot-reload
 ///
 /// The model is `Send + Sync` and immutable once constructed. The
-/// player swaps the entire `ZactrixEngine` instance behind an
+/// player swaps the entire `OQsZADCEngine` instance behind an
 /// `ArcSwap` when the control map's preset slot changes
 /// (`src/commands/control_watch.rs`, night-frontier-Z2 B1) — active
 /// voices continue rendering with their cached profile (captured at
@@ -217,7 +217,7 @@ fn splitmix64(x: u64) -> u64 {
 /// immediately. night-improve-22 retired only the per-key override
 /// map's reload (the registry data is compiled in); the whole-model
 /// swap stands.
-pub struct ZactrixEngine {
+pub struct OQsZADCEngine {
     /// The active preset's acoustic profile — one validated DSP table
     /// applied to every key (night-improve-22: the registry replaced
     /// the per-key override map).
@@ -243,7 +243,7 @@ pub struct ZactrixEngine {
     /// would reset the counter, then test B's `init_state` call would
     /// increment it before test A's trigger, giving test A's voice an
     /// unexpected seed. Moving the counter to a per-instance field
-    /// eliminates the race — each `ZactrixEngine` instance has its
+    /// eliminates the race — each `OQsZADCEngine` instance has its
     /// own counter, so tests creating separate instances don't
     /// interfere. In production there is only one instance (held
     /// behind an `ArcSwap` in the orchestrator), so behavior is
@@ -281,8 +281,8 @@ pub struct ZactrixEngine {
     last_interval_us: AtomicU64,
 }
 
-impl ZactrixEngine {
-    /// Create a new `ZactrixEngine` model with the registry's
+impl OQsZADCEngine {
+    /// Create a new `OQsZADCEngine` model with the registry's
     /// compiled default profile, using the given `sample_rate` (Hz)
     /// for all DSP coefficient calculations.
     #[inline]
@@ -292,7 +292,7 @@ impl ZactrixEngine {
         Self::with_profile(default.profile, sample_rate)
     }
 
-    /// Create a `ZactrixEngine` model from an explicit [`KeyProfile`]
+    /// Create a `OQsZADCEngine` model from an explicit [`KeyProfile`]
     /// — the active preset's validated table, handed over by the
     /// session resolver (night-improve-22).
     #[inline]
@@ -317,7 +317,7 @@ impl ZactrixEngine {
     /// # Why per-instance? (v5.0.1)
     ///
     /// Because the counter is now per-instance (not global), resetting
-    /// it only affects THIS `ZactrixEngine` instance — other instances
+    /// it only affects THIS `OQsZADCEngine` instance — other instances
     /// (e.g. in parallel tests) are unaffected. This eliminates the
     /// flaky-test race that v5.0.0's global counter caused.
     #[doc(hidden)]
@@ -342,7 +342,7 @@ impl ZactrixEngine {
     }
 }
 
-impl Default for ZactrixEngine {
+impl Default for OQsZADCEngine {
     fn default() -> Self {
         Self::new(crate::profiles::SAMPLE_RATE as u32)
     }
@@ -350,8 +350,8 @@ impl Default for ZactrixEngine {
 
 /// The engine's historical name, kept as a pure alias. Every consumer —
 /// the CLI, the examples, the test trees — reads identically; the
-/// Zactrix name is the engine's identity, not a breaking rename.
-pub type MechanicalClick = ZactrixEngine;
+/// oQs-ZADC name is the engine's identity, not a breaking rename.
+pub type MechanicalClick = OQsZADCEngine;
 
 mod init;
 mod render;

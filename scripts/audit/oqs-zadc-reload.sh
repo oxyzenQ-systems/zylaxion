@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-reload.sh — PROOF 5, hot-reload safety
+# oqs-zadc-reload.sh — PROOF 5, hot-reload safety
 # (night-private-research-2xblade-3). One headless player session of
 # 60 minutes of audio time (172.8M frames at 48 kHz, the orchestrator's
 # 64-frame chunks): 120 preset switches (the watcher's exact ArcSwap
@@ -12,12 +12,12 @@
 # 10x-baseline artifact threshold, the pool's balance after a full
 # drain, and the NaN-to-0 net's own signature (an exact-zero step from
 # a live mix). The switch cadence rides the audio-time axis; the
-# compression is documented in docs/ZACTRIX_LTS.md. No audio device,
+# compression is documented in docs/OQS_ZADC_LTS.md. No audio device,
 # no eBPF attachment, no control map. Raw output lands in
 # scripts/audit/out/ (gitignored).
 #
 # Usage:
-#   scripts/audit/zactrix-reload.sh
+#   scripts/audit/oqs-zadc-reload.sh
 #
 # The harness is the same standalone crate the audit uses; the main
 # package gains no dependency (the driver's ArcSwap is the crate the

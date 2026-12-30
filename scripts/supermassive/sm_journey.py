@@ -3,8 +3,8 @@
 """The night-dinner-3 repro battery — the first-run frictions, staged on
 demand (night-dinner-5).
 
-The live transcript that commissioned night-dinner-3 (zactrix@debian13,
-release v80.0.0-beta.1): Debian 13 mounts bpffs at mode 0700, attach
+The live transcript that commissioned night-dinner-3 (the Debian 13
+session, release v80.0.0-beta.1): Debian 13 mounts bpffs at mode 0700, attach
 handed the pins to the user, and every unprivileged verb misread the
 walk-block as "the tap is not attached"; the doctor printed "All checks
 passed" over an unusable mount; the unprivileged-bpf verdict claimed a

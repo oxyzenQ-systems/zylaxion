@@ -7,7 +7,7 @@
 //! `cos`, `sin` in `src/profiles/mechanical/{init,render}.rs`) resolves
 //! through the host's per-target libm — the measured boundary that kept
 //! the golden corpus's hash rows machine-shaped (per-target libm and
-//! CPU dispatch, docs/ZACTRIX_AUDIT.md). This lane replaces those call
+//! CPU dispatch, docs/OQS_ZADC_AUDIT.md). This lane replaces those call
 //! sites with pure IEEE-754 f64 arithmetic: Taylor polynomials on
 //! closed, architecture-locked domains, evaluated by Horner in plain
 //! mul/add. Rust never contracts mul+add into FMA, so the operation

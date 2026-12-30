@@ -355,7 +355,7 @@ pub(super) fn run_stability() {
 // combination. Attack axis: the engine exposes no attack-time parameter
 // (the attack shape is the excitation burst duration plus the per-
 // preset decay coefficient — no attack field exists in any params
-// struct), so that axis is not applicable; docs/ZACTRIX_LTS.md records
+// struct), so that axis is not applicable; docs/OQS_ZADC_LTS.md records
 // it.
 
 /// The two rates the volume axes are measured at.
@@ -451,7 +451,7 @@ fn run_stability_volume_axes() {
         VoicePool::DEFAULT_MASTER_VOLUME
     );
     println!(
-        "attack axis: not applicable - the engine exposes no attack-time parameter (excitation duration_ms + per-preset decay only); see docs/ZACTRIX_LTS.md"
+        "attack axis: not applicable - the engine exposes no attack-time parameter (excitation duration_ms + per-preset decay only); see docs/OQS_ZADC_LTS.md"
     );
     println!(
         "| preset | rate kHz | axis | live ms | pre-limiter peak | post-limiter peak | limiter engaged % | NaN | Inf/overflow | denormals | verdict |"

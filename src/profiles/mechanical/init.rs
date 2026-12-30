@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-//! The ZactrixEngine init path (the AcousticModel init_state impl).
+//! The OQsZADCEngine init path (the AcousticModel init_state impl).
 
 //! Split from render.rs under the 600-line no-mercy LOC law
 //! (night-private-research-2xblade): a pure move, gates green in
-//! between. The Zactrix physics shape constants live here - they are
+//! between. The oQs-ZADC physics shape constants live here - they are
 //! the curve anchors init_state bakes into the voice state.
 
 use std::sync::atomic::Ordering;
@@ -14,15 +14,15 @@ use crate::engine::detmath;
 use crate::profiles::{KeyProfile, SynthState};
 
 use super::{
-    AMPLITUDE_DRIFT_FRAC, FC_CERTIFIED_FRAC, PITCH_DRIFT_FRAC, ZactrixEngine, splitmix64,
+    AMPLITUDE_DRIFT_FRAC, FC_CERTIFIED_FRAC, OQsZADCEngine, PITCH_DRIFT_FRAC, splitmix64,
     u32_to_signed_f32, xorshift32,
 };
 
-// ── Zactrix physics shape constants (night-private-research-2xblade) ──
+// ── oQs-ZADC physics shape constants (night-private-research-2xblade) ──
 // The SHAPE is the actuation physics and is the same for every preset;
 // each preset's own numbers (frequencies, resonances) are the curve
-// anchors. Verifier-first: docs/ZACTRIX_AUDIT.md holds the measurement
-// these curves answer, and scripts/audit/zactrix-verify.sh judges them.
+// anchors. Verifier-first: docs/OQS_ZADC_AUDIT.md holds the measurement
+// these curves answer, and scripts/audit/oqs-zadc-verify.sh judges them.
 //
 // night-frontier-3C: the shape constants are f64 — the curve anchors
 // are computed in f64 and quantized once to f32 through [`anchor`]
@@ -68,7 +68,7 @@ fn anchor(x: f64) -> f32 {
 /// type), and the child module reaches the model's private fields
 /// directly - a pure move under the 600-line LOC law.
 pub(super) fn init_state(
-    model: &ZactrixEngine,
+    model: &OQsZADCEngine,
     profile: &KeyProfile,
     state: &mut SynthState,
     stereo_position: f32,
@@ -186,7 +186,7 @@ pub(super) fn init_state(
     // by this scale, and the scale now rides the f64 anchor path.
     let velocity_resonance_scale = 1.0 + (1.0 - f64::from(vel)) * 0.2;
 
-    // ── Zactrix stage A (click): the impact-collapse curve ─────
+    // ── oQs-ZADC stage A (click): the impact-collapse curve ─────
     // Physics shape, locked: first contact is broadband — the
     // cutoff starts at 2.5x the click band (clamped to the
     // certified prewarp ceiling, night-cafe-mclaren-2: 0.44 of the
@@ -217,7 +217,7 @@ pub(super) fn init_state(
     state.click_step = anchor(detmath::det_exp(-1.0 / (f64::from(sr) * TAU_CLICK_S)));
     state.click_e = 1.0;
 
-    // ── Zactrix stage B (spring): the wake curve ───────────────
+    // ── oQs-ZADC stage B (spring): the wake curve ───────────────
     // Physics shape, locked: the cutoff travels from the click
     // band to the spring band with a ~1.67 ms time constant (3 tau
     // = the ~5 ms wake) while Q wakes from a quarter of the preset
@@ -242,7 +242,7 @@ pub(super) fn init_state(
     // keycap-hitting-PCB "thock" sound. It is driven by the same
     // noise excitation as the click and spring layers, but with a
     // longer excitation window — see `housing_excitation_samples`
-    // below. Zactrix stage C: the curve is the constant itself —
+    // below. oQs-ZADC stage C: the curve is the constant itself —
     // cutoff stays low, Q stays high, and the long ring stays the
     // existing envelope's job.
     // night-frontier-3C: g and k are computed in f64 (the tan's
@@ -258,7 +258,7 @@ pub(super) fn init_state(
     state.housing_mix = profile.housing.mix;
 
     // night-depth-hardening-1: the housing curve is the constant
-    // itself (Zactrix stage C), so its full TPT coefficient trio and
+    // itself (oQs-ZADC stage C), so its full TPT coefficient trio and
     // the bandpass level normalizer are derived HERE, once, instead of
     // being recomputed from the same g and k on every sample. Same
     // expressions, same order as the per-sample block they replaced.
@@ -284,7 +284,7 @@ pub(super) fn init_state(
     state.excitation_samples = (profile.click.duration_ms * 0.001 * sr) as u32;
     state.excitation_samples = state.excitation_samples.max(1);
 
-    // Housing excitation window. Zactrix stage C drive law
+    // Housing excitation window. oQs-ZADC stage C drive law
     // (night-private-research-2xblade): the drive window follows
     // the mode. A HIGH-Q housing (Q > 3, the re-tuned body) is
     // kicked by the impact's own contact time and rings free — a

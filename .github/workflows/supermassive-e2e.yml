@@ -220,8 +220,8 @@ jobs:
       - name: Upload the harness artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7, night-ci-split-1 SHA pin
         with:
-          name: zactrix-audit-host
-          path: scripts/audit/harness/target/release/zactrix-audit
+          name: oqs-zadc-audit-host
+          path: scripts/audit/harness/target/release/oqs-zadc-audit
           retention-days: 1
           if-no-files-found: error
 
@@ -396,7 +396,7 @@ jobs:
       - name: Download the harness artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8, night-ci-split-1 SHA pin
         with:
-          name: zactrix-audit-host
+          name: oqs-zadc-audit-host
           path: payload
 
       # ── the guest kernel, per leg ─────────────────────────────────
@@ -528,7 +528,7 @@ jobs:
           # (a healthy mirror serves even the 166 MB modules deb in
           # well under a minute), not to optimism.
           # night-runner-1: the LTS-span seats ride PINNED foreign-distro
-          # artifacts (the pin-table law, the zactrix-kernel-matrix
+          # artifacts (the pin-table law, the oqs-zadc-kernel-matrix
           # shape): fetched, sha256-verified, extracted directly — no
           # apt pocket is configured for a foreign distro, and the pin
           # table below is the ONLY legal way the artifacts change (the
@@ -882,14 +882,14 @@ jobs:
           # night-frontier-Z1, PROOF 7: the audit harness rides the
           # guest too — its --prog-run mode measures the tap's
           # in-kernel cost from inside the VM.
-          cp "$GITHUB_WORKSPACE/payload/zactrix-audit" rootfs/opt/zylaxion/zactrix-audit
+          cp "$GITHUB_WORKSPACE/payload/oqs-zadc-audit" rootfs/opt/zylaxion/oqs-zadc-audit
           # night-ci-split-2: the artifact round-trip does not carry
           # the executable bit (the upload zip stores the plain 0644),
           # and test -x below fails silently — the mode is restored
           # explicitly, the from-source law's bytes keep the bytes
           # honest and this lane keeps the mode honest.
           chmod 755 rootfs/opt/zylaxion/zylaxion
-          chmod 755 rootfs/opt/zylaxion/zactrix-audit
+          chmod 755 rootfs/opt/zylaxion/oqs-zadc-audit
           test -x rootfs/opt/zylaxion/zylaxion
           # The below-floor leg stages no modules (the empty mods dir
           # is the honest shape there) — the glob guard keeps the cp

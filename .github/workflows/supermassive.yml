@@ -32,7 +32,7 @@
 #   - the full test surface of the unified package, every target class
 #     that exists (the package is binary-only — bins, tests, examples,
 #     benches; the lib and doc-test classes do not exist here) and
-#     every feature combination (the Zactrix
+#     every feature combination (the oQs-ZADC
 #     engine's procedural synthesis, profile math, orchestrator wiring,
 #     CLI/config/daemon unit contracts are pure computation and run
 #     headless by design);
@@ -215,7 +215,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6, night-improve-8 SHA pin
         with:
           path: ~/.cache/zylaxion-kernel-matrix
-          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/zactrix-kernel-matrix.sh') }}
+          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/oqs-zadc-kernel-matrix.sh') }}
 
       - name: Install the eBPF build prerequisites
         run: |
@@ -365,7 +365,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6, night-improve-8 SHA pin
         with:
           path: ~/.cache/zylaxion-kernel-matrix
-          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/zactrix-kernel-matrix.sh') }}
+          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/oqs-zadc-kernel-matrix.sh') }}
 
       - name: Install the eBPF build prerequisites
         run: |
@@ -511,7 +511,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6, night-improve-8 SHA pin
         with:
           path: ~/.cache/zylaxion-kernel-matrix
-          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/zactrix-kernel-matrix.sh') }}
+          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/oqs-zadc-kernel-matrix.sh') }}
 
       - name: Install the eBPF build prerequisites
         run: |
@@ -664,7 +664,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6, night-improve-8 SHA pin
         with:
           path: ~/.cache/zylaxion-kernel-matrix
-          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/zactrix-kernel-matrix.sh') }}
+          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/oqs-zadc-kernel-matrix.sh') }}
 
       - name: Install the eBPF build prerequisites
         run: |
@@ -974,7 +974,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6, night-improve-8 SHA pin
         with:
           path: ~/.cache/zylaxion-kernel-matrix
-          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/zactrix-kernel-matrix.sh') }}
+          key: kernel-matrix-${{ runner.os }}-${{ hashFiles('scripts/audit/oqs-zadc-kernel-matrix.sh') }}
 
       - name: Install the eBPF build prerequisites
         run: |
@@ -1022,7 +1022,7 @@ jobs:
       - name: The golden render corpus gate
         run: |
           set -o pipefail
-          ./scripts/audit/zactrix-golden.sh 2>&1 | tee /tmp/golden.log
+          ./scripts/audit/oqs-zadc-golden.sh 2>&1 | tee /tmp/golden.log
 
       - name: Claims inventory (the step summary)
         if: always()

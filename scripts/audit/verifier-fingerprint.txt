@@ -37,7 +37,7 @@
 # it commits no row here; the at-floor classification row is what
 # the lane prints WHEN it runs on a below-floor kernel, and any
 # root host can record one through
-# scripts/audit/zactrix-energy.sh --fingerprint.
+# scripts/audit/oqs-zadc-energy.sh --fingerprint.
 #
 # ── the table (one row per booted kernel, newest first) ──
 

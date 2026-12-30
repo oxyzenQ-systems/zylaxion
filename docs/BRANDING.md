@@ -44,6 +44,10 @@ on any casing outside the two families above.
 ## Identity
 
 zylaxion is a premium mechanical keyboard sound synthesizer for Linux.
+Its synthesis engine is oQs-ZADC (Zenlysium Adaptive Dynamic
+Curiosity) — the name the code, the docs, and the audit instruments
+carry; the engine's earlier working name is retired
+(night-cybermaster-1's rename, enforced by gate-keepers section 24).
 The brand conveys precision, acoustics, craftsmanship, and zero-leakage privacy.
 
 ## Logo

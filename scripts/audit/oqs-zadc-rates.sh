@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-rates.sh — PROOF 2, the sample-rate span
+# oqs-zadc-rates.sh — PROOF 2, the sample-rate span
 # (night-private-research-2xblade-3). One keystroke per preset through
 # the real VoicePool path at 44.1 / 48 / 88.2 / 96 / 192 kHz: the voice
 # lifetime (the c^(R/S) law's exact measurand, gated < 0.5% across
@@ -16,7 +16,7 @@
 # (gitignored).
 #
 # Usage:
-#   scripts/audit/zactrix-rates.sh
+#   scripts/audit/oqs-zadc-rates.sh
 #
 # The harness is the same standalone crate the audit uses; the main
 # package gains no dependency.

@@ -158,6 +158,12 @@
 #       concrete X.Y.Z, never an alias), Cargo.toml's rust-version, and
 #       every workflow install pin under either spelling; a bump that
 #       leaves one behind fails here instead of on a CI lane)
+#   24. Legacy names (night-cybermaster-1 —
+#       scripts/gates/check-legacy-names.sh: the retired-name wall.
+#       The engine's pre-rename name (every case variant), the
+#       pre-oQs-BW1 bot names and the pre-oQs Guard names are
+#       refused in every living tracked file; the frozen records
+#       (CHANGELOG.md, docs/audits, docs/archive) keep their era)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -463,6 +469,16 @@ run_section 22 "Python lint + format" \
 # ── 23. Rust version sync (night-oQs-1) ────────────────────────────────────
 run_section 23 "Rust version sync" \
         bash scripts/gates/check-rust-version-sync.sh
+
+# ── 24. Legacy names (night-cybermaster-1) ─────────────────────────────────
+#        The retired-name wall: a name the project renamed must never
+#        ride a living tracked file again — the engine's pre-rename
+#        name (every case variant), the pre-oQs-BW1 bot names, the
+#        pre-oQs Guard names. The frozen records (CHANGELOG.md,
+#        docs/audits, docs/archive) keep their era by law; the gate's
+#        own dictionary is the one self-exclusion.
+run_section 24 "Legacy names" \
+        bash scripts/gates/check-legacy-names.sh
 
 # ── Verdict ─────────────────────────────────────────────────────────────
 echo ""

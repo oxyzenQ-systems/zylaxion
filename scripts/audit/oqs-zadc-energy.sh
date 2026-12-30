@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-energy.sh — night-frontier-Z9, PROOF 11: the energy
+# oqs-zadc-energy.sh — night-frontier-Z9, PROOF 11: the energy
 # ledger. The HOST-side wrapper.
 #
 # The ENERGY axis entry 50 left implicit: the C-state witness proved
@@ -40,9 +40,9 @@
 # this wrapper is the host convenience with the same preconditions.
 #
 # Usage:
-#   scripts/audit/zactrix-energy.sh                    # both energy legs
-#   scripts/audit/zactrix-energy.sh --userland          # the userland legs only
-#   scripts/audit/zactrix-energy.sh --fingerprint       # the verifier row
+#   scripts/audit/oqs-zadc-energy.sh                    # both energy legs
+#   scripts/audit/oqs-zadc-energy.sh --userland          # the userland legs only
+#   scripts/audit/oqs-zadc-energy.sh --fingerprint       # the verifier row
 #
 # Environment:
 #   TAP_OBJECT              the production tap object

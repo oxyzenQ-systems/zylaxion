@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-golden.sh — night-frontier-Z1 A3, the golden render corpus
+# oqs-zadc-golden.sh — night-frontier-Z1 A3, the golden render corpus
 # gate. The freeze (entry 31) says the engine's changes need a why
 # that passes the audit harness; this gate makes the SAME claim
 # mechanical at byte level: the committed per-preset x per-rate corpus
@@ -28,13 +28,13 @@
 # changed row FAILS, and its only legal cause is the documented-
 # cause re-baseline law (a logged run, the why in the ledger). The
 # gate never stamps the baseline itself — stamping stays
-# zactrix-rates-parity.sh's exclusive, logged-run contract.
+# oqs-zadc-rates-parity.sh's exclusive, logged-run contract.
 #
 # The engine is untouched by this script: it only renders and
 # compares. No audio device, no network, no eBPF attachment.
 #
 # Usage:
-#   scripts/audit/zactrix-golden.sh [baseline-file]
+#   scripts/audit/oqs-zadc-golden.sh [baseline-file]
 #
 # Exit code: 0 when the corpus shape holds and every row re-renders
 # byte-identical; 1 otherwise (every delta named in the output).

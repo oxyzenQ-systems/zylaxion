@@ -162,7 +162,7 @@ fn night_frontier_3c_the_pre_law_f32_chain_measurably_loses_steps() {
     // upper bound is a libm property, while the lane's universal
     // guarantee (the new anchor within half a spacing of the f64
     // truth) held under both libms. The Miri measurement is recorded
-    // in docs/ZACTRIX_AUDIT.md next to the glibc one; asserting
+    // in docs/OQS_ZADC_AUDIT.md next to the glibc one; asserting
     // either number as a law would make this suite lie on the other
     // platform.
 }

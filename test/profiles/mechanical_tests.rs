@@ -201,7 +201,7 @@ fn test_excitation_is_limited_duration() {
 /// v10.2.0 (N4): quadratic fade should produce a non-linear
 /// envelope on the excitation burst.
 ///
-/// night-private-research-2xblade: the Zactrix Q-wake legitimately
+/// night-private-research-2xblade: the oQs-ZADC Q-wake legitimately
 /// amplifies the later burst (the stage resonances sharpen while the
 /// burst fades), so the old half-vs-half proxy read fade x rising
 /// gain and broke at 0.455 against its 0.4 threshold. The detector
@@ -238,7 +238,7 @@ fn test_excitation_fade_is_quadratic() {
     }
 
     // With quadratic fade, the last-quarter peak is a small fraction
-    // of the first-quarter peak (measured: 0.089 under the Zactrix
+    // of the first-quarter peak (measured: 0.089 under the oQs-ZADC
     // curves; a linear fade would land near 0.73).
     assert!(
         quarters[3] < quarters[0] * 0.4,

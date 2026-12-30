@@ -15,7 +15,7 @@
 # rendered bytes carry no machine surface. The old lane carried two
 # baselines and recorded the cross-arch diff without gating it; the
 # boundary that forced that honesty (per-target libm,
-# docs/ZACTRIX_AUDIT.md) is closed. The audit harness carries the
+# docs/OQS_ZADC_AUDIT.md) is closed. The audit harness carries the
 # render trees and no eBPF build requirement, so no bootstrap is
 # needed — the measurand is the render.
 #
@@ -128,7 +128,7 @@ jobs:
           # x86-committed bytes). night-frontier-Z5: no libm left the
           # path untouched — the bytes are arch-independent, so this
           # diff IS the cross-arch proof, gated, not recorded.
-          ./scripts/audit/zactrix-rates-parity.sh
+          ./scripts/audit/oqs-zadc-rates-parity.sh
 
       # night-frontier-Z1: the golden render corpus gate (A3) — strict
       # everywhere since night-frontier-Z5 (the byte gate is the
@@ -137,4 +137,4 @@ jobs:
       # was/now pair and the lane fails into the documented-cause law.
       - name: The golden render corpus gate (strict byte identity)
         run: |
-          ./scripts/audit/zactrix-golden.sh
+          ./scripts/audit/oqs-zadc-golden.sh

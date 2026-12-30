@@ -20,8 +20,8 @@
 //!
 //! # The Cosmic Dragon Engine (night-improve-21, the unified architecture)
 //!
-//! night-improve-21 collapses the six-crate workspace (zactrix-engine,
-//! zactrix-profiles, zylaxion-core, zylaxion-input, zylaxion-output,
+//! night-improve-21 collapses the six-crate workspace (oqs-zadc-engine,
+//! oqs-zadc-profiles, zylaxion-core, zylaxion-input, zylaxion-output,
 //! zylaxion) into ONE package — the cosmic dragon engine and
 //! architecture. `src/main.rs` is the ONLY file at the src root —
 //! bootstrap + dispatch; every concern lives in its own folder, the
@@ -30,9 +30,9 @@
 //! the engine body (synthesis + I/O):
 //!
 //! - [`profiles`]  — the acoustic model: params, mechanical rendering,
-//!   TPT waveshaping, overrides (the former zactrix-profiles)
+//!   TPT waveshaping, overrides (the former oqs-zadc-profiles)
 //! - [`engine`]    — the VoicePool and its voices (the former
-//!   zactrix-engine)
+//!   oqs-zadc-engine)
 //! - [`audio`]     — the cpal sink and the SPSC ring bridge (the former
 //!   zylaxion-output)
 //! - [`core`]      — the Orchestrator, the dragon's spine: events ->

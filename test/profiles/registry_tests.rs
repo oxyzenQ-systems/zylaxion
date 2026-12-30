@@ -220,7 +220,7 @@ fn showcase_preset_values_match_the_retired_config() {
     // expanded [0.1, 30.0] contract at the level the verifier judged
     // (9.0 -> 27.0, mix 0.135 -> 0.02 — the noise-driven bandpass
     // level scales with mix x Q^1.5, so mix falls as Q rises). All
-    // four metrics in band, tier A; docs/ZACTRIX_AUDIT.md holds the
+    // four metrics in band, tier A; docs/OQS_ZADC_AUDIT.md holds the
     // delta and the fit surface that landed these numbers.
     assert_eq!(m.profile.spring.resonance, 20.0);
     assert_eq!(m.profile.spring.mix, 1.0);

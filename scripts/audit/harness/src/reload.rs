@@ -24,7 +24,7 @@
 //! entropy anywhere. Wall-clock compression note: the session renders
 //! 60 minutes of AUDIO time (the switch cadence rides the audio-time
 //! axis); the artifact targets are sample-domain, so compression does
-//! not touch what is measured. docs/ZACTRIX_LTS.md records this.
+//! not touch what is measured. docs/OQS_ZADC_LTS.md records this.
 //!
 //! Measures: (a) artifacts — sample-to-sample deltas above 10x the
 //! no-switch baseline; (b) pool health — the session's own pool after
@@ -266,7 +266,7 @@ pub(super) fn run_reload() {
         if ok {
             "PASS: zero artifacts above the 10x baseline, zero net-concealed blow-up signatures, pool balanced (every slot returned after the drain)"
         } else {
-            "FAIL: see the counters above; the failing dimension is named in docs/ZACTRIX_LTS.md"
+            "FAIL: see the counters above; the failing dimension is named in docs/OQS_ZADC_LTS.md"
         }
     );
 }

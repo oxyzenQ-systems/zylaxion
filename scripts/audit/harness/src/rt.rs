@@ -6,7 +6,7 @@
 //!
 //! The written audit (the no-alloc / no-lock / no-syscall reading of
 //! the callback and the per-sample render path) lives in
-//! docs/ZACTRIX_LTS.md; this mode is the measured half: render one
+//! docs/OQS_ZADC_LTS.md; this mode is the measured half: render one
 //! million samples through the real VoicePool in 64-frame chunks —
 //! the exact chunk shape the orchestrator's producer loop runs
 //! (MAX_RENDER_CHUNK) — and record the wall-clock time of every
@@ -158,7 +158,7 @@ pub(super) fn run_rt() {
     println!(
         "PROOF 3 {}",
         if ok {
-            "PASS: the measured worst-case chunk render sits inside both the 5 ms wall target and the 10x jitter heuristic (the written no-alloc/no-lock/no-syscall audit lives in docs/ZACTRIX_LTS.md)"
+            "PASS: the measured worst-case chunk render sits inside both the 5 ms wall target and the 10x jitter heuristic (the written no-alloc/no-lock/no-syscall audit lives in docs/OQS_ZADC_LTS.md)"
         } else {
             "FAIL: a jitter target was exceeded - see the numbers above and the written audit"
         }

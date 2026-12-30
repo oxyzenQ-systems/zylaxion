@@ -11,7 +11,7 @@
 # every leg but KVM never surfaces the package counter — its rows
 # print the provenance tier — so the RAPL-tier rows land wherever a
 # REAL counter exists: any host exposing /sys/class/powercap with
-# root (scripts/audit/zactrix-energy.sh).
+# root (scripts/audit/oqs-zadc-energy.sh).
 
 === run 1: the provenance tier (no package counter on this host) ===
 Z9 ENERGY TIER: provenance (0 domain(s) under /sys/class/powercap — the tier rides every row below)

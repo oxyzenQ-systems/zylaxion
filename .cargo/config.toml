@@ -171,7 +171,7 @@ pro-native-arm64-gnu = [
   "build.rustflags=[\"-D\",\"warnings\",\"-C\",\"target-cpu=native\",\"-C\",\"link-arg=-Wl,-z,now\"]",
 ]
 
-# The zactrix audit harness (scripts/audit/harness — the standalone
+# The oQs-ZADC audit harness (scripts/audit/harness — the standalone
 # measurement crate; the main package gains no dependency and no new
 # build target). The audit scripts build it through this alias so no
 # script lane runs a bare `cargo build --release`: the named path is

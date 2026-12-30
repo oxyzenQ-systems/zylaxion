@@ -6,7 +6,7 @@ The tap's kernel contract — parse, the measured CO-RE posture, the
 relocation path, the fentry target lookup — verified against REAL BTF
 snapshots of the LTS floor lines (5.15 / 6.1 / 6.6), extracted from
 sha256-pinned distro kernel images. The shipped driver
-(scripts/audit/zactrix-kernel-matrix.sh) owns the pin table, the
+(scripts/audit/oqs-zadc-kernel-matrix.sh) owns the pin table, the
 extraction chain, and the harness invocation; this leg audits its
 verdict so the claims ledger carries the matrix. A red here names the
 kernel whose BTF the contract does not resolve on.
@@ -30,7 +30,7 @@ EXPECTED_KERNELS = ("5.15", "6.1", "6.6")
 def battery(ledger: Ledger, binary: str, tree_root: str, root_lane: bool) -> None:
     """Audit the kernel matrix against the pinned LTS BTF snapshots."""
     with Step(ledger, "kernel matrix — the tap's contract on the LTS BTF snapshots"):
-        script = f"{tree_root}/scripts/audit/zactrix-kernel-matrix.sh"
+        script = f"{tree_root}/scripts/audit/oqs-zadc-kernel-matrix.sh"
         rc, out = run(["bash", script], timeout=SCRIPT_TIMEOUT_S)
         passed = re.findall(r"KERNEL-MATRIX PASS \[([^\]]+)\]", out)
         lines = [ln for ln in passed if ln.startswith(EXPECTED_KERNELS)]

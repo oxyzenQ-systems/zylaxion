@@ -46,7 +46,7 @@
 # The alsa prefix is cached OUTSIDE the work tree
 # (ZYLAXION_REPRO_MUSL_DIR, default ~/.cache/zylaxion-repro-musl) keyed
 # by the sha256 pin — a re-pin needs a documented cause (the tree's
-# supply-chain law, the zactrix-kernel-matrix shape).
+# supply-chain law, the oqs-zadc-kernel-matrix shape).
 #
 # Usage:
 #   scripts/release/repro-build.sh                  # one build (the CI lane)

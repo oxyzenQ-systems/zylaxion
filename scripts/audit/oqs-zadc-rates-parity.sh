@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-rates-parity.sh — night-frontier-Z5, the machine-independence
+# oqs-zadc-rates-parity.sh — night-frontier-Z5, the machine-independence
 # parity lane. Runs the rates mode ONCE on THIS machine and diffs the
 # per-preset x per-rate rows against the ONE committed corpus:
 #
@@ -25,7 +25,7 @@
 # can only be born from a logged run, never from thin air.
 #
 # Usage:
-#   scripts/audit/zactrix-rates-parity.sh [baseline-file]
+#   scripts/audit/oqs-zadc-rates-parity.sh [baseline-file]
 #
 # Exit code: 0 when every row matches the corpus byte-identically, 1
 # otherwise (the diff is printed, so the failing preset x rate is

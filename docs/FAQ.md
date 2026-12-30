@@ -183,7 +183,7 @@ pros-and-cons ledger.
 
 The keyboard sound is the proof of concept. The architecture is the
 asset. See "What You're Actually Licensing" in the README (five
-patterns: eBPF input tap, daemonless control plane, Zactrix Engine
+patterns: eBPF input tap, daemonless control plane, oQs-ZADC Engine
 LTS-frozen with six proofs, zero-sample DSP discipline,
 micro-randomization law) and "Use Cases Beyond Keyboard Sound"
 (accessibility, VDI, embedded devices, game engines, security

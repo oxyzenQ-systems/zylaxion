@@ -352,7 +352,7 @@ pub fn measure(mono: &[f32], rate: u32) -> Metrics {
 /// "surviving modes". Both frames are now scaled by their absolute
 /// windowed energies before the rate is taken, so a rate is a DECAY
 /// rate; the dead-mode cap carries a mode that reaches the -60 dB
-/// measurement floor. Both matrices in docs/ZACTRIX_AUDIT.md were
+/// measurement floor. Both matrices in docs/OQS_ZADC_AUDIT.md were
 /// (re-)measured with this corrected instrument.
 fn modal_spread(refs: &[Frame], late_frames: &[Frame], live_threshold: f64) -> f64 {
     // Reference spectrum: mean of the LIVE reference frames. If no

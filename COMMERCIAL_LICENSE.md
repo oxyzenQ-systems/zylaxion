@@ -96,7 +96,7 @@ hosts inside the enterprise, build internal tooling around it, but
 do not embed or resell it in a distributed product. OEM /
 Redistribution ($79,999/year, or $129,999 one-time + 20%/year
 maintenance) grants redistribution rights: embed the eBPF input tap,
-the daemonless control plane, the Zactrix Engine, and the zero-sample
+the daemonless control plane, the oQs-ZADC Engine, and the zero-sample
 DSP discipline inside a shipped product.
 
 **OEM pricing note:** the OEM tier offers two equivalent paths —
@@ -187,10 +187,10 @@ pitch:
    with zero device grab, hotplug-safe and suspend-safe.
 2. **The daemonless control plane** — pinned BPF maps as state store,
    attach-once, unprivileged-verb pattern.
-3. **The Zactrix Engine** — time-variant spectral envelope synthesis,
+3. **The oQs-ZADC Engine** — time-variant spectral envelope synthesis,
    LTS-frozen with six proofs
-   ([docs/ZACTRIX_LTS.md](docs/ZACTRIX_LTS.md)) and full security
-   audit ([docs/ZACTRIX_SECURITY.md](docs/ZACTRIX_SECURITY.md)).
+   ([docs/OQS_ZADC_LTS.md](docs/OQS_ZADC_LTS.md)) and full security
+   audit ([docs/OQS_ZADC_SECURITY.md](docs/OQS_ZADC_SECURITY.md)).
 4. **Zero-sample DSP architecture** — no audio decoder, no wavetable,
    no sample asset (the ELF `DT_NEEDED` sweep proves it).
 5. **The micro-randomization and sample-rate-honest laws** — the
@@ -207,7 +207,7 @@ R&D), not against consumer keyboard sound products.
 
 The OEM / Redistribution tier is not priced for a keyboard sound
 binary. It licenses the embeddable DSP architecture — the eBPF input
-tap, the daemonless control plane, the Zactrix Engine (LTS-frozen
+tap, the daemonless control plane, the oQs-ZADC Engine (LTS-frozen
 with six proofs), the zero-sample DSP discipline, and the
 micro-randomization law — for adaptation into embedded devices, game
 engines, accessibility tools, and hardware keyboards. See "Use Cases

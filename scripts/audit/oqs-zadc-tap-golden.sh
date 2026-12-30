@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-tap-golden.sh — night-frontier-Z5, PROOF 9: the tap-behavior
+# oqs-zadc-tap-golden.sh — night-frontier-Z5, PROOF 9: the tap-behavior
 # golden corpus — the kernel side pinned as bytes. The HOST-side
 # wrapper.
 #
@@ -25,7 +25,7 @@
 # — this wrapper is the host convenience with the same preconditions.
 #
 # Usage (root):
-#   scripts/audit/zactrix-tap-golden.sh
+#   scripts/audit/oqs-zadc-tap-golden.sh
 #
 # Environment:
 #   TAP_OBJECT      the production tap object

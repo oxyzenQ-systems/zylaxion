@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-footprint.sh — PROOF 6, the resource footprint
+# oqs-zadc-footprint.sh — PROOF 6, the resource footprint
 # (night-private-research-2xblade-3.5). Three states plus the
 # cold-start bonus, each measured against its named target:
 #
@@ -46,7 +46,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 OUT=scripts/audit/out
 mkdir -p "$OUT"
-BIN=scripts/audit/harness/target/release/zactrix-audit
+BIN=scripts/audit/harness/target/release/oqs-zadc-audit
 EVIDENCE="$OUT/footprint.txt"
 : > "$EVIDENCE"
 

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-latency.sh — night-frontier-Z8, PROOF 10: the keystroke-to-
+# oqs-zadc-latency.sh — night-frontier-Z8, PROOF 10: the keystroke-to-
 # audible latency ledger. The HOST-side wrapper.
 #
 # The lane's engine lives in the audit harness (the --latency-userland
@@ -31,9 +31,9 @@
 # this wrapper is the host convenience with the same preconditions.
 #
 # Usage:
-#   scripts/audit/zactrix-latency.sh            # both legs (the kernel leg skips honestly without root)
-#   scripts/audit/zactrix-latency.sh --userland # the userland leg only
-#   scripts/audit/zactrix-latency.sh --kernel   # the kernel leg only
+#   scripts/audit/oqs-zadc-latency.sh            # both legs (the kernel leg skips honestly without root)
+#   scripts/audit/oqs-zadc-latency.sh --userland # the userland leg only
+#   scripts/audit/oqs-zadc-latency.sh --kernel   # the kernel leg only
 #
 # Environment:
 #   TAP_OBJECT      the production tap object

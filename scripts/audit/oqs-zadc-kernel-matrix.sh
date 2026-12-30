@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-kernel-matrix.sh — night-frontier-2B, the kernel matrix
+# oqs-zadc-kernel-matrix.sh — night-frontier-2B, the kernel matrix
 # proof. The README's "Linux 5.15+" stops being a claim: the tap's
 # kernel contract is verified against REAL BTF snapshots of the three
 # LTS lines, extracted from pinned distro kernel images:

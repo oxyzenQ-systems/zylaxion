@@ -90,7 +90,7 @@ fn pin_corrects_a_full_ieee_host() {
 /// under the law. `black_box` keeps the compiler from folding the
 /// operands at compile time — the multiply must run under the
 /// thread's real control register. This is the exact posture the
-/// voice tail walks (the ZACTRIX_AUDIT dust finding) and the exact
+/// voice tail walks (the OQS_ZADC_AUDIT dust finding) and the exact
 /// arithmetic every post-law render hash was measured in. (A product
 /// below ~1.4e-45 underflows to zero under full IEEE too — that is
 /// arithmetic, not policy — so the probe is aimed at the band the

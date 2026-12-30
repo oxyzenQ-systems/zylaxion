@@ -23,7 +23,7 @@ const FROZEN_HASH: &str = "c028ae6f907055807125c9a20c156cb16a3a2038";
 /// Checked against a whitespace-normalized copy of the file: the
 /// changelog wraps its lines, the contract is the words, not the
 /// column count.
-const FREEZE_SENTENCE: &str = "The Zactrix Engine is frozen as of c028ae6f907055807125c9a20c156cb16a3a2038. It was built, sharpened, measured, and audited across seven passes; every proof and every audit finding is recorded in docs/ZACTRIX_LTS.md and docs/ZACTRIX_SECURITY.md. From this commit forward, changes require a why that passes the maintenance bar: a security fix, a compatibility fix, or a measured improvement proven by the same audit harness. The engine is whole.";
+const FREEZE_SENTENCE: &str = "The oQs-ZADC Engine is frozen as of c028ae6f907055807125c9a20c156cb16a3a2038. It was built, sharpened, measured, and audited across seven passes; every proof and every audit finding is recorded in docs/OQS_ZADC_LTS.md and docs/OQS_ZADC_SECURITY.md. From this commit forward, changes require a why that passes the maintenance bar: a security fix, a compatibility fix, or a measured improvement proven by the same audit harness. The engine is whole.";
 
 fn whitespace_normalized(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -49,11 +49,11 @@ fn readme_names_the_freeze_and_the_admission_paths() {
         "the README freeze line is gone — the freeze must stay documented under the preset tables"
     );
     assert!(
-        flat.contains("docs/ZACTRIX_LTS.md"),
+        flat.contains("docs/OQS_ZADC_LTS.md"),
         "the README freeze line must point at the LTS certification record"
     );
     assert!(
-        flat.contains("docs/ZACTRIX_SECURITY.md"),
+        flat.contains("docs/OQS_ZADC_SECURITY.md"),
         "the README freeze line must point at the security audit record"
     );
     assert!(

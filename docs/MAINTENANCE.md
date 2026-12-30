@@ -137,6 +137,7 @@ sections. The sections and their home gates:
 | 21 | Markdown lint (markdownlint-cli2, repo `.markdownlint.json`; frozen records excluded; skips without the tool) | `markdownlint-cli2` |
 | 22 | Python lint + format (ruff check E4/E7/E9/F/I under `.ruff.toml`, then `ruff format --check`; skips without the tool) | `ruff` |
 | 23 | Rust version sync (rust-toolchain.toml channel = Cargo.toml rust-version = every workflow install pin) | `scripts/gates/check-rust-version-sync.sh` |
+| 24 | Legacy names (the engine's pre-rename name, the pre-oQs-BW1 bot names, the pre-oQs Guard names — every case variant; the frozen records keep their era) | `scripts/gates/check-legacy-names.sh` |
 
 A new gate joins this table and the orchestrator in the same commit —
 a gate that is not wired is a wish, not a gate.
@@ -439,7 +440,7 @@ removal.
 Every fact, story, and claim lives in ONE canonical home: the kernel
 floor story in KERNEL_COMPATIBILITY.md, the licensing tiers and prices
 in COMMERCIAL_LICENSE.md, the law book in RULES.md, the threat model
-in ZACTRIX_SECURITY.md. Every other doc that needs the fact either
+in OQS_ZADC_SECURITY.md. Every other doc that needs the fact either
 links the home or carries a summary row that cannot drift silently —
 never a second full copy. A duplicated table is a drift waiting to
 happen; the pricing table that once lived in the README's licensing

@@ -3,12 +3,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-soak.sh — PROOF 1, the long-run soak
+# oqs-zadc-soak.sh — PROOF 1, the long-run soak
 # (night-private-research-2xblade-3). Renders one million keystrokes,
 # round-robin over all 24 presets at 48 kHz, on the harness's max-
 # pressure schedule (pool saturated, oldest-first stealing as the
 # voice terminator — the schedule compression is documented in
-# docs/ZACTRIX_LTS.md). Runs the whole pass TWICE from fixed seeds
+# docs/OQS_ZADC_LTS.md). Runs the whole pass TWICE from fixed seeds
 # (concurrently) and compares the final-1000-sample FNV-1a hashes:
 # byte-identical is the determinism verdict. Streams RSS checkpoints,
 # per-1000-keystroke wall-clock blocks, raw-path spot checks, and the
@@ -16,7 +16,7 @@
 # scripts/audit/out/ (gitignored).
 #
 # Usage:
-#   scripts/audit/zactrix-soak.sh
+#   scripts/audit/oqs-zadc-soak.sh
 #
 # The harness is the same standalone crate the audit uses; the main
 # package gains no dependency.
@@ -30,7 +30,7 @@ mkdir -p "$OUT"
 # bare `cargo build --release` in the script lanes; the alias pins the
 # manifest path, so the invocation stays repo-root relative).
 cargo pro-audit-harness -q
-BIN=scripts/audit/harness/target/release/zactrix-audit
+BIN=scripts/audit/harness/target/release/oqs-zadc-audit
 
 "$BIN" --soak > "$OUT/soak-run1.txt" 2>&1 &
 P1=$!

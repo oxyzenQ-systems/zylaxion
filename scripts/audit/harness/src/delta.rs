@@ -17,7 +17,7 @@
 //!    its level reported relative to the stream peak. Gate: every
 //!    divergence at or below the -60 dB measurand floor — the
 //!    audible envelope untouched, the change confined to the dust
-//!    region the ZACTRIX_AUDIT finding describes.
+//!    region the OQS_ZADC_AUDIT finding describes.
 //! 3. **The cross-arch fingerprints** — per preset: the full-stream
 //!    hash under BOTH postures, plus the attack-region hash (the
 //!    first 512 samples — pure excitation and init-shaped

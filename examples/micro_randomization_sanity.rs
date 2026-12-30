@@ -13,7 +13,7 @@
 //! Run with:
 //!   cargo run --example micro_randomization_sanity
 
-// night-improve-21: the former zactrix-profiles crate now lives at
+// night-improve-21: the former oqs-zadc-profiles crate now lives at
 // src/profiles/ in the unified crate; the include wires the module
 // tree straight into this example (opt-in harness, never a gate target).
 #[allow(unused_imports, dead_code)]

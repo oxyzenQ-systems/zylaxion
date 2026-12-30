@@ -6,7 +6,7 @@
 //! energy. This is a one-off dev test, NOT a unit test — run with:
 //!   cargo run --example housing_sanity
 
-// night-improve-21: the former zactrix-profiles crate now lives at
+// night-improve-21: the former oqs-zadc-profiles crate now lives at
 // src/profiles/ in the unified crate; the include wires the module
 // tree straight into this example (opt-in harness, never a gate target).
 #[allow(unused_imports, dead_code)]

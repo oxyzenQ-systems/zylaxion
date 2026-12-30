@@ -7,7 +7,7 @@
 //! 48 kHz, one fixed-seed pass rendered end to end. The run streams:
 //! nothing accumulates except the counters the contract asks for.
 //!
-//! Schedule honesty (recorded in docs/ZACTRIX_LTS.md): the sandbox's
+//! Schedule honesty (recorded in docs/OQS_ZADC_LTS.md): the sandbox's
 //! render cost (~2 tan() per active voice per sample) makes natural
 //! pacing of one million keystrokes a multi-hour render, so this
 //! instrument runs the pool at MAXIMUM PRESSURE — one keystroke every
@@ -249,7 +249,7 @@ pub(super) fn run_soak() {
         if ok {
             "PASS: numerics clean end to end, pool returned, RSS flat, CPU steady (hash equality is the wrapper's second run)"
         } else {
-            "FAIL: the failing dimension is named above and in docs/ZACTRIX_LTS.md"
+            "FAIL: the failing dimension is named above and in docs/OQS_ZADC_LTS.md"
         }
     );
 }

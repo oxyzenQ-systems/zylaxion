@@ -17,7 +17,7 @@
 //!     normalized bandwidth fc/(Q*Fs)), present at the shipped values,
 //!     unchanged by the contract expansion, and not a law measurand.
 //!     This mode measures it anyway and records it — the number is
-//!     real, the interpretation is in docs/ZACTRIX_AUDIT.md. The
+//!     real, the interpretation is in docs/OQS_ZADC_AUDIT.md. The
 //!     composite ring fit is also recorded where the fixed window
 //!     yields its 32 maxima; at the shipped values the ring is short
 //!     and high rates often fall under the fit floor — never invented.
@@ -88,7 +88,7 @@ pub(super) fn run_rates() {
         PROOF2_WINDOW_S
     );
     println!(
-        "law measurand: the voice lifetime (the exact measurand, the shape the stability battery rides) gated at < {LAW_TARGET_PCT}% across rates; the composite ring fit is recorded where the fixed window yields its maxima; the tail endpoint is recorded as excitation statistics (docs/ZACTRIX_AUDIT.md control experiment)"
+        "law measurand: the voice lifetime (the exact measurand, the shape the stability battery rides) gated at < {LAW_TARGET_PCT}% across rates; the composite ring fit is recorded where the fixed window yields its maxima; the tail endpoint is recorded as excitation statistics (docs/OQS_ZADC_AUDIT.md control experiment)"
     );
     println!(
         "| preset | rate kHz | voice ms | ring decay dB/s | tail ms | hash (fnv1a64) | re-render hash equal |"

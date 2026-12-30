@@ -2,20 +2,20 @@
   SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
   SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 -->
-# The Zactrix Acoustic Audit
+# The oQs-ZADC Acoustic Audit
 
 Pass: `night-private-research-2xblade`. The forge starts with
 listening: before any engine code is touched, every shipped preset is
 rendered headlessly through the real render path and measured against
 four physical movement metrics. This document holds the instrument,
 the before matrix (the frozen-coefficient engine), the after matrix
-(the Zactrix time-variant engine), and every tier delta between them.
+(the oQs-ZADC time-variant engine), and every tier delta between them.
 
 One command reproduces everything in this document:
 
 ```bash
-scripts/audit/zactrix-audit.sh                 # the before/after harness
-scripts/audit/zactrix-verify.sh <preset-name>  # one-preset verifier row
+scripts/audit/oqs-zadc-audit.sh                 # the before/after harness
+scripts/audit/oqs-zadc-verify.sh <preset-name>  # one-preset verifier row
 ```
 
 ## The instrument
@@ -132,7 +132,7 @@ draft: with the modal fiction removed, `ibm_model_m` and
 `buckling_spring` were C-tier voices, and only `topre`, `oceanic`, and
 `retro_typewriter` carried any measurable modal decay spread at all.
 
-## The after matrix (Zactrix time-variant engine)
+## The after matrix (oQs-ZADC time-variant engine)
 
 | preset | centroid drift Hz | flatness evolution | modal spread dB/s | attack/tail dB | tier |
 |--------|------------------:|-------------------:|------------------:|---------------:|:----:|
@@ -184,7 +184,7 @@ draft: with the modal fiction removed, `ibm_model_m` and
 
 ## What the data says
 
-The Zactrix thesis landed and the instrument can prove it. The
+The oQs-ZADC thesis landed and the instrument can prove it. The
 time-variant cutoff and Q curves roughly doubled the spectral movement
 on the fitted presets — centroid drift rose on 18 of the 20 fitted
 voices (classic 2617 -> 5280 Hz, technical 1513 -> 2934 Hz, clicky 637
@@ -221,7 +221,7 @@ A = 1) and re-opened on the corrected ones (C = 6, A = 1): the data
 earned the time-variant upgrade, the upgrade was forged, the presets
 were re-tuned and re-audited, and every tier delta is named above.
 The pass record lives in the CHANGELOG; the engine carries the
-Zactrix name with the thesis in one doc comment.
+oQs-ZADC name with the thesis in one doc comment.
 
 ## The Range Question — night-private-research-2xblade-2
 
@@ -247,7 +247,7 @@ owner. This pass took the decision.
 > never measured. The engine that follows a topre should not be
 > constrained by a number a different codebase chose. Expand to
 > [0.1, 30.0], verify no piercing, and let the audit tell the truth
-> about what the Zactrix can do.
+> about what the oQs-ZADC can do.
 
 The target set is the scan set: the mission's five plus the three
 the description scan added — "long ring" appears verbatim in
@@ -260,9 +260,9 @@ authored.
 
 ## The reading
 
-The reading paragraph, as it landed in the CHANGELOG:
+The reading paragraph, in full:
 
-> The reading: docs/ZACTRIX_AUDIT.md ends by naming the Q range
+> The reading: docs/OQS_ZADC_AUDIT.md ends by naming the Q range
 > contract as the audit's one structural ceiling — the modal column
 > reads zero for all twenty fitted presets because a Q ≤ 10 ring at
 > 250-600 Hz dies before the 32-48 ms late frames — and defers the
@@ -291,7 +291,7 @@ The reading paragraph, as it landed in the CHANGELOG:
 
 ## The stability battery (Path A step 2, before any re-tune)
 
-`scripts/audit/zactrix-stability.sh` (harness mode `--stability`)
+`scripts/audit/oqs-zadc-stability.sh` (harness mode `--stability`)
 renders each scan-set preset with EVERY stage's resonance forced to
 the new ceiling (`ranges::RESONANCE_MAX` = 30.0 — the worst case the
 range allows), one million samples per rate, through the RAW
@@ -339,7 +339,7 @@ Two findings are recorded rather than hidden:
 
 Every number landed through the harness `--fit` surface (clone a
 profile with overrides, render, print the verifier row and the modal
-tracker's actual view) and was judged by `zactrix-verify.sh`. Two
+tracker's actual view) and was judged by `oqs-zadc-verify.sh`. Two
 things the fits taught, recorded because they correct the 2xblade
 level law:
 
@@ -370,7 +370,7 @@ Final rows (housing and spring; click/decay/ambient untouched):
 | `gateron_yellow` | 250, 8.0→**20.0**, 0.20→**0.08** | untouched (1500, 1.5, 0.4) | B → B |
 | `oceanic` | 100, 8.0→**12.0**, 0.105→**0.17** | untouched (600, 2.0, 0.8) | B → B |
 
-## The after-2 matrix (Zactrix + expanded contract)
+## The after-2 matrix (oQs-ZADC + expanded contract)
 
 Same instrument, same seed, same windows, byte-reproducible (two
 consecutive runs diff-clean). The sixteen untouched presets reproduce
@@ -466,7 +466,7 @@ went from one non-zero row — topre — to six), five voices rose a
 full tier, and the two remaining band-closers are named positional
 or identity facts, not regressions. The instrument itself gained a
 tuning lab (`--fit`, `--modal-debug`) and a stability battery
-(`zactrix-stability.sh`); the metric definitions did not change —
+(`oqs-zadc-stability.sh`); the metric definitions did not change —
 the 2xblade matrices above are reproduced byte-for-byte by this
 pass's instrument, untouched presets included. The remaining
 structural residual is unchanged from 2xblade: the bright-click
@@ -615,7 +615,7 @@ a libm property. The lane's universal guarantees held under both
 libms: the new anchor within half a spacing of the f64 truth, and
 the pre-law chains measurably losing steps where a rounded
 intermediate feeds a transcendental. The
-fit is untouched: `zactrix-verify.sh` A/B against the pre-law build
+fit is untouched: `oqs-zadc-verify.sh` A/B against the pre-law build
 reports identical metric rows and grades on every preset. The
 cross-libm half of the boundary (per-target f64 libm answers) is
 unchanged by this law and stays the pure-Rust transcendental lane's

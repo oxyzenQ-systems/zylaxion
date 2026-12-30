@@ -52,10 +52,10 @@ pub struct KeyProfile {
 ///     is bounded for every finite Q, the tree pins finiteness at
 ///     Q = 50 (tpt_tests), and the audit harness renders one million
 ///     samples at the 30.0 ceiling across three rates
-///     (scripts/audit/zactrix-stability.sh). The 10.0 ceiling this
+///     (scripts/audit/oqs-zadc-stability.sh). The 10.0 ceiling this
 ///     replaced was inherited from the config-era guardrails and its
 ///     instability rationale was never measured
-///     (night-private-research-2xblade-2, docs/ZACTRIX_AUDIT.md).
+///     (night-private-research-2xblade-2, docs/OQS_ZADC_AUDIT.md).
 /// - `decay_coefficient`: 0.0–0.9999. MUST be strictly less than 1.0 to
 ///   prevent infinite loops (a coefficient >= 1.0 means the envelope never
 ///   decays, so the voice never deactivates and consumes a polyphony slot
@@ -84,9 +84,9 @@ pub mod ranges {
     /// measured stability edge. The TPT SVF is bounded for every finite
     /// Q; the tree pins finiteness at Q = 50 (tpt_tests) and the audit
     /// harness renders one million samples at this ceiling across three
-    /// rates (scripts/audit/zactrix-stability.sh). Expanded from the
+    /// rates (scripts/audit/oqs-zadc-stability.sh). Expanded from the
     /// inherited 10.0 by night-private-research-2xblade-2 — the audit
-    /// named 10.0 as the modal-ring ceiling; docs/ZACTRIX_AUDIT.md
+    /// named 10.0 as the modal-ring ceiling; docs/OQS_ZADC_AUDIT.md
     /// holds the matrix.
     pub const RESONANCE_MAX: f32 = 30.0;
 

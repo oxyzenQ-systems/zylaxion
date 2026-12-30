@@ -3,7 +3,7 @@
 
 //! Pre-allocated polyphonic voice pool with voice stealing.
 //!
-//! The [`VoicePool`] is the core orchestrator of the Zactrix engine. It manages
+//! The [`VoicePool`] is the core orchestrator of the oQs-ZADC engine. It manages
 //! a fixed-capacity array of voices, handles note-on/note-off events, implements
 //! oldest-first voice stealing, and mixes all active voices into a stereo output
 //! buffer.

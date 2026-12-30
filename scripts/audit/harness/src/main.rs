@@ -13,7 +13,7 @@
 // environment.
 #![deny(warnings)]
 
-//! The Zactrix Phase 0 acoustic audit harness
+//! The oQs-ZADC Phase 0 acoustic audit harness
 //! (night-private-research-2xblade).
 //!
 //! Renders every shipped preset through the REAL VoicePool render

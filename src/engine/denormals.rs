@@ -29,7 +29,7 @@
 //! Both directions pin the environment; the measured answer picked
 //! this one:
 //!
-//! 1. **The denormal dust path is real work.** The ZACTRIX_AUDIT
+//! 1. **The denormal dust path is real work.** The OQS_ZADC_AUDIT
 //!    finding — the click/spring integrator states end below the
 //!    smallest normal f32 — means the voice tail walks the subnormal
 //!    band, and every SSE op there pays a microcode assist. Measured

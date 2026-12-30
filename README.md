@@ -60,8 +60,9 @@ The state store is a handful of pinned BPF maps; the player process is
 born on `on` and dies on `off`. What stays resident between keystrokes is
 one passive kernel program — and the mathematics it carries.
 
-That mathematics is the Zactrix Engine, measured preset by preset in
-[docs/ZACTRIX_AUDIT.md](docs/ZACTRIX_AUDIT.md). Its three filter stages
+That mathematics is the oQs-ZADC (Zenlysium Adaptive Dynamic Curiosity)
+Engine, measured preset by preset in
+[docs/OQS_ZADC_AUDIT.md](docs/OQS_ZADC_AUDIT.md). Its three filter stages
 carry a time-variant spectral envelope — cutoff and Q follow
 physics-derived curves, so the spectrum evolves with the actuation
 instead of standing still under an envelope.
@@ -82,10 +83,10 @@ binary itself.
 | **Micro-randomized** | Every keypress gets a unique noise seed, ±1.5% pitch drift, ±5% amplitude drift, ±3% stereo pan jitter, and inter-keystroke timing variation. The same key never sounds identical twice. |
 | **Sample-rate honest** | Every decay envelope is renormalized to the output device's rate with the `c^(R/S)` law anchored at the 44.1 kHz authoring reference — the same preset rings the same length at 44.1, 48, and 96 kHz. The headless render audit measured 0.0% tail spread across all 24 presets. |
 | **Reproducible sound (night-frontier-Z5)** | The rendered bytes carry no machine surface: every libm transcendental left the audio path (the certified bounded-domain lane in `src/engine/detmath/` — exact-Fraction certificates, golden bit vectors, plain IEEE mul/add Rust never contracts into FMA), so the same keystroke renders byte-identical output on x86-64-v3, x86-64-v4, arm64, and any glibc. One golden corpus gates the bytes on every architecture (strict on every lane), and the arm64 runner proves itself against the x86-committed corpus — the cross-arch proof the parity lane could only record before Z5. The measurands are unchanged per row: voice lifetime, ring decay, and tail endpoint identical across the whole 24 x 5 grid, every preset keeping its audit tier. |
-| **Low latency, zero idle cost** | The audio callback is hardware-clocked (interrupt-driven); the render loop PARKS while silent — a blocking wait with no timer at all, woken only by the kernel tap or a stop command (night-frontier-Z4: the last timer dies). The /proc witness counts **ZERO context switches** on the parked loop over a 10 s silent window (`cargo run --release --example idle_cpu_sanity`), and the getrusage CPU cost reads 0.004% of one core on the audit machine (the pre-Z4 adaptive wait measured 0.035%; the first loop burned 1.9%). While sound is actually playing the cost is real work, reported as such: about 1.1% of total CPU (~2.15% of one core) at a continuous 5 keystrokes/second (docs/ZACTRIX_LTS.md PROOF 6 STATE B) — the same example's phase 2 measures the active regime on your machine. Keystroke latency is certified hop by hop in the next row, never as one end-to-end figure: the audio server's own buffering belongs to the environment, not to zylaxion. |
-| **Decided-in-kernel latency, certified (night-frontier-Z8)** | The chain above is measured, not claimed: both ledger legs ride the `CLOCK_MONOTONIC` domain the tap stamps itself (`bpf_ktime_get_ns / 1000`) — never a host wall-clock anchor. The userland leg drives the real production loop (parked wake → pool trigger → batched render → Mouth push) with synthetic events only and certifies the accept hop — p50 57 µs, max 109 µs on the committed evidence run (`scripts/audit/latency-ledger-userland.txt`); the kernel leg certifies kernel-stamp → first-consumer-visible on the e2e guest beside PROOF 7 and PROOF 9 (`scripts/audit/zactrix-latency.sh`, PROOF 10). The certified chain ends at the Mouth push — the audio server's own latency is the environment's, and the rows say so. |
-| **The energy ledger — joules per keystroke (night-frontier-Z9)** | The idle-time story priced in ENERGY, not just wakeups: idle watts with the tap attached vs detached, storm watts, and the marginal microjoules per keystroke, decomposed into the render-path share (the userland legs, through the real production loop) and the tap's own share (the kernel leg, a TEST_RUN storm with the PROOF 7 witness). The instrument is the package counter the kernel exposes (`/sys/class/powercap`, RAPL on x86-64) with the wrap priced honestly; the tier label rides every row — `rapl`, `synthetic` (a labeled fixture tier, never physics), or `provenance` where no counter exists (the honest note), while the CPU-time rows measure everywhere: 0 µs of CPU over a 2 s parked window and ~193 µs/press over the committed storm run (`scripts/audit/energy-ledger-userland.txt`, PROOF 11, `scripts/audit/zactrix-energy.sh`). Beside it, PROOF 12 commits the verifier's own per-kernel statistics (insns processed, passes, log size) as data — the LTS drift tripwire (`scripts/audit/verifier-fingerprint.txt`). |
-| **Stateless player** | The player process is born on `on`, reads every byte of state from the pinned maps, and self-exits on `off` — zero processes remain. What stays resident is the kernel side only: one passive BPF program plus pinned maps, ~1-2 µs per keystroke (PROOF 7 measures this in-kernel cost — `scripts/audit/zactrix-prog-run.sh`). |
+| **Low latency, zero idle cost** | The audio callback is hardware-clocked (interrupt-driven); the render loop PARKS while silent — a blocking wait with no timer at all, woken only by the kernel tap or a stop command (night-frontier-Z4: the last timer dies). The /proc witness counts **ZERO context switches** on the parked loop over a 10 s silent window (`cargo run --release --example idle_cpu_sanity`), and the getrusage CPU cost reads 0.004% of one core on the audit machine (the pre-Z4 adaptive wait measured 0.035%; the first loop burned 1.9%). While sound is actually playing the cost is real work, reported as such: about 1.1% of total CPU (~2.15% of one core) at a continuous 5 keystrokes/second (docs/OQS_ZADC_LTS.md PROOF 6 STATE B) — the same example's phase 2 measures the active regime on your machine. Keystroke latency is certified hop by hop in the next row, never as one end-to-end figure: the audio server's own buffering belongs to the environment, not to zylaxion. |
+| **Decided-in-kernel latency, certified (night-frontier-Z8)** | The chain above is measured, not claimed: both ledger legs ride the `CLOCK_MONOTONIC` domain the tap stamps itself (`bpf_ktime_get_ns / 1000`) — never a host wall-clock anchor. The userland leg drives the real production loop (parked wake → pool trigger → batched render → Mouth push) with synthetic events only and certifies the accept hop — p50 57 µs, max 109 µs on the committed evidence run (`scripts/audit/latency-ledger-userland.txt`); the kernel leg certifies kernel-stamp → first-consumer-visible on the e2e guest beside PROOF 7 and PROOF 9 (`scripts/audit/oqs-zadc-latency.sh`, PROOF 10). The certified chain ends at the Mouth push — the audio server's own latency is the environment's, and the rows say so. |
+| **The energy ledger — joules per keystroke (night-frontier-Z9)** | The idle-time story priced in ENERGY, not just wakeups: idle watts with the tap attached vs detached, storm watts, and the marginal microjoules per keystroke, decomposed into the render-path share (the userland legs, through the real production loop) and the tap's own share (the kernel leg, a TEST_RUN storm with the PROOF 7 witness). The instrument is the package counter the kernel exposes (`/sys/class/powercap`, RAPL on x86-64) with the wrap priced honestly; the tier label rides every row — `rapl`, `synthetic` (a labeled fixture tier, never physics), or `provenance` where no counter exists (the honest note), while the CPU-time rows measure everywhere: 0 µs of CPU over a 2 s parked window and ~193 µs/press over the committed storm run (`scripts/audit/energy-ledger-userland.txt`, PROOF 11, `scripts/audit/oqs-zadc-energy.sh`). Beside it, PROOF 12 commits the verifier's own per-kernel statistics (insns processed, passes, log size) as data — the LTS drift tripwire (`scripts/audit/verifier-fingerprint.txt`). |
+| **Stateless player** | The player process is born on `on`, reads every byte of state from the pinned maps, and self-exits on `off` — zero processes remain. What stays resident is the kernel side only: one passive BPF program plus pinned maps, ~1-2 µs per keystroke (PROOF 7 measures this in-kernel cost — `scripts/audit/oqs-zadc-prog-run.sh`). |
 | **Kernel-side typing telemetry** | The tap accumulates per-key counters in the kernel at zero userspace cost; `zylaxion status --verbose` renders them. A feature no userspace sound tool can offer for free. |
 | **Zero-leakage posture** | Hardware scancodes drive a pan position and a sound class — never letters. Not logged, not stored as sequences, not transmitted. The audit greps are in [Security & Privacy](#security--privacy). |
 
@@ -178,7 +179,7 @@ bash scripts/gates/check-dep-bans.sh      # clean: three guarded chains
 
 - Linux kernel **5.15+** with BPF available — measured on every push
   against real BTF snapshots of the 5.15 / 6.1 / 6.6 LTS lines (the
-  kernel matrix, `scripts/audit/zactrix-kernel-matrix.sh`); the full
+  kernel matrix, `scripts/audit/oqs-zadc-kernel-matrix.sh`); the full
   floor story and the per-distro layouts:
   [docs/KERNEL_COMPATIBILITY.md](docs/KERNEL_COMPATIBILITY.md).
   Unsure about your kernel? `zylaxion doctor` says yes or no with the
@@ -385,10 +386,10 @@ Plus three switch-type presets: `linear`, `tactile`, `clicky`.
 | `retro_typewriter` | Sharp typebar strike + cast-iron frame ring (no bell).     |
 | `neon_pulse`       | Cyberpunk UI button — heavy granular texture on a click.   |
 
-The Zactrix Engine that voices all 24 presets is LTS-frozen (the
+The oQs-ZADC Engine that voices all 24 presets is LTS-frozen (the
 certification and its six proofs live in
-[docs/ZACTRIX_LTS.md](docs/ZACTRIX_LTS.md), the full security audit
-in [docs/ZACTRIX_SECURITY.md](docs/ZACTRIX_SECURITY.md)): the engine
+[docs/OQS_ZADC_LTS.md](docs/OQS_ZADC_LTS.md), the full security audit
+in [docs/OQS_ZADC_SECURITY.md](docs/OQS_ZADC_SECURITY.md)): the engine
 changes only for a security fix, a compatibility fix, or a
 measurable improvement proven by the audit harness.
 
@@ -789,10 +790,10 @@ pitch:
    with zero device grab, hotplug-safe and suspend-safe.
 2. **The daemonless control plane** — pinned BPF maps as state store,
    attach-once, unprivileged-verb pattern.
-3. **The Zactrix Engine** — time-variant spectral envelope synthesis,
+3. **The oQs-ZADC Engine** — time-variant spectral envelope synthesis,
    LTS-frozen with six proofs
-   ([docs/ZACTRIX_LTS.md](docs/ZACTRIX_LTS.md)) and full security
-   audit ([docs/ZACTRIX_SECURITY.md](docs/ZACTRIX_SECURITY.md)).
+   ([docs/OQS_ZADC_LTS.md](docs/OQS_ZADC_LTS.md)) and full security
+   audit ([docs/OQS_ZADC_SECURITY.md](docs/OQS_ZADC_SECURITY.md)).
 4. **Zero-sample DSP architecture** — no audio decoder, no wavetable,
    no sample asset (the ELF `DT_NEEDED` sweep proves it).
 5. **The micro-randomization and sample-rate-honest laws** — the

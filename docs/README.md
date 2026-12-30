@@ -144,9 +144,9 @@ for.
 answered with forensics: why the shipped object targets a single
 kernel build, what an aya migration would buy, and the one property
 that would reopen the case.
-[ZACTRIX_AUDIT.md](ZACTRIX_AUDIT.md),
-[ZACTRIX_LTS.md](ZACTRIX_LTS.md) and
-[ZACTRIX_SECURITY.md](ZACTRIX_SECURITY.md) — the Zactrix engine's
+[OQS_ZADC_AUDIT.md](OQS_ZADC_AUDIT.md),
+[OQS_ZADC_LTS.md](OQS_ZADC_LTS.md) and
+[OQS_ZADC_SECURITY.md](OQS_ZADC_SECURITY.md) — the oQs-ZADC engine's
 evidence shelf: the headless before/after render audit, the
 six-proof stability and resource oven record, and the hardening pass
 that closed every named residual.

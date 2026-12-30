@@ -471,8 +471,8 @@ fi
 # not the pinned ones).
 if [ -x /usr/bin/zylaxion ] && [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
 	if /usr/bin/zylaxion attach >/dev/null 2>&1; then
-		if [ -x "$Z/zactrix-audit" ]; then
-			if "$Z/zactrix-audit" --prog-run "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+		if [ -x "$Z/oqs-zadc-audit" ]; then
+			if "$Z/oqs-zadc-audit" --prog-run "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
 				note "PROOF 7 prog-run lane (the kernel measured the tap, or the kernel is honestly classified)" PASS
 			else
 				note "PROOF 7 prog-run lane" FAIL
@@ -504,8 +504,8 @@ fi
 # kernel reaps them. A kernel or tap change that moves one tuple or
 # one delta fails with the delta named; a kernel that refuses the
 # load is classified honestly as a skip, never a fake row.
-if [ -x "$Z/zactrix-audit" ] && [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
-	if "$Z/zactrix-audit" --tap-golden "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+if [ -x "$Z/oqs-zadc-audit" ] && [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
+	if "$Z/oqs-zadc-audit" --tap-golden "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
 		note "PROOF 9 tap-golden lane (the kernel side IS the bytes, or the lane is honestly classified)" PASS
 	else
 		note "PROOF 9 tap-golden lane" FAIL
@@ -532,14 +532,14 @@ fi
 #     first consumer-visible observation, with the anti-gimmick gates
 #     (zero negative deltas, the monotonic stamp law, the exact press
 #     tuple, the stats witness). Root; fresh maps, no attach, no state.
-if [ -x "$Z/zactrix-audit" ]; then
-	if "$Z/zactrix-audit" --latency-userland; then
+if [ -x "$Z/oqs-zadc-audit" ]; then
+	if "$Z/oqs-zadc-audit" --latency-userland; then
 		note "PROOF 10 userland latency leg (the production loop's accept hop, sink tier labeled on the rows)" PASS
 	else
 		note "PROOF 10 userland latency leg" FAIL
 	fi
 	if [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
-		if "$Z/zactrix-audit" --latency-ledger "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+		if "$Z/oqs-zadc-audit" --latency-ledger "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
 			note "PROOF 10 kernel latency leg (kernel-stamp to first-consumer-visible, one clock domain)" PASS
 		else
 			note "PROOF 10 kernel latency leg" FAIL
@@ -584,9 +584,9 @@ fi
 # taps-or-sysfs override (ZYLAXION_POWERCAP_SYSFS) rides the
 # synthetic-counter tier through the same plumbing, labeled
 # synthetic, never physics.
-if [ -x "$Z/zactrix-audit" ]; then
+if [ -x "$Z/oqs-zadc-audit" ]; then
 	if /usr/bin/zylaxion attach >/dev/null 2>&1; then
-		if "$Z/zactrix-audit" --energy-ledger --energy-label tap-attached; then
+		if "$Z/oqs-zadc-audit" --energy-ledger --energy-label tap-attached; then
 			note "PROOF 11 energy ledger userland legs (tap-attached axis, tier on every row)" PASS
 		else
 			note "PROOF 11 energy ledger userland legs (tap-attached axis)" FAIL
@@ -595,13 +595,13 @@ if [ -x "$Z/zactrix-audit" ]; then
 	else
 		note "PROOF 11 setup: attach for the attached axis" FAIL
 	fi
-	if "$Z/zactrix-audit" --energy-ledger --energy-label tap-detached; then
+	if "$Z/oqs-zadc-audit" --energy-ledger --energy-label tap-detached; then
 		note "PROOF 11 energy ledger userland legs (tap-detached axis, parked-frames-zero witness)" PASS
 	else
 		note "PROOF 11 energy ledger userland legs (tap-detached axis)" FAIL
 	fi
 	if [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
-		if "$Z/zactrix-audit" --energy-kernel "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+		if "$Z/oqs-zadc-audit" --energy-kernel "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
 			note "PROOF 11 energy ledger kernel leg (the tap's own uJ per execution, TEST_RUN storm)" PASS
 		else
 			note "PROOF 11 energy ledger kernel leg" FAIL
@@ -629,8 +629,8 @@ fi
 # of a red when the lane runs on one (the type does not exist there
 # — recorded, never faked; the below-floor CI leg exits at its
 # refusal walk before this block, so it commits no row).
-if [ -x "$Z/zactrix-audit" ] && [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
-	if "$Z/zactrix-audit" --verifier-fingerprint "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
+if [ -x "$Z/oqs-zadc-audit" ] && [ -r "$Z/ebpf-prebuilt/zylaxion-tap.o" ]; then
+	if "$Z/oqs-zadc-audit" --verifier-fingerprint "$Z/ebpf-prebuilt/zylaxion-tap.o"; then
 		note "PROOF 12 verifier fingerprint (this kernel's row, recorded — the tripwire, never a golden gate)" PASS
 	else
 		note "PROOF 12 verifier fingerprint" FAIL
@@ -760,8 +760,8 @@ if [ -x /usr/bin/zylaxion ] && SUDO_USER=zed /usr/bin/zylaxion attach >/dev/null
 		done
 		kill -0 "$PLAY8" 2>/dev/null && pkill -f "/usr/bin/zylaxion _play" 2>/dev/null || true
 	fi
-	if [ -x "$Z/zactrix-audit" ]; then
-		"$Z/zactrix-audit" --notice-drive >/tmp/p8-harness.out 2>&1
+	if [ -x "$Z/oqs-zadc-audit" ]; then
+		"$Z/oqs-zadc-audit" --notice-drive >/tmp/p8-harness.out 2>&1
 		if grep -aq "MASS-RESULT: PROOF 8 notice-drive lane (the kernel produced the wake, or the lane is honestly classified) — PASS" /tmp/p8-harness.out; then
 			note "PROOF 8: the kernel notice-drive lane (relay runs, ring wakes, bytes echo the frame)" PASS
 		else

@@ -16,7 +16,7 @@ use crate::profiles::{KeyProfile, KeyTrigger};
 /// every sample tick and persists across calls.
 ///
 /// Every pre-computable value is stored here so the render path never
-/// allocates and leaves the libm transcendentals only while a Zactrix
+/// allocates and leaves the libm transcendentals only while a oQs-ZADC
 /// curve is still moving: the click/spring TPT coefficients are frozen
 /// at the curve's bitwise convergence (the frozen-coefficient lanes
 /// below), the housing stage is fully pre-computed, and the voice tail
@@ -29,7 +29,7 @@ pub struct SynthState {
     /// Second integrator state for the click filter.
     pub click_ic2eq: f32,
     /// Pre-computed `1 / Q` for the click filter — the t-infinity
-    /// anchor of the Zactrix click resonance curve.
+    /// anchor of the oQs-ZADC click resonance curve.
     pub click_k: f32,
 
     // --- TPT SVF filter state (spring path) ---
@@ -38,17 +38,17 @@ pub struct SynthState {
     /// Second integrator state for the spring filter.
     pub spring_ic2eq: f32,
     /// Pre-computed `1 / Q` for the spring filter — the t-infinity
-    /// anchor of the Zactrix spring resonance curve.
+    /// anchor of the oQs-ZADC spring resonance curve.
     pub spring_k: f32,
 
-    // --- Zactrix time-variant spectral envelope (night-private-
+    // --- oQs-ZADC time-variant spectral envelope (night-private-
     //     research-2xblade) ---
-    // The Zactrix thesis: the spectrum evolves in time, driven by
+    // The oQs-ZADC thesis: the spectrum evolves in time, driven by
     // physics, verifier-first. A real actuation is broadband at first
     // contact, collapses into the resonance bands within ~3 ms, and
     // wakes the spring over ~5 ms — the frozen-coefficient engine
     // played one spectrum stretched by an envelope, which pinned every
-    // preset into the same acoustic tier (docs/ZACTRIX_AUDIT.md). One
+    // preset into the same acoustic tier (docs/OQS_ZADC_AUDIT.md). One
     // law drives every time-varying coefficient here:
     //
     //     value(t) = v_end + v_delta * e(n),    e(n) = e(n-1) * step
@@ -141,7 +141,7 @@ pub struct SynthState {
     pub spring_a2: f32,
     pub spring_a3: f32,
     /// Housing TPT coefficients, pre-computed once in `init_state` —
-    /// the housing curve is the constant itself (Zactrix stage C), so
+    /// the housing curve is the constant itself (oQs-ZADC stage C), so
     /// its coefficient block carries no curve inputs and recomputing it
     /// per sample was pure waste.
     pub housing_a1: f32,

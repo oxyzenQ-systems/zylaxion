@@ -142,7 +142,7 @@ pub fn cmd_play() {
     //    even this process cannot re-raise it later without
     //    CAP_SYS_RESOURCE. Best-effort by contract: a failure is
     //    logged, never fatal. Honest scope, named in
-    //    docs/ZACTRIX_SECURITY.md: a piped core_pattern spawns its
+    //    docs/OQS_ZADC_SECURITY.md: a piped core_pattern spawns its
     //    helper regardless of the limit — the operator's policy
     //    governs there; this closes the file-backed dump path, the
     //    one the kernel enforces from the limit itself.
@@ -538,7 +538,7 @@ fn fail(control: &mut aya::maps::Array<MapData, u32>, message: String) -> ! {
 /// logged and lived with; the player stays cattle, not pet. Scope per
 /// core(5): a piped core_pattern spawns its helper regardless of the
 /// limit, so that lane is the operator's policy and stays outside
-/// this call's reach — docs/ZACTRIX_SECURITY.md names it.
+/// this call's reach — docs/OQS_ZADC_SECURITY.md names it.
 fn force_no_coredump() {
     let zero = libc::rlimit {
         rlim_cur: 0,

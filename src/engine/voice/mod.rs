@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-//! Single voice representation in the Zactrix engine.
+//! Single voice representation in the oQs-ZADC engine.
 //!
 //! A [`Voice`] is a lightweight container that pairs a cached [`KeyProfile`]
 //! with a mutable [`SynthState`]. It does not perform DSP itself — that

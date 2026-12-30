@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-//! The ZactrixEngine render path (the AcousticModel impl).
+//! The OQsZADCEngine render path (the AcousticModel impl).
 //!
 //! Split from mechanical.rs in night-improve-18 (the no-mercy LOC
 //! law): the struct + defaults stay in the parent module, the
@@ -12,9 +12,9 @@ use std::sync::atomic::Ordering;
 use crate::engine::detmath;
 use crate::profiles::{AcousticModel, KeyProfile, KeyTrigger, SynthState};
 
-use super::{FC_CERTIFIED_FRAC, ZactrixEngine, init, u32_to_signed_f32};
+use super::{FC_CERTIFIED_FRAC, OQsZADCEngine, init, u32_to_signed_f32};
 
-impl AcousticModel for ZactrixEngine {
+impl AcousticModel for OQsZADCEngine {
     fn get_profile(&self, event: &KeyTrigger) -> KeyProfile {
         // night-improve-22: one compiled preset profile for every key;
         // the per-scancode override map died with the config file.
@@ -126,7 +126,7 @@ impl AcousticModel for ZactrixEngine {
         };
 
         // ── Stage 2a: Click TPT SVF (bandpass emphasis) ─────────────
-        // Zactrix stage A: the coefficients move with the impact-
+        // oQs-ZADC stage A: the coefficients move with the impact-
         // collapse curve — broadband at first contact, collapsed into
         // the click band by ~3 ms. The TPT integrator state carries
         // across coefficient changes (that is what the topology
@@ -192,7 +192,7 @@ impl AcousticModel for ZactrixEngine {
         let click_out = (v3 - v1) * 0.7 + v1 * 0.3;
 
         // ── Stage 2b: Spring TPT SVF (resonant ring) ─────────────────
-        // Independent filter driven directly by the excitation. Zactrix
+        // Independent filter driven directly by the excitation. oQs-ZADC
         // stage B: the cutoff travels from the click band into the
         // spring band over ~5 ms while Q wakes to the preset resonance
         // — the spring is born broad and sharpens as it starts to

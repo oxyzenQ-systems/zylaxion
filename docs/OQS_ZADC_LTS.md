@@ -2,7 +2,7 @@
   SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
   SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 -->
-# The Zactrix LTS Certification
+# The oQs-ZADC LTS Certification
 
 Passes: `night-private-research-2xblade-3` (the five oven proofs)
 and `night-private-research-2xblade-3.5` (the sixth, the resource
@@ -17,21 +17,21 @@ and a measured result. Every raw output file lives in
 One command reproduces each proof:
 
 ```bash
-scripts/audit/zactrix-stability.sh     # PROOF 4 (forced-Q battery + volume axes)
-scripts/audit/zactrix-rates.sh         # PROOF 2 (five-rate span, two runs, diff)
-scripts/audit/zactrix-rt.sh            # PROOF 3 (jitter measurement)
-scripts/audit/zactrix-reload.sh        # PROOF 5 (hot-reload session)
-scripts/audit/zactrix-soak.sh          # PROOF 1 (two one-million-keystroke runs)
-scripts/audit/zactrix-footprint.sh     # PROOF 6 (resource footprint: states A/B/C + cold-start)
-scripts/audit/zactrix-golden.sh        # the golden render corpus gate (night-frontier-Z1: the freeze as a byte gate; night-frontier-Z5: strict on every lane)
-scripts/audit/zactrix-prog-run.sh      # PROOF 7 (BPF_PROG_TEST_RUN — the e2e micro-VM lane: root, a real kernel, bpftool)
-scripts/audit/zactrix-tap-golden.sh    # PROOF 9 (the tap-behavior golden corpus — the kernel side pinned as bytes; the e2e micro-VM lane, no attach needed)
+scripts/audit/oqs-zadc-stability.sh     # PROOF 4 (forced-Q battery + volume axes)
+scripts/audit/oqs-zadc-rates.sh         # PROOF 2 (five-rate span, two runs, diff)
+scripts/audit/oqs-zadc-rt.sh            # PROOF 3 (jitter measurement)
+scripts/audit/oqs-zadc-reload.sh        # PROOF 5 (hot-reload session)
+scripts/audit/oqs-zadc-soak.sh          # PROOF 1 (two one-million-keystroke runs)
+scripts/audit/oqs-zadc-footprint.sh     # PROOF 6 (resource footprint: states A/B/C + cold-start)
+scripts/audit/oqs-zadc-golden.sh        # the golden render corpus gate (night-frontier-Z1: the freeze as a byte gate; night-frontier-Z5: strict on every lane)
+scripts/audit/oqs-zadc-prog-run.sh      # PROOF 7 (BPF_PROG_TEST_RUN — the e2e micro-VM lane: root, a real kernel, bpftool)
+scripts/audit/oqs-zadc-tap-golden.sh    # PROOF 9 (the tap-behavior golden corpus — the kernel side pinned as bytes; the e2e micro-VM lane, no attach needed)
 # PROOF 8 (night-frontier-Z2 B1: the evented control plane) rides the same e2e
 # battery — its walk lives inside scripts/ci/supermassive-init.sh beside PROOF
 # 7's lane: a real kernel, a real player, the whole verb -> write -> one wake ->
 # apply loop.
-scripts/audit/zactrix-latency.sh       # PROOF 10 (night-frontier-Z8: the keystroke-to-audible latency ledger — the userland leg everywhere, the kernel leg on the e2e micro-VM lane)
-scripts/audit/zactrix-energy.sh        # PROOF 11 (night-frontier-Z9: the energy ledger — idle and storm watts, the marginal uJ per keystroke, the tier label on every row; `--fingerprint` is PROOF 12's host door, the e2e guest lane prints the row inside every kernel that reaches it)
+scripts/audit/oqs-zadc-latency.sh       # PROOF 10 (night-frontier-Z8: the keystroke-to-audible latency ledger — the userland leg everywhere, the kernel leg on the e2e micro-VM lane)
+scripts/audit/oqs-zadc-energy.sh        # PROOF 11 (night-frontier-Z9: the energy ledger — idle and storm watts, the marginal uJ per keystroke, the tier label on every row; `--fingerprint` is PROOF 12's host door, the e2e guest lane prints the row inside every kernel that reaches it)
 ```
 
 The owner-machine CLI UX battery lives beside the proofs:
@@ -83,7 +83,7 @@ hiding as silence.
 
 ## PROOF 4 — Numerical stability (ran first)
 
-**Instrument.** `scripts/audit/zactrix-stability.sh` (harness mode
+**Instrument.** `scripts/audit/oqs-zadc-stability.sh` (harness mode
 `--stability`). Two parts. Part one is the 2xblade-2 forced-Q battery,
 unchanged: eight scan-set presets with every stage's resonance forced
 to `ranges::RESONANCE_MAX` (30.0), one million raw-path samples per
@@ -129,7 +129,7 @@ and the count names the exposure."
 
 ## PROOF 2 — Sample-rate span
 
-**Instrument.** `scripts/audit/zactrix-rates.sh` (harness mode
+**Instrument.** `scripts/audit/oqs-zadc-rates.sh` (harness mode
 `--rates`): one keystroke per preset through the real VoicePool path
 at 44.1, 48, 88.2, 96, and 192 kHz, four-second window, plus a raw
 envelope-chain lifetime probe per rate. Each render is performed twice
@@ -150,7 +150,7 @@ tail end point spreads 6.22-37.19% across rates and is recorded as
 excitation statistics, not a law measurand: the ring's energy is
 extracted from a noise burst, and that extraction scales with the
 resonator's normalized bandwidth — the control experiment in
-docs/ZACTRIX_AUDIT.md (2xblade-2) shows the same spread at the shipped
+docs/OQS_ZADC_AUDIT.md (2xblade-2) shows the same spread at the shipped
 values, pre-existing and engine-independent. Per-rate hashes:
 in-run re-render equality failures 0; the wrapper's second run diffed
 clean — every per-rate hash is byte-identical across independent runs.
@@ -169,7 +169,7 @@ the whole span.
 ## PROOF 3 — RT-safety
 
 **Instrument.** The written audit below (reading, with line
-references) plus `scripts/audit/zactrix-rt.sh` (harness mode `--rt`):
+references) plus `scripts/audit/oqs-zadc-rt.sh` (harness mode `--rt`):
 one million samples through the real VoicePool in 64-frame chunks —
 the orchestrator's `MAX_RENDER_CHUNK` shape — timed per chunk, in two
 passes: natural (5 keystrokes/s, 300 ms holds) and saturated
@@ -202,7 +202,7 @@ passes: natural (5 keystrokes/s, 300 ms holds) and saturated
   `process_sample`): iterates the fixed `[Voice; MAX_POLYPHONY]`
   array (16 slots, pre-allocated, never reallocated), loads the
   master volume from one `Relaxed` atomic f32-bits cell, sums, and
-  hard-clamps. `ZactrixEngine::render_sample`
+  hard-clamps. `OQsZADCEngine::render_sample`
   (`src/profiles/mechanical/render.rs`): pure arithmetic — two
   `tan()` evaluations per sample (libm, no syscall), xorshift32 PRNG
   steps, every variable living in the voice's fixed `SynthState`.
@@ -235,7 +235,7 @@ block exceeds 5ms wall-clock on the test hardware."
 
 ## PROOF 5 — Hot-reload safety
 
-**Instrument.** `scripts/audit/zactrix-reload.sh` (harness mode
+**Instrument.** `scripts/audit/oqs-zadc-reload.sh` (harness mode
 `--reload`): a headless driver holding the live control-plane shape —
 one `VoicePool`, one `Arc<ArcSwap<MechanicalClick>>` model cell, one
 atomic volume cell — applying the watcher's exact mutations from
@@ -280,7 +280,7 @@ allocated == voices freed (pool balanced); NaN/Inf = 0."
 
 ## PROOF 1 — Long-run soak
 
-**Instrument.** `scripts/audit/zactrix-soak.sh` (harness mode
+**Instrument.** `scripts/audit/oqs-zadc-soak.sh` (harness mode
 `--soak`): 1,000,000 keystrokes, round-robin over all 24 presets, at
 48 kHz, rendered end to end as a streaming pass (nothing accumulates
 except the contract's counters), then run a second time from the same
@@ -329,7 +329,7 @@ NaN/Inf count exactly zero."
 
 ## PROOF 6 — Resource footprint (night-private-research-2xblade-3.5)
 
-**Instrument.** `scripts/audit/zactrix-footprint.sh` (harness modes
+**Instrument.** `scripts/audit/oqs-zadc-footprint.sh` (harness modes
 `--footprint-state-b`, `--footprint-state-c`, `--footprint-cold`).
 The driver reproduces the player's exact process topology — the
 `Orchestrator::run` loop (main), the event source (the bridge
@@ -494,12 +494,12 @@ is the artifact shipped.
 
 | Proof | Instrument | Target | Verdict |
 |-------|------------|--------|---------|
-| 1. Long-run soak | `zactrix-soak.sh`, two 1M-keystroke runs | hash equal, RSS < 1 MB, drift ±5%, NaN/Inf = 0 | **PASS** |
-| 2. Sample-rate span | `zactrix-rates.sh`, five rates x 24 presets | lifetime spread < 0.5%, hashes byte-identical | **PASS** |
-| 3. RT-safety | written audit + `zactrix-rt.sh` | no alloc/lock/syscall, ratio < 10x, block < 5 ms | **PASS** |
-| 4. Numerical stability | `zactrix-stability.sh`, volume axes | NaN = Inf = overflow = 0, peak <= 1.0 | **PASS** |
-| 5. Hot-reload safety | `zactrix-reload.sh`, 120 + 360 switches | artifacts 0, pool balanced, NaN/Inf = 0 | **PASS** |
-| 6. Resource footprint | `zactrix-footprint.sh`, states A/B/C + cold-start | idle CPU 0%, tap < 1 MB, RSS < 50 MB, CPU < 5% / < 1%, cold < 500 ms | **PASS** (tap memory INCONCLUSIVE) |
+| 1. Long-run soak | `oqs-zadc-soak.sh`, two 1M-keystroke runs | hash equal, RSS < 1 MB, drift ±5%, NaN/Inf = 0 | **PASS** |
+| 2. Sample-rate span | `oqs-zadc-rates.sh`, five rates x 24 presets | lifetime spread < 0.5%, hashes byte-identical | **PASS** |
+| 3. RT-safety | written audit + `oqs-zadc-rt.sh` | no alloc/lock/syscall, ratio < 10x, block < 5 ms | **PASS** |
+| 4. Numerical stability | `oqs-zadc-stability.sh`, volume axes | NaN = Inf = overflow = 0, peak <= 1.0 | **PASS** |
+| 5. Hot-reload safety | `oqs-zadc-reload.sh`, 120 + 360 switches | artifacts 0, pool balanced, NaN/Inf = 0 | **PASS** |
+| 6. Resource footprint | `oqs-zadc-footprint.sh`, states A/B/C + cold-start | idle CPU 0%, tap < 1 MB, RSS < 50 MB, CPU < 5% / < 1%, cold < 500 ms | **PASS** (tap memory INCONCLUSIVE) |
 
 No proof failed. No fix was needed or landed. One dimension inside
 PROOF 6 is INCONCLUSIVE, named where it was measured: the kernel
@@ -526,13 +526,13 @@ logging-hygiene and doc-comment lanes in `src/core/` and
 render path — never moved, so the six recorded proofs stand for the
 current head.
 
-**The LTS declaration.** The Zactrix Engine is certified LTS as of
+**The LTS declaration.** The oQs-ZADC Engine is certified LTS as of
 commit `3dedb8ab26a6267066499702429d3b891f60d64f`: six independent
 proofs — long-run soak, sample-rate span, RT-safety, numerical
 stability, hot-reload safety, and the resource footprint — passed on
 every measurable dimension, with one named INCONCLUSIVE: the kernel
 tap's memory, unattachable in the certifying sandbox and left
-honestly open for the owner's hardware. docs/ZACTRIX_LTS.md carries
+honestly open for the owner's hardware. docs/OQS_ZADC_LTS.md carries
 every raw measurement. The engine is frozen. Future changes require
 a why that passes the maintenance bar: a security fix, a
 compatibility fix, or a measured improvement proven by the same

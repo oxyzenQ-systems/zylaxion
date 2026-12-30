@@ -22,12 +22,12 @@ the tuning surface is judged by a headless audit harness, not by ear.
 
 ## The engine, named
 
-The core these entries compose has a name: **Zactrix** — the
+The core these entries compose has a name: **oQs-ZADC** — the
 time-variant synthesis engine behind every keystroke, and the name of
 the whole procedural model (engine, profiles, presets, audit
 instrument). The unified package is **the cosmic dragon engine and
 architecture** (night-improve-21): the former six-crate workspace
-(zactrix-engine, zactrix-profiles, zylaxion-core, zylaxion-input,
+(oqs-zadc-engine, oqs-zadc-profiles, zylaxion-core, zylaxion-input,
 zylaxion-output, zylaxion) collapsed into ONE package at the repo
 root, one target, one lock graph, one build — the former crate
 boundaries survive as the unified module tree. Inside the module tree
@@ -44,16 +44,16 @@ a sampler. Every sound is computed from shaped noise and TPT state
 variable filters, so the measure of truth is the audit harness —
 spectral centroid drift, flatness evolution, modal decay spread over
 the 0–100 ms onset window at 96 kHz (`scripts/audit/`, documented in
-`docs/ZACTRIX_AUDIT.md`) — and the preset registry refuses to pretend
+`docs/OQS_ZADC_AUDIT.md`) — and the preset registry refuses to pretend
 that every invented profile survived verification: four identities
 (whisper, rotary_encoder, cyber_deck, glass_tactile) stay as authored
 because the owner accepted them, not because the harness blessed them.
 
-## The heart: the Zactrix synthesis core
+## The heart: the oQs-ZADC synthesis core
 
-**1. The Zactrix time-variant spectral envelope** (stage A/B/C).
+**1. The oQs-ZADC time-variant spectral envelope** (stage A/B/C).
 The frozen-coefficient hole: a static filter bank sounds like a
-beep dressed as a keypress — `docs/ZACTRIX_AUDIT.md` measured the old
+beep dressed as a keypress — `docs/OQS_ZADC_AUDIT.md` measured the old
 model's presets carrying 99+ percent of onset energy in the first
 5 ms. The fix bakes physics-shaped cutoff and resonance *curves* into
 each voice at trigger time, then recomputes the filter coefficients
@@ -87,9 +87,9 @@ proven confined 253 dB below the -60 dB measurand floor (the
 on whatever control word a host or library left behind. File of
 truth: `src/engine/denormals.rs`; pinned by
 `test/engine/denormal_policy_tests.rs`; the trade and the
-re-baseline are recorded in `docs/ZACTRIX_AUDIT.md`. night-depth-
+re-baseline are recorded in `docs/OQS_ZADC_AUDIT.md`. night-depth-
 mariana-2 pins the cross-arch facts with the parity lane
-(`scripts/audit/zactrix-rates-parity.sh`, the committed same-arch
+(`scripts/audit/oqs-zadc-rates-parity.sh`, the committed same-arch
 baselines, `.github/workflows/rates-parity-arm64.yml`): the FZ pin
 is read back from FPCR on the arm64 runner and the law's delta is
 dust-confined there too (-313.1 dB, 0 gate failures — the same
@@ -121,7 +121,7 @@ rule there, not accuracy; Miri's own libm then measured the pre-law
 f32 powf at one-plus spacing on the same expression, so the pre-law
 upper bound is a libm property while the new-anchor guarantee held
 under both libms (the Miri failure is recorded, not hidden);
-and the fit is untouched: `zactrix-verify.sh` A/B against the
+and the fit is untouched: `oqs-zadc-verify.sh` A/B against the
 pre-law build reports identical metric rows and grades on every
 preset (the C/B grades some presets carry are pre-existing and
 unchanged). Cross-libm byte-identity was the deferred transcendental
@@ -594,15 +594,15 @@ toolchain the two binaries came out **byte-identical** (sha256
 just the stamps — and the supermassive claims lane audits the
 attestation every push.
 
-**34. The Zactrix audit instrument — verifier-first tuning.** The
+**34. The oQs-ZADC audit instrument — verifier-first tuning.** The
 tuning-by-ear trap it replaces: the headless harness renders all 24
 presets through the real render path at 96 kHz and measures physical
 metrics over the onset window (spectral centroid drift, spectral
-flatness evolution, modal decay spread); `zactrix-verify.sh` judges,
+flatness evolution, modal decay spread); `oqs-zadc-verify.sh` judges,
 and range expansions (Q to 30.0) are backed by a 1M-sample stability
 battery with zero NaN, zero Inf, and a retention-law spread within
 0.02 percent. Files of truth: `scripts/audit/` and
-`docs/ZACTRIX_AUDIT.md`.
+`docs/OQS_ZADC_AUDIT.md`.
 
 **35. The CLI rescue machinery and the one-palette output law.** The
 typo wall it removes: preset typos rescue through Levenshtein
@@ -691,13 +691,13 @@ is specified once in
 [CO_RE_PORTABILITY.md](CO_RE_PORTABILITY.md)). Map-fd
 relocation stays a live-kernel fact (the snapshot cannot mint fds);
 the harness records the map inventory and the attach chain owns that
-verdict. The driver (`scripts/audit/zactrix-kernel-matrix.sh`) and
+verdict. The driver (`scripts/audit/oqs-zadc-kernel-matrix.sh`) and
 the harness mode (`--btf-matrix`) run on every push in the
 supermassive claims lane (artifacts cached, sha256 verified on every
 run); the matrix read 3/3 PASS on the A/B machine and the live host
 BTF (5.10) rides as instrument evidence only — below the supported
 floor, never counted. Files of truth:
-`scripts/audit/zactrix-kernel-matrix.sh`,
+`scripts/audit/oqs-zadc-kernel-matrix.sh`,
 `scripts/audit/harness/src/btfmatrix.rs`; the measured matrix is
 recorded in `docs/KERNEL_COMPATIBILITY.md` and
 `docs/CO_RE_PORTABILITY.md`. night-runner-1 completes the same law on
@@ -737,7 +737,7 @@ coefficient, a clamp, a table — moves named rows and demands the
 documented-cause re-baseline law, from any hand, including a
 post-acquisition engineer's. The gate never stamps the baseline
 itself; stamping stays the rates-parity lane's logged-run contract.
-File of truth: `scripts/audit/zactrix-golden.sh`; the corpus:
+File of truth: `scripts/audit/oqs-zadc-golden.sh`; the corpus:
 `scripts/audit/rates-parity-baseline.txt` — ONE corpus since
 night-frontier-Z5 (entry 47): the machine-independent bytes retired
 the per-arch split, and the byte gate is strict on every lane.
@@ -775,7 +775,7 @@ nothing is skipped. The lane runs in the e2e micro-VM lanes (root, a
 real kernel), the harness binary riding the payload artifact. Files
 of truth:
 `scripts/audit/harness/src/progrun.rs` (the mode),
-`scripts/audit/zactrix-prog-run.sh` (the host wrapper), the guest
+`scripts/audit/oqs-zadc-prog-run.sh` (the host wrapper), the guest
 wiring in `scripts/ci/supermassive-init.sh`; night-frontier-Z5
 extracted the lane head into `prepare_tap`, which entry 48's corpus
 mode shares.
@@ -921,7 +921,7 @@ corpus, the parity lane, and the golden gate all upgraded with it:
 ONE baseline serves every architecture, the arm64 runner proves
 itself against the x86-committed bytes, and the byte gate is strict
 everywhere (entries 40 and 41 name the upgraded lanes; the audit
-record's closure section lives in docs/ZACTRIX_AUDIT.md). Files of
+record's closure section lives in docs/OQS_ZADC_AUDIT.md). Files of
 truth: `src/engine/detmath/mod.rs` and `tables.rs`, the generator,
 `test/engine/detmath_tests.rs` + `detmath_vectors.rs`, and the
 updated call sites in `src/profiles/mechanical/{init,render}.rs`;
@@ -961,7 +961,7 @@ reaps them); it runs beside PROOF 7 in the e2e micro-VM guest and
 honestly skips elsewhere. Files of truth:
 `scripts/audit/harness/src/tapgolden.rs` (the mode),
 `scripts/audit/harness/src/ringdrain.rs` (the shared drain),
-`scripts/audit/zactrix-tap-golden.sh` (the host wrapper), and the
+`scripts/audit/oqs-zadc-tap-golden.sh` (the host wrapper), and the
 guest wiring in `scripts/ci/supermassive-init.sh`.
 
 **49. The proven control plane — the measured integer laws become
@@ -1083,7 +1083,7 @@ deepening would synthesize the release as that second excitation
 from the SAME stage machine — not a second sample, not a new
 feature, and the kernel contract does not move one byte. The verdict
 is LEARN, deliberately, with every reason named: the lane touches
-the frozen Zactrix engine (entry 31), it forces a re-baseline of
+the frozen oQs-ZADC engine (entry 31), it forces a re-baseline of
 every preset through the documented-cause law, and the final judge
 is the owner's ears — CI has no ears, and no CI-verifiable metric
 can speak for the perceptual depth the lane exists to add. The
@@ -1340,7 +1340,7 @@ proofs package's `#[path]` include — its unit tests run on the
 standing proofs lane beside the property instruments. Both legs run
 in the e2e micro-VM guest beside PROOF 7 and PROOF 9
 (`scripts/ci/supermassive-init.sh`); the host wrapper is
-`scripts/audit/zactrix-latency.sh`. Files of truth:
+`scripts/audit/oqs-zadc-latency.sh`. Files of truth:
 `scripts/audit/harness/src/latency.rs` (the shared law),
 `latency_userland.rs`, `latency_kernel.rs`, `ringdrain.rs`
 (`RingWaiter`, the timebase), `scripts/audit/latency-ledger-userland.txt`
@@ -1398,7 +1398,7 @@ the wrap accumulator, the power and marginal laws, the tier law;
 std-only, riding the proofs package's `#[path]` include, its unit
 tests on the standing lane), `energy_userland.rs` (the parked and
 storm windows), `energy_kernel.rs` (the TEST_RUN storm leg),
-`scripts/audit/zactrix-energy.sh` (the host wrapper), and the
+`scripts/audit/oqs-zadc-energy.sh` (the host wrapper), and the
 guest wiring in `scripts/ci/supermassive-init.sh` (PROOF 11). No
 CLI surface moved, no product source changed, the freeze untouched
 — the measurement is the deliverable.
@@ -1505,7 +1505,7 @@ includes, their unit tests running on the standing proofs lane). The
 family map, so an auditor can walk it in one pass:
 
 - `test/profiles/` (mechanical, profiles, registry,
-  curve_anchor) — the Zactrix
+  curve_anchor) — the oQs-ZADC
   stages, the TPT chain, the housing window, the rate-normalized
   decay law, micro-randomization, the decoupled noise streams, the
   pan table, interval attenuation, velocity scaling, the registry
@@ -1556,14 +1556,14 @@ two disagree, the test is the evidence, the doc gets the PR.
 The honest rule of the family: source code is the single source of
 truth, and every entry above names its file. The fast paths:
 `cargo test` runs the in-tree unit test tree that pins the bounds,
-laws, and round-trips named above; `scripts/audit/zactrix-audit.sh`
-and `zactrix-verify.sh` re-run the physical metrics on the real
+laws, and round-trips named above; `scripts/audit/oqs-zadc-audit.sh`
+and `oqs-zadc-verify.sh` re-run the physical metrics on the real
 render path; the saturation-boundary rows of entry 43 re-run with
 `cargo run --release --manifest-path scripts/audit/harness/Cargo.toml
 -- --fold-proof`; the certified lane's vectors and certificates verify
 with `cargo test detmath` and regenerate through
 `scripts/engine/generate-detmath.py`; the tap-behavior corpus runs
-`scripts/audit/zactrix-tap-golden.sh` (root, beside PROOF 7 in the
+`scripts/audit/oqs-zadc-tap-golden.sh` (root, beside PROOF 7 in the
 e2e guest); the proven control plane verifies with `cargo kani`
 (entry 49's harnesses, the verifier lane); the C-state
 witness rides the silent window of the parked-player battery
@@ -1589,12 +1589,12 @@ the tier law, the domain-discovery law) and entry 60's
 verifier-fingerprint laws (the `vfp_laws` include: the two
 published summary shapes, the 5.15 floor classification, the
 filled-length law), while the two ledger legs themselves verify
-with `scripts/audit/zactrix-latency.sh`: the userland leg everywhere
+with `scripts/audit/oqs-zadc-latency.sh`: the userland leg everywhere
 (the stub tier is honest when no device exists), the kernel leg on
 the e2e micro-VM guest beside PROOF 7 and PROOF 9, the committed
 stub-tier run riding `scripts/audit/latency-ledger-userland.txt`;
 the ENERGY axis of entry 59 verifies with
-`scripts/audit/zactrix-energy.sh` — the userland legs everywhere
+`scripts/audit/oqs-zadc-energy.sh` — the userland legs everywhere
 (the tier on every row, the CPU-time rows real on any host), the
 kernel leg and the verifier fingerprint of entry 60 on the e2e
 micro-VM guest (PROOF 11 and PROOF 12, the per-kernel rows landing

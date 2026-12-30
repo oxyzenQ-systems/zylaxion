@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-//! Zactrix Engine — polyphonic voice pool and DSP orchestration.
+//! oQs-ZADC (Zenlysium Adaptive Dynamic Curiosity) Engine — polyphonic voice pool and DSP orchestration.
 //!
 //! This module manages the lifecycle of sounding voices, handles polyphony
 //! with oldest-first voice stealing, and mixes active voices into a stereo

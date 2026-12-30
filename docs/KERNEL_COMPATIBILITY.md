@@ -91,8 +91,9 @@ mount root, so every unprivileged verb's `bpf_obj_get` fails
 `EACCES` before the kernel ever looks at the pins.
 
 **Symptom.** The failure chain that surfaced it (live session,
-v80.0.0-beta.1): `attach` reported "pins owned by 'zactrix' —
-unprivileged surfaces can open them", `doctor` reported "All checks
+v80.0.0-beta.1): `attach` reported "pins owned by '<user>' —
+unprivileged surfaces can open them" (the beta's message, naming
+the session's invoking user), `doctor` reported "All checks
 passed — zylaxion is ready to run", and then `zylaxion on` refused
 with "the tap is not attached (cannot open …/control): BPF_OBJ_GET
 failed — tip: sudo zylaxion attach". All three verdicts were wrong
@@ -126,8 +127,8 @@ that mount bpffs traversable. The bit resets on the next remount;
 without re-running attach first:
 `echo 'z /sys/fs/bpf 0701 root root - -' | sudo tee /etc/tmpfiles.d/zylaxion-bpffs.conf`.
 
-**Provenance.** The live Debian 13 session quoted above (zactrix
-host, kernel 6.12.95+deb13-amd64, v80.0.0-beta.1 binary, build
+**Provenance.** The live Debian 13 session quoted above (kernel
+6.12.95+deb13-amd64, v80.0.0-beta.1 binary, build
 97026cf): the manual `sudo chmod o+x /sys/fs/bpf` flipped the very
 next `zylaxion on` to a working player (pid 2730), the preset swaps
 ran live, and `sudo zylaxion detach` cleanly reaped the player
@@ -139,7 +140,7 @@ entry and the attach-side fix.
 The floor claim above stopped being a claim: the tap's kernel
 contract is verified on every push against real BTF snapshots of the
 three LTS lines, extracted from sha256-pinned distro kernel images
-(`scripts/audit/zactrix-kernel-matrix.sh`, the pin table inside is
+(`scripts/audit/oqs-zadc-kernel-matrix.sh`, the pin table inside is
 the only legal way the artifacts change). Measured on the A/B
 machine, 3/3 PASS — each row is the loader's own aya-obj path (object
 parse, the measured CO-RE posture, the clean relocation chain, and
@@ -220,7 +221,7 @@ host (the only host carrying superseded Arch packages), the
 replacement's embedded `.BTF` was verified live before the pin
 landed, and the pin tables in
 `.github/workflows/supermassive-e2e.yml` and
-`scripts/audit/zactrix-kernel-matrix.sh` carry the sha256s.
+`scripts/audit/oqs-zadc-kernel-matrix.sh` carry the sha256s.
 
 <!-- ZYLAXION-DISCLAIMER -->
 <!--

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-stability.sh — the numerical stability gate of the Range
+# oqs-zadc-stability.sh — the numerical stability gate of the Range
 # Question pass (night-private-research-2xblade-2, Path A step 2),
 # extended by the LTS certification (night-private-research-2xblade-3)
 # with the PROOF 4 volume axes. Renders each ring-promise preset with
@@ -21,7 +21,7 @@
 # (gitignored).
 #
 # Usage:
-#   scripts/audit/zactrix-stability.sh
+#   scripts/audit/oqs-zadc-stability.sh
 #
 # The harness is the same standalone crate the audit uses; the main
 # package gains no dependency.

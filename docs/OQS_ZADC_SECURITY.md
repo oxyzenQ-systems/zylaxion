@@ -579,7 +579,7 @@ The one INCONCLUSIVE dimension this ledger carried (Dimension 3 — the
 pinned-file permission modes, unmeasurable without a real bpffs host)
 and the one inconclusive row inside Dimension 2 (the loaded-program
 identity, root + bpftool required) now have their measuring stick:
-`scripts/audit/zactrix-host.sh`.
+`scripts/audit/oqs-zadc-host.sh`.
 
 The script is read-only by default (it measures whatever posture the
 host is already in) and carries a `--full` lane for the mutating

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-prog-run.sh — night-frontier-Z1 A1, PROOF 7: the tap's
+# oqs-zadc-prog-run.sh — night-frontier-Z1 A1, PROOF 7: the tap's
 # in-kernel cost, measured by the kernel itself. The HOST-side wrapper.
 #
 # The lane's engine lives in the audit harness (`--prog-run`): the
@@ -22,7 +22,7 @@
 # convenience with the same preconditions.
 #
 # Usage (root):
-#   scripts/audit/zactrix-prog-run.sh
+#   scripts/audit/oqs-zadc-prog-run.sh
 #
 # Environment:
 #   TAP_OBJECT      the production tap object

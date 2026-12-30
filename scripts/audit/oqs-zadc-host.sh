@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux keyboard-sound tool; no other OS is supported.
 #
-# zactrix-host.sh — the host-truth audit (night-dinner-18).
+# oqs-zadc-host.sh — the host-truth audit (night-dinner-18).
 #
-# The security ledger (docs/ZACTRIX_SECURITY.md) closed the sandbox
+# The security ledger (docs/OQS_ZADC_SECURITY.md) closed the sandbox
 # pass with one INCONCLUSIVE dimension and one inconclusive row:
 #
 #   Dimension 3 (privilege boundaries): the pinned-file permission
@@ -23,8 +23,8 @@
 # the full detach/re-attach lifecycle with state restoration.
 #
 # Usage:
-#   scripts/audit/zactrix-host.sh            # read-only rows; changes nothing
-#   scripts/audit/zactrix-host.sh --full     # + the mutating lifecycle row:
+#   scripts/audit/oqs-zadc-host.sh            # read-only rows; changes nothing
+#   scripts/audit/oqs-zadc-host.sh --full     # + the mutating lifecycle row:
 #                                            #   off -> detach -> attach -> on ->
 #                                            #   10 s soak -> off, then the recorded
 #                                            #   preset/volume/player state restored.
@@ -191,7 +191,7 @@ fi
 COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo not-a-checkout)"
 
 hr
-line "zactrix-host — the host-truth audit (night-dinner-18)"
+line "oqs-zadc-host — the host-truth audit (night-dinner-18)"
 hr
 line "R0 environment stamp:"
 line "      kernel:          ${KERNEL_REL}"
@@ -243,7 +243,7 @@ if as_root test -d "$PIN_DIR" 2>/dev/null; then
         verdict PASS "R1 pin census" \
             "all 6 pins present under $PIN_DIR (${PIN_COUNT} entries total)"
         verdict PASS "R1 pin permission matrix" \
-            "measured on the real bpffs host (the output above IS the ledger evidence — paste it into docs/ZACTRIX_SECURITY.md Dimension 3)"
+            "measured on the real bpffs host (the output above IS the ledger evidence — paste it into docs/OQS_ZADC_SECURITY.md Dimension 3)"
         # The ledger claim, verified mechanically: the pins stay 0600
         # owner-only, chowned to the invoking user at attach time.
         CLAIM_BREACH=""
@@ -915,7 +915,7 @@ if [[ $FULL_MODE -eq 1 ]]; then
 fi
 
 # ------------------------------------------------------------------
-# The ledger summary: the lines a paste into docs/ZACTRIX_SECURITY.md
+# The ledger summary: the lines a paste into docs/OQS_ZADC_SECURITY.md
 # (or the night-dinner-13 evidence note) needs.
 # ------------------------------------------------------------------
 hr

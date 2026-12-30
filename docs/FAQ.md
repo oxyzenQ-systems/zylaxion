@@ -152,42 +152,18 @@ commit — recovered even from a crates.io install via
 
 ### `ps aux` shows a `zylaxion _play` process — isn't that a daemon?
 
-No. A daemon is a resident background service: spawned at boot,
-detached from a terminal, always polling for config or input. The
-`_play` process is the **ephemeral player** — the exact opposite:
+No. What you see is the **ephemeral player** (`_play`), not a
+resident service: it is born on `zylaxion on`, dead on `zylaxion off`
+(or SIGTERM/SIGINT), holds no state of its own — every byte lives in
+the kernel's pinned BPF maps — and parks between keystrokes with no
+timer at all (zero timer wakeups while silent; producing sound is the
+only real work). Skip `zylaxion on` and no userspace process exists.
 
-- Born on `zylaxion on`, dead on `zylaxion off` (or on SIGTERM /
-  SIGINT, or when the control map clears the enabled flag). Nothing
-  remains in userspace, and the player's own exit path clears the
-  enabled gate — `status` cannot read "sound on" for a player that
-  exited. (`kill -9` is the one exit no code survives: the process is
-  reaped by the session manager — it was reparented at spawn, no
-  zombie — and the map keeps the stale registration until the next
-  `on`/`off`, shown honestly as "stale pid" by `status`.)
-- No PID file, no IPC socket, no supervision, no state of its own:
-  every byte of state lives in the kernel's pinned BPF maps.
-- It is the mouth, not the brain: it blocks until the kernel tap
-  rings the event buffer, renders the DSP math, and sleeps again.
-  The bridge thread blocks in `poll(2)` with no timeout (its one exit
-  lane is the wind-down pipe) and the render loop parks while silent —
-  a blocking select over the event channel and the stop lane with NO
-  timer at all (the 1 ms pacing arms only while voices render) — no
-  busy-wait anywhere, no timer wakeups between keystrokes.
-- The measured idle cost is ZERO timer wakeups: the /proc witness
-  counts zero voluntary context switches on the parked loop over a
-  silent window, and the getrusage CPU figure reads 0.004% of one
-  core on the audit machine — reproducible with
-  `cargo run --release --example idle_cpu_sanity`.
-- The cost honesty, both regimes: silence is the zero-wakeup park
-  above; producing sound is real work — about 1.1% of total CPU
-  (~2.15% of one core) at a continuous 5 keystrokes/second (measured,
-  docs/ZACTRIX_LTS.md PROOF 6 STATE B), reproducible with the same
-  example's phase 2. The render loop wakes ~700-1000 times per second
-  while voices decay — that is the 64-frame chunk throughput floor,
-  not a poll.
-
-Skip `zylaxion on` and no userspace process exists at all: the kernel
-probe stays passive and resident, consuming zero userspace CPU.
+The full ledger — the exit paths, the evented wake lanes, the
+measured idle and speaking cost and how to reproduce both — is
+stated once in the README's
+["But I see a `zylaxion _play` process in `ps`!" (honest)](../README.md#but-i-see-a-zylaxion-_play-process-in-ps-honest)
+section.
 
 ### Why eBPF for keyboard sound? eBPF is for servers, networks, security.
 

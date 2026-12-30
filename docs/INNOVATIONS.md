@@ -657,9 +657,9 @@ self-verification circle, a post-build patch refused by name with both
 digests, the zejtron night-frontier-Z5 shape; and the commit-signature
 row since night-netrunner-Z1, entry 55 below) and exits 1 on any
 non-authentic class (night-independent-9, the zejtron family
-any-failed-depth law: rows read pass / unavailable / refused, the
-TAMPERED verdict names the first refusing depth, and usage errors
-keep exit 2). Files of truth: `src/info/signature.rs`,
+any-failed-depth law; the row vocabulary and the exit codes are
+defined once in the [glossary](GLOSSARY.md)). Files of truth:
+`src/info/signature.rs`,
 `src/commands/sig.rs`, and
 `scripts/release/generate-provenance-words.py`; the stamping lives in
 `build/tapstamp.rs`; pinned by
@@ -685,10 +685,10 @@ each extracted from a sha256-pinned distro kernel image (the pin
 table is the only legal way the artifacts change), decompressed to
 the vmlinux ELF with the kernel's own extract-vmlinux shape, carved
 to the raw `.BTF` section with objcopy, and verified through the
-loader's own aya-obj path: object parse, the measured CO-RE posture
-(`has_btf_relocations() == false` on the shipped object), the
-relocation chain clean, and `input_event` resolving to a BTF `Func`
-id — the exact lookup `FEntry::load` performs at attach. Map-fd
+loader's own aya-obj path (object parse, the measured CO-RE posture,
+the clean relocation chain, and the fentry target lookup — the probe
+is specified once in
+[CO_RE_PORTABILITY.md](CO_RE_PORTABILITY.md)). Map-fd
 relocation stays a live-kernel fact (the snapshot cannot mint fds);
 the harness records the map inventory and the attach chain owns that
 verdict. The driver (`scripts/audit/zactrix-kernel-matrix.sh`) and
@@ -1193,9 +1193,11 @@ everything except a verified match against the pin, so an unsigned
 HEAD honestly reads 5/6 UNSIGNED — a missing provenance link, not a
 modification, exit 1 (night-dragon-fly-1, the zelynic
 night-dragon-fly-4 shape) — and a release cut from a signed
-commit reads AUTHENTIC 6/6. (2) The anchor gate — attach re-hashes
-the embedded object against the build-time stamp BEFORE anything
-else it does (the artifact's own integrity is a precondition for
+commit reads AUTHENTIC 6/6. (2) The anchor gate — attach verifies the
+embedded object against the build-time stamp before anything else
+it does (the loader's refusal shape is specified once in
+[VERIFY_RELEASE.md](VERIFY_RELEASE.md); the artifact's own integrity
+is a precondition for
 every probe and syscall that follows), refusing the load as
 `AttachError::ObjectUnsealed` (marker code 10, appended past 9 so
 old markers keep reading the same failure); the verification core is
@@ -1203,16 +1205,14 @@ the SAME function the D4 row renders
 (`ebpf::attest::object_anchor_verdict`, one implementation, zero
 drift between the surface that reports and the gate that loads).
 (3) The transparency log — every successful attach appends one
-record to `/var/lib/zylaxion/attestation.log` (the loaded object's
-digest, the commit, the commit-signature state, the chain step, the
-runtime timestamp), each record's blake3 folding the previous
-record's digest, certificate-transparency style; `sig`'s
-`attest-log` field line replays the chain and names the first break
-by line number (an edited field, a spliced record, a torn tail), and
-the honest limits are stated in the module docs: a local audit
-trail, not a public witness network — wholesale replacement from the
-genesis is invisible to the chain, in-band edits are not, and a
-failed append never blocks a legitimate attach. Pinned by
+record to the local hash-chained attestation log,
+certificate-transparency style, and `sig`'s `attest-log` field line
+replays the chain and names the first break by line number. The
+record shape and the honest limits (a local audit trail, not a
+public witness network; wholesale replacement from the genesis is
+invisible to the chain, in-band edits are not; a failed append never
+blocks a legitimate attach) are stated once in
+[VERIFY_RELEASE.md](VERIFY_RELEASE.md). Pinned by
 `test/ebpf/attest_tests.rs`, `test/ebpf/attest_log_tests.rs`, and
 the widened Kani band proofs (`src/engine/kani_laws.rs`); the
 tamper-sig probe's control arm now derives its expectation from the
@@ -1495,7 +1495,7 @@ in `test/commands/stats_tests.rs` and `test/info/clock_tests.rs`.
 
 ## The test tree that pins the ledger
 
-The ledger is not honored by prose alone: 41 test files carrying 345
+The ledger is not honored by prose alone: 43 test files carrying 356
 test functions pin the entries above, wired into the crate through
 `#[path]` modules (the sampled tier rides its own detached package
 beside this tree, per entry 56, and the Z8/Z9 shared law files —

@@ -135,12 +135,11 @@ drifts between docs is a bug.
 - **attestation transparency log** — the append-only, hash-chained
   record of what the loader actually put in the kernel
   (night-netrunner-Z1): every successful attach appends one line to
-  `/var/lib/zylaxion/attestation.log` (the loaded object's digest,
-  the commit, the commit-signature state, the chain step, the
-  timestamp), each record's blake3 folding the previous record's
-  digest. `sig`'s `attest-log` field line replays the chain and
-  names the first break by line number; a local audit trail, not a
-  public witness network (the module docs state the limits plainly).
+  `/var/lib/zylaxion/attestation.log`, a hash chain `sig`'s
+  `attest-log` field line replays to name the first break. The record
+  shape and the limits (a local audit trail, not a public witness
+  network) are stated once in
+  [VERIFY_RELEASE.md](VERIFY_RELEASE.md).
 - **word verdicts** — the doctor's PASS:/FAIL: lines through the
   green/red lanes. No glyph decorations anywhere in the tree.
 - **color gate** — color renders only on a TTY with `NO_COLOR`

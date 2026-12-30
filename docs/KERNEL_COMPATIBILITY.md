@@ -141,11 +141,10 @@ contract is verified on every push against real BTF snapshots of the
 three LTS lines, extracted from sha256-pinned distro kernel images
 (`scripts/audit/zactrix-kernel-matrix.sh`, the pin table inside is
 the only legal way the artifacts change). Measured on the A/B
-machine, 3/3 PASS — each row is the loader's own aya-obj path: object
-parse, the CO-RE posture measured (the shipped object carries no
-`.BTF.ext`), the relocation chain clean, and the fentry target
-`input_event` resolving to a BTF `Func` id (the exact lookup
-`FEntry::load` performs at attach):
+machine, 3/3 PASS — each row is the loader's own aya-obj path (object
+parse, the measured CO-RE posture, the clean relocation chain, and
+the fentry target lookup; the probe is specified once in
+[CO_RE_PORTABILITY.md](CO_RE_PORTABILITY.md)):
 
 | kernel line | snapshot (sha256-pinned artifact) | verdict |
 |---|---|---|

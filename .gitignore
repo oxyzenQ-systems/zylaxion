@@ -100,7 +100,24 @@ __pycache__/
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/
+.hypothesis/
+.tox/
+.nox/
 *.egg-info/
 .venv/
 venv/
 BRAND_ORIGIN.md.ots.bak
+
+# Other toolchains' caches and build trees. None has a seat in the
+# project today; the wall goes up before the first file, not after it.
+# The tracked-names gate (scripts/gates/check-tracked-names.sh)
+# carries the same classes as its second wall.
+node_modules/
+.cache/
+.eslintcache
+*.tsbuildinfo
+.direnv/
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+compile_commands.json

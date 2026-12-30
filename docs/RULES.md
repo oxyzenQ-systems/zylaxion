@@ -375,8 +375,12 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
 
 ## Git & Repo Hygiene
 
-- `.gitignore`: Keep lean. Ignore `worklog.md`, `codex/`, `agent/`, `agent-ctx/`,
-  and other AI tool directories.
+- `.gitignore` is the one home of the ignore wall: secrets, build
+  products, bytecode, every tool cache, editor and OS residue. No
+  other document re-lists its patterns. A new class of junk joins
+  that file and the tracked-names gate
+  (`scripts/gates/check-tracked-names.sh`, the wall behind the wall)
+  in the same commit.
 - No tracked AI artifacts.
 
 ## Preset System (zylaxion-specific, night-improve-22 the no-config law)

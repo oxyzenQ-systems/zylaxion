@@ -18,7 +18,11 @@
 #            object, ebpf-prebuilt/*.o, is the exception), *.profraw,
 #            *.gcda, *.gcno, core, core.N, *.tmp, *.bak, *.orig,
 #            *.rej, *.swp, *.swo, *~, .DS_Store, Thumbs.db, .idea/,
-#            .vscode/
+#            .vscode/, and the cache and build trees of other
+#            toolchains: .mypy_cache/, .pytest_cache/, .ruff_cache/,
+#            .hypothesis/, .tox/, .nox/, node_modules/, .cache/,
+#            .direnv/, .eslintcache, *.tsbuildinfo, CMakeCache.txt,
+#            CMakeFiles/, cmake-build-*/, compile_commands.json
 # The two lists mirror .gitignore by design; a pattern added there
 # joins here in the same change.
 #
@@ -44,6 +48,11 @@ JUNK = [re.compile(p) for p in (
     r"\.(tmp|bak|orig|rej|swp|swo)$", r"~$",
     r"(^|/)\.DS_Store$", r"(^|/)Thumbs\.db$",
     r"(^|/)\.idea/", r"(^|/)\.vscode/",
+    r"(^|/)(\.mypy_cache|\.pytest_cache|\.ruff_cache|\.hypothesis"
+    r"|\.tox|\.nox|node_modules|\.cache|\.direnv)/",
+    r"\.(eslintcache|tsbuildinfo)$", r"(^|/)CMakeFiles/",
+    r"(^|/)CMakeCache\.txt$", r"(^|/)cmake-build-[^/]*/",
+    r"(^|/)compile_commands\.json$",
 )]
 
 

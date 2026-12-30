@@ -66,6 +66,11 @@ pub enum AudioError {
     PlayStreamError(String),
     /// The device's sample format is not supported (only f32 and i16).
     UnsupportedSampleFormat(cpal::SampleFormat),
+    /// The device's default configuration reports zero channels. The
+    /// stream callback splits its buffer by the channel count, so a
+    /// zero would panic inside cpal's C callback (an abort, not an
+    /// error) — refused here, before the stream is built.
+    ZeroChannels,
 }
 
 impl fmt::Display for AudioError {
@@ -79,6 +84,9 @@ impl fmt::Display for AudioError {
             Self::PlayStreamError(e) => write!(f, "failed to start audio stream: {e}"),
             Self::UnsupportedSampleFormat(fmt) => {
                 write!(f, "unsupported sample format: {fmt:?}")
+            }
+            Self::ZeroChannels => {
+                write!(f, "the audio device reports zero channels")
             }
         }
     }
@@ -264,6 +272,12 @@ impl CpalSink {
         // default_config via .into() below.
         let channels = default_config.channels() as usize;
         let sample_format = default_config.sample_format();
+        // night-oQs-1: a zero here is an abort inside the C callback
+        // (chunks_exact_mut(0) panics, and a panic cannot unwind
+        // through extern "C"); refuse it as the device error it is.
+        if channels == 0 {
+            return Err(AudioError::ZeroChannels);
+        }
 
         // v10.2.0 (dragonzen audit B15): warn if the device reports
         // more than 2 channels. zylaxion is stereo-only — the cpal

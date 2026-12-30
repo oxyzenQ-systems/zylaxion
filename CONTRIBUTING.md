@@ -110,9 +110,22 @@ push:
 - A tool vendor's attribution line never rides a commit: no
   `Co-Authored-By:` from a third-party AI vendor (its agent name or
   its domain). The Owner's own `oQs-` agent family and human
-  co-authors are fine. The `commit-msg` hook enforces it
-  (`scripts/gates/check-commit-trailers.sh`, also a gate-keepers
-  seat on `HEAD`), so `--no-verify` is not a way around it.
+  co-authors are fine.
+- Wire the commit gates right after cloning — git never ships hooks
+  with a clone, so until this one line runs, a fresh clone commits
+  through no gate at all:
+
+  ```sh
+  git config --local core.hooksPath .githooks
+  bash scripts/gates/check-commit-trailers.sh --self-test
+  ```
+
+  The `commit-msg` hook then rejects a vendor trailer on every
+  commit (`scripts/gates/check-commit-trailers.sh`; `--no-verify` is
+  git's own contract and is not a way around it), and the
+  gate-keepers lane re-scans every commit a push carries in CI, so a
+  line that slipped through on an unwired clone still fails the
+  push.
 - Never amend or force-push `main`; the history is the audit trail.
 
 ## Reporting

@@ -132,7 +132,7 @@ sections. The sections and their home gates:
 | 16 | Prebuilt eBPF parity (the freshness contract's push-time arm) | `scripts/gates/check-prebuilt-parity.sh` |
 | 17 | Dependency bans (the serde family law, reachability-guarded carve-outs) | `scripts/gates/check-dep-bans.sh` |
 | 18 | README price echo (COMMERCIAL_LICENSE.md is the one home for every price figure) | `scripts/gates/check-readme-prices.sh` |
-| 19 | Commit trailer gate (no vendor attribution trailer; fixture matrix, then HEAD) | `scripts/gates/check-commit-trailers.sh` |
+| 19 | Commit trailer gate (no vendor attribution trailer; fixture matrix, then every commit of the push range) | `scripts/gates/check-commit-trailers.sh` |
 | 20 | Tracked names (no secret or junk name tracked, whatever put it there) | `scripts/gates/check-tracked-names.sh` |
 | 21 | Markdown lint (markdownlint-cli2, repo `.markdownlint.json`; frozen records excluded; skips without the tool) | `markdownlint-cli2` |
 | 22 | Python lint + format (ruff check E4/E7/E9/F/I under `.ruff.toml`, then `ruff format --check`; skips without the tool) | `ruff` |

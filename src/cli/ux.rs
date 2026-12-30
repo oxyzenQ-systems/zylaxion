@@ -215,9 +215,16 @@ pub fn exit_clap_error(e: clap::Error) -> ! {
     let mut e = e;
     let mut cmd = super::Cli::command();
     cmd.build();
-    if e.kind() == clap::error::ErrorKind::DisplayVersion {
-        let rendered = e.format(&mut cmd).render();
-        crate::output::print_stderr_render(&rendered);
+    // The version door (the zyntralium shape): clap's own flag is
+    // disabled and -V is a global field, so a parse that still fails
+    // while argv carries the flag verbatim — an unknown subcommand
+    // beside it, say — answers with the report on stdout, exit 0,
+    // never with an error about the flag itself.
+    if std::env::args()
+        .skip(1)
+        .any(|a| a == "-V" || a == "--version")
+    {
+        super::print_version_report();
         std::process::exit(0);
     }
     enrich_unknown_arg_suggestion(&mut e, &mut cmd, &env_argv());

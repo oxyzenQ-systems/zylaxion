@@ -7,6 +7,7 @@
 // The module position is unchanged, so super::* still resolves.
 
 use super::*;
+use clap::CommandFactory;
 
 /// Test-local minimal strip for the only escape shapes this crate
 /// emits: ESC ... m spans. The header pin rides the de-spanned text so
@@ -223,16 +224,26 @@ fn build_time_stamp_shape_is_iso8601_yyyy_mm_dd_hh_mm_z() {
     assert_eq!(time.matches(':').count(), 1, "HH:MM shape: {time}");
 }
 
-/// The clap surface and the intercepted surface share ONE body —
-/// both carry the Build facts, so the two paths can never disagree
-/// about provenance.
+/// One report surface, one body: `-V` is a custom global field (clap's
+/// own flag is disabled), and the report it prints embeds every
+/// shared body line — the Build facts can never disagree with the
+/// payload the depth matrix reads.
 #[test]
-fn long_version_embeds_the_shared_body() {
-    let body = version_body();
-    for line in body.lines() {
+fn version_report_embeds_the_shared_body() {
+    let (_header, report) = version_report_payload();
+    for line in version_body().lines() {
         assert!(
-            long_version().contains(line),
-            "clap surface must embed the shared body line: {line}"
+            report.contains(line),
+            "the -V report must embed the shared body line: {line}"
         );
     }
+    let cmd = Cli::command();
+    let field = cmd
+        .get_arguments()
+        .find(|a| a.get_id() == "version")
+        .expect("the version field exists");
+    assert!(
+        field.is_global_set(),
+        "-V is a global field: it parses in any position"
+    );
 }

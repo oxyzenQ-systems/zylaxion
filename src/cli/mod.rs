@@ -31,7 +31,6 @@
 //! the case-insensitive typo rescue behind clap's own engine.
 
 use clap::{Parser, Subcommand};
-use std::sync::OnceLock;
 
 pub mod styles;
 pub mod suggestion;
@@ -115,29 +114,6 @@ fn version_body() -> String {
     )
 }
 
-/// The full multi-line version string clap renders for its own version
-/// path (e.g. a `--verbose -V` fallthrough): the brand header plus the
-/// shared body. Plain text — clap paints it through its own engine.
-///
-/// Built lazily at first access because clap's `version` attribute wants
-/// a `&'static str` (clap's `Str` type optimizes for static strings and
-/// does not take an owned `String` here), while the body needs runtime
-/// `format!`.
-static LONG_VERSION_CELL: OnceLock<String> = OnceLock::new();
-
-fn long_version() -> &'static str {
-    LONG_VERSION_CELL
-        .get_or_init(|| {
-            format!(
-                "zylaxion: v{}\n{}\n{}",
-                crate::info::build::VERSION,
-                ABOUT,
-                version_body()
-            )
-        })
-        .as_str()
-}
-
 /// Print the full version report for `-V` / `--version`.
 ///
 /// zelynic masterclass layout: brand header (name + version, then the
@@ -196,9 +172,9 @@ mod tests;
 #[derive(Parser)]
 #[command(
     name = "zylaxion",
-    version = long_version(),
     about = ABOUT,
     long_about = None,
+    disable_version_flag = true,
     disable_help_flag = true,
     disable_help_subcommand = true,
     styles = crate::cli::styles::styles()
@@ -214,6 +190,13 @@ pub struct Cli {
     /// answers unknown-argument with a suggestion, exit 2.
     #[arg(short = 'h', long = "help", global = false)]
     pub help: bool,
+    /// Print the version report (build facts, signature, depth matrix)
+    ///
+    /// A custom global field, not clap's own flag (the zyntralium
+    /// shape): the report body is shared with `-V` in any position
+    /// and prints on stdout, exit 0, never clap's stderr rendering.
+    #[arg(short = 'V', long = "version", global = true)]
+    pub version: bool,
 
     /// Check the latest upstream GitHub release
     ///

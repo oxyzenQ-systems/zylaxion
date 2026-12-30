@@ -475,8 +475,9 @@ pub(crate) fn provenance_view() -> ProvenanceView {
     // byte-stable for the fingerprint-token parsers (the tests split
     // on the layers= field; grep scripts keep their handles).
     let depth_line = format!(
-        "Depth-matrix: fp={MANIFEST_FINGERPRINT:016x} status={status} anchor=b3:{} layers=d0:masked-words,d1:masked-words,d2:dual-fingerprint,d3:blake3-anchor (runtime depths; d4/d5 ride zylaxion sig)",
-        hex32(&runtime_anchor)
+        "Depth-matrix: fp={MANIFEST_FINGERPRINT:016x} status={status} anchor=b3:{} layers=d0:masked-words,d1:masked-words,d2:dual-fingerprint,d3:blake3-anchor (runtime depths; d4/d5 ride zylaxion sig) commit-sig={}",
+        hex32(&runtime_anchor),
+        crate::ebpf::attest::commit_signature_state(crate::info::build::vcs_commit_sig())
     );
 
     ProvenanceView {

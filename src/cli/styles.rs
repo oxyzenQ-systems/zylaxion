@@ -67,7 +67,7 @@ pub fn styles() -> Styles {
                 .effects(Effects::BOLD)
                 .fg_color(Some(Color::Rgb(BRAND_PURPLE))),
         )
-        .literal(Style::new().fg_color(Some(Color::Rgb(CALM_GREY))))
+        .literal(Style::new().effects(Effects::BOLD))
         .placeholder(Style::new())
         .error(
             Style::new()

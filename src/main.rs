@@ -115,13 +115,6 @@ fn main() {
     // plain dump. Any other position falls through to clap, whose own
     // version rendering carries the same report body (the two surfaces
     // share one body via cli::version_body, they cannot drift on facts).
-    if std::env::args()
-        .nth(1)
-        .is_some_and(|a| a == "-V" || a == "--version")
-    {
-        cli::print_version_report();
-        std::process::exit(0);
-    }
 
     // Fatal parse errors render through the UX bridge (night-improve-19,
     // the zelynic lineage): brand-styled render, the case-insensitive
@@ -136,6 +129,10 @@ fn main() {
     // order): the curated help first, then the network check. Both
     // are real parsed fields now — the former argv peeks (and the
     // dead clap fields behind them) are gone.
+    if cli.version {
+        cli::print_version_report();
+        std::process::exit(0);
+    }
     if cli.help {
         commands::help::print_reference();
         std::process::exit(0);

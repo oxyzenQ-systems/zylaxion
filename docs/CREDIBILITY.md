@@ -164,7 +164,7 @@ that never reports its own misses is the one that cannot be trusted.
   Sunday run fails red at the push, by design (never silently
   skipped). The safety ruleset (`deletion`, `non_fast_forward`)
   still binds every actor with no bypass, and the lane's own gates
-  (fmt, clippy, tests, the AXP1-ZnQ verdict) run on the exact tree
+  (fmt, clippy, tests, the oQs-BW1 verdict) run on the exact tree
   before the push. Lesson recorded: a gate moved onto a path the
   actor cannot legally walk is not a fix — the whole path must be
   exercised in CI, not just the code around it.

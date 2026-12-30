@@ -91,7 +91,7 @@ jobs:
             echo "apt: the fast path landed (the image's lists held)"
           else
             echo "apt: the fast path failed - repoint off the azure mirror, then the update lane"
-            MIRROR="$(python3 scripts/dev/axp1znq_resolve.py \
+            MIRROR="$(python3 scripts/dev/oqsbw1_resolve.py \
               --file repos-for-ci/apt-mirrors.txt \
               --probe-path dists/noble/InRelease \
               --first)"
@@ -243,7 +243,7 @@ jobs:
             echo "apt: the fast path landed (the image's lists held)"
           else
             echo "apt: the fast path failed - repoint off the azure mirror, then the update lane, three named attempts"
-            MIRROR="$(python3 scripts/dev/axp1znq_resolve.py \
+            MIRROR="$(python3 scripts/dev/oqsbw1_resolve.py \
               --file repos-for-ci/apt-mirrors.txt \
               --probe-path dists/noble/InRelease \
               --first)"

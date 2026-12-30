@@ -7,7 +7,7 @@ name: oQs Guard - Dependency Maintenance
 "on":
   workflow_dispatch:
     # night-supply-1 (the zejtron shape, ported): the scan-only dispatch
-    # runs the whole AXP1-ZnQ (Architect's eXecution Protocol 1)
+    # runs the whole oQs-BW1 (oxyzenQ-systems Bot Work 1)
     # verdict (the pre-pass, the post-pass and the hard exit) but skips
     # the ship lane — no update, no checks, no commit. The owner's red
     # button: any day of the week, the advisory state of every tracked
@@ -133,12 +133,12 @@ jobs:
           else
             echo "apt: fast path failed - repoint azure, drop third-party repos, retry the update lane"
             # The repoint target is not a hardcoded server anymore: the
-            # AXP1-ZnQ (Architect's eXecution Protocol 1) resolver walks
+            # oQs-BW1 (oxyzenQ-systems Bot Work 1) resolver walks
             # the repos-for-ci catalog and hands back the first address
             # that actually answers (line 1 down, the lane moves on -
             # line 5 answering is the one the lane uses). Exit 1 with no
             # live address - a dead default is never a fallback.
-            MIRROR="$(python3 scripts/dev/axp1znq_resolve.py \
+            MIRROR="$(python3 scripts/dev/oqsbw1_resolve.py \
               --file repos-for-ci/apt-mirrors.txt \
               --probe-path dists/noble/InRelease \
               --first)"
@@ -171,14 +171,14 @@ jobs:
       - name: Install Rust toolchain
         run: rustup default stable
 
-      # AXP1-ZnQ (Architect's eXecution Protocol 1; the night-solid-defense-1
+      # oQs-BW1 (oxyzenQ-systems Bot Work 1; the night-solid-defense-1
       # birth) runs the same scanner the
       # canonical lane (audit.yml) runs, over the same five-lock surface
       # (night-zen-1). The scanner version is pinned to the exact CLI
       # contract the sentinel parses (--format json; 0.23 replaced the
       # old bare --json) — a scanner bump is a deliberate move, never an
       # automatic ride, the same law the actionlint pin keeps.
-      - name: Install the AXP1-ZnQ scanner (cargo-audit)
+      - name: Install the oQs-BW1 scanner (cargo-audit)
         run: cargo install cargo-audit --locked --version 0.23.0
 
       # night-badas-1: the ebpf feature went default in night-improve-23,
@@ -205,7 +205,7 @@ jobs:
           ./scripts/dev/bootstrap-ebpf.sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      # AXP1-ZnQ (Architect's eXecution Protocol 1) pre-pass, the
+      # oQs-BW1 (oxyzenQ-systems Bot Work 1) pre-pass, the
       # scripts/dev/security-sweep.py pass: what the
       # as-committed lane carries BEFORE the refresh touches it. The
       # post-pass diffs against this snapshot to tell the owner's two
@@ -214,10 +214,10 @@ jobs:
       # (unfixable — CALL OWNER). The pre-pass never exits 1 on
       # findings — findings are data here; the final verdict step owns
       # the red. Identity (night-solid-defense-1): every banner,
-      # annotation, and summary signs as AXP1-ZnQ (Architect's
-      # eXecution Protocol 1), so the Sunday
+      # annotation, and summary signs as oQs-BW1 (oxyzenQ-systems
+      # Bot Work 1), so the Sunday
       # morning report names its watcher.
-      - name: AXP1-ZnQ pre-pass (scan the committed lane)
+      - name: oQs-BW1 pre-pass (scan the committed lane)
         run: python3 scripts/dev/security-sweep.py pre
 
       # night-zen-1: every tracked Cargo.lock rides the lane now, not
@@ -231,7 +231,7 @@ jobs:
         if: inputs.scan_only != true
         run: ./scripts/dev/update-deps.sh
 
-      # The AXP1-ZnQ (Architect's eXecution Protocol 1) post-pass
+      # The oQs-BW1 (oxyzenQ-systems Bot Work 1) post-pass
       # re-sweeps the swept tree, classifies it
       # against the snapshot and writes the job summary. An advisory an
       # in-range bump cleared is reported as an urgent auto-update (the
@@ -249,7 +249,7 @@ jobs:
       # commit lane on the verdict and ships nothing while red — the
       # deliberate divergence here, the owner's call: fixable bumps
       # land first, the red lands after.)
-      - name: AXP1-ZnQ post-pass (classify the swept lane)
+      - name: oQs-BW1 post-pass (classify the swept lane)
         run: python3 scripts/dev/security-sweep.py post
 
       - name: Check formatting
@@ -267,7 +267,7 @@ jobs:
         if: inputs.scan_only != true
         run: cargo test
 
-      # AXP1-ZnQ (Architect's eXecution Protocol 1), the address refresh
+      # oQs-BW1 (oxyzenQ-systems Bot Work 1), the address refresh
       # (night-learning-into-darkness-1): the whole repos-for-ci catalog
       # is re-probed after the dependency update — alive AND fresh (the
       # InRelease Date header is the freshness witness, the max-age law)
@@ -279,13 +279,13 @@ jobs:
       # commit message below), and it never blocks the ship lane: a
       # critical catalog state warns and names CALL THE OWNER, the red
       # stays the verdict step's.
-      - name: AXP1-ZnQ address refresh (repos-for-ci)
+      - name: oQs-BW1 address refresh (repos-for-ci)
         if: inputs.scan_only != true
         run: |
-          python3 scripts/dev/axp1znq_refresh.py \
+          python3 scripts/dev/oqsbw1_refresh.py \
             --root repos-for-ci \
             --probe-path dists/noble/InRelease \
-            --note-file "${ZYLAXION_SWEEP_DIR}/axp1-address-note.txt"
+            --note-file "${ZYLAXION_SWEEP_DIR}/oqsbw1-address-note.txt"
 
       # The verdict lands AFTER the commit: fixable bumps ride the
       # weekly commit even when unfixable findings keep the run red
@@ -353,8 +353,8 @@ jobs:
           if [ -f "${ZYLAXION_SWEEP_DIR}/commit-note.txt" ]; then
             notes="$(cat "${ZYLAXION_SWEEP_DIR}/commit-note.txt")"
           fi
-          if [ -f "${ZYLAXION_SWEEP_DIR}/axp1-address-note.txt" ]; then
-            addr="$(cat "${ZYLAXION_SWEEP_DIR}/axp1-address-note.txt")"
+          if [ -f "${ZYLAXION_SWEEP_DIR}/oqsbw1-address-note.txt" ]; then
+            addr="$(cat "${ZYLAXION_SWEEP_DIR}/oqsbw1-address-note.txt")"
             if [ -n "$notes" ]; then
               notes="${notes}"$'\n\n'"${addr}"
             else
@@ -412,7 +412,7 @@ jobs:
           repos-for-ci address catalog the refresher re-tested. The
           lane's diff wall proved the scope before this PR opened
           (lockfiles, ebpf-prebuilt/, repos-for-ci/ and nothing else);
-          fmt, clippy --all-features, tests and the AXP1-ZnQ verdict
+          fmt, clippy --all-features, tests and the oQs-BW1 verdict
           already ran on this exact tree in the lane, and the required
           check below re-proves it through the estate's own gate.
           Auto-merge is armed (rebase, the ruleset's merge-method
@@ -470,7 +470,7 @@ jobs:
       # The only exit-1 point of the sweep, `if: always()` so it fires
       # even when clippy or the tests failed above: a missing verdict
       # file (the sweep never ran to completion) is RED, never green.
-      - name: The AXP1-ZnQ verdict (call the owner)
+      - name: The oQs-BW1 verdict (call the owner)
         if: always()
         run: python3 scripts/dev/security-sweep.py verdict
 

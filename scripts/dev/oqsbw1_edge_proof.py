@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
-"""Local proof harness for the AXP1-ZnQ probe laws (night-learning-
+"""Local proof harness for the oQs-BW1 probe laws (night-learning-
 into-darkness-1). Serves a fake InRelease with a frozen 2020 Date
 header, then asserts the three verdict paths against real code:
 
@@ -10,7 +10,7 @@ header, then asserts the three verdict paths against real code:
      fail (never a dead default), exit 1;
   3. PASS: a fresh Date header passes and the resolver picks it.
 
-Run: python3 scripts/dev/axp1znq_edge_proof.py   (binds 127.0.0.1 only)
+Run: python3 scripts/dev/oqsbw1_edge_proof.py   (binds 127.0.0.1 only)
 """
 import http.server
 import subprocess
@@ -46,7 +46,7 @@ class FrozenHandler(http.server.BaseHTTPRequestHandler):
 
 def run_resolver(catalog: Path, extra=()):
     return subprocess.run(
-        [sys.executable, str(REPO / "scripts/dev/axp1znq_resolve.py"),
+        [sys.executable, str(REPO / "scripts/dev/oqsbw1_resolve.py"),
          "--file", str(catalog), "--attempts", "1", "--total-timeout", "4",
          *extra],
         capture_output=True, text=True, timeout=120,
@@ -58,7 +58,7 @@ def run_refresher(catalog: Path, tmp_root: Path, extra=()):
     target = tmp_root / "repos-for-ci" / "edge.txt"
     target.write_text(catalog.read_text())
     return subprocess.run(
-        [sys.executable, str(REPO / "scripts/dev/axp1znq_refresh.py"),
+        [sys.executable, str(REPO / "scripts/dev/oqsbw1_refresh.py"),
          "--root", str(tmp_root / "repos-for-ci"),
          "--attempts", "1", "--total-timeout", "4", *extra],
         capture_output=True, text=True, timeout=180,
@@ -69,7 +69,7 @@ def main() -> int:
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), FrozenHandler)
     port = server.server_address[1]
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    tmp = Path("/tmp/axp1-edge-proof")
+    tmp = Path("/tmp/oqsbw1-edge-proof")
     tmp.mkdir(exist_ok=True)
     failures = []
 

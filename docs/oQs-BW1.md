@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-# AXP1-ZnQ (Architect's eXecution Protocol 1)
+# oQs-BW1 (oxyzenQ-systems Bot Work 1)
 
 The maintenance bot's one protocol: no CI lane marries a hardcoded
 server again. The owner named the bottleneck after the v80.5.8 week —
@@ -10,7 +10,7 @@ signed", and the fallback lane's repoint target was itself a hardcoded
 address that a bad hour could sink. The answer is a tested address
 pool the bot curates, not a hardcoded default the tree prays for.
 
-Identity: **AXP1-ZnQ** stands for **Architect's eXecution Protocol 1**
+Identity: **oQs-BW1** stands for **oxyzenQ-systems Bot Work 1**
 — the expansion rides every mention of the name across the docs, the
 workflows and the scripts, by the owner's standing law (the name was
 adopted by night-solid-defense-1 for the Sunday sentinel; this pass
@@ -51,14 +51,14 @@ voice; this document is the protocol's front door.
 Both live in `scripts/dev/`, stdlib-only Python (urllib, socket,
 concurrent.futures — no third-party dependency joins the maintenance
 surface, the LTS law), and share one probe core
-(`scripts/dev/axp1znq_probe.py`) so a mirror the resolver picks and a
+(`scripts/dev/oqsbw1_probe.py`) so a mirror the resolver picks and a
 mirror the refresher keeps are measured the same way.
 
-**The resolver — `axp1znq_resolve.py`** — is the failover half, the
+**The resolver — `oqsbw1_resolve.py`** — is the failover half, the
 consumer CI lanes call:
 
 ```
-python3 scripts/dev/axp1znq_resolve.py \
+python3 scripts/dev/oqsbw1_resolve.py \
   --file repos-for-ci/apt-mirrors.txt \
   --probe-path dists/noble/InRelease \
   --first
@@ -75,14 +75,14 @@ the pick — a minutes-old index still serves the lane; curation is the
 refresher's job. Report mode (no `--first`) prints the whole table or
 `--json` for machines.
 
-**The refresher — `axp1znq_refresh.py`** — is the catalog half, the
+**The refresher — `oqsbw1_refresh.py`** — is the catalog half, the
 Sunday pass the maintenance lane runs:
 
 ```
-python3 scripts/dev/axp1znq_refresh.py \
+python3 scripts/dev/oqsbw1_refresh.py \
   --root repos-for-ci \
   --probe-path dists/noble/InRelease \
-  --note-file "${ZYLAXION_SWEEP_DIR}/axp1-address-note.txt"
+  --note-file "${ZYLAXION_SWEEP_DIR}/oqsbw1-address-note.txt"
 ```
 
 It probes every catalog concurrently, keeps an address only when it
@@ -120,7 +120,7 @@ alongside the lockfiles, so the one weekly commit carries deps AND
 addresses — with the refresher's note and the sweep's
 note both landing in the commit body. The refresher never blocks the
 ship lane: it exits 0 with warnings recorded; the red stays the
-verdict step's (AXP1-ZnQ — Architect's eXecution Protocol 1 — and its
+verdict step's (oQs-BW1 — oxyzenQ-systems Bot Work 1 — and its
 own exit-1 law).
 
 Every apt fallback lane in the CI estate walks the resolver: no
@@ -140,7 +140,7 @@ swapping its address for a resolver call, so those move the same way
 when their container wiring wants it.
 
 The probe laws are proven, not claimed:
-`scripts/dev/axp1znq_edge_proof.py` serves a loopback InRelease whose
+`scripts/dev/oqsbw1_edge_proof.py` serves a loopback InRelease whose
 `Date:` header the harness controls and walks the verdict paths end
 to end — the stale refusal (a frozen index fails the max-age law, the
 never-empty guard keeps the catalog untouched, the lane calls the

@@ -242,7 +242,7 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   lanes are the maintenance, hygiene and publish contracts:
   `maintenance.yml`
   keeps the weekly Sunday 03:00 UTC dependency sweep and the Sunday
-  security sweep riding it (AXP1-ZnQ — Architect's eXecution Protocol
+  security sweep riding it (oQs-BW1 — oxyzenQ-systems Bot Work
   1, night-solid-defense-1 — the
   owner's supply-chain sentinel, `scripts/dev/security-sweep.py`: a
   pre/post advisory diff over every tracked lockfile; an advisory the
@@ -303,10 +303,10 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   commit — the diff wall fails the lane loud on anything else, staging is
   exact-path, and the push rebases onto the fetched main tip first (the
   contract's home is docs/MAINTENANCE.md, "Dependency hygiene").
-  The same lane runs AXP1-ZnQ (Architect's
-  eXecution Protocol 1; night-solid-defense-1,
+  The same lane runs oQs-BW1 (oxyzenQ-systems
+  Bot Work 1; night-solid-defense-1,
   the owner's supply-chain sentinel — every banner, annotation, and summary
-  signs as AXP1-ZnQ — Architect's eXecution Protocol 1 — so a red
+  signs as oQs-BW1 — oxyzenQ-systems Bot Work 1 — so a red
   Sunday names its watcher; the zejtron shape
   ported whole), `scripts/dev/security-sweep.py`, cargo audit `--format json`
   over every tracked lock before and after the update: fixable advisories

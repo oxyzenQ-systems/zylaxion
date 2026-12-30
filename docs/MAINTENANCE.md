@@ -176,8 +176,8 @@ rewritten manifest ride the same maintenance commit, so
 already bootstraps the ebpf prerequisites before the update step,
 which is what the regen path requires.
 
-The same lane carries the Sunday security sweep (AXP1-ZnQ —
-Architect's eXecution Protocol 1, born night-solid-defense-1 — the
+The same lane carries the Sunday security sweep (oQs-BW1 —
+oxyzenQ-systems Bot Work 1, born night-solid-defense-1 — the
 owner's supply-chain sentinel,
 `scripts/dev/security-sweep.py`), the watcher that turns the weekly
 run into a security verdict the sleeping owner can trust. It audits
@@ -195,8 +195,8 @@ release exists but no requirement reaches it, so the manifest must
 move deliberately, or no patched release is published at all, so the
 dependency wants replacing). Identity (night-solid-defense-1): the
 verdict speaks under the owner's sentinel name — every banner,
-GitHub annotation, and summary signs as AXP1-ZnQ (Architect's
-eXecution Protocol 1), so a red Sunday
+GitHub annotation, and summary signs as oQs-BW1 (oxyzenQ-systems
+Bot Work 1), so a red Sunday
 names its watcher (the zejtron shape, ported whole). One deliberate
 divergence from that reference: zejtron's verdict gates the commit
 lane and ships nothing while red; this tree lands the fixable bumps
@@ -222,10 +222,10 @@ dispatch (`scan_only`, the zejtron night-supply-1 red button) runs the
 whole verdict on the committed tree any day of the week and ships
 nothing — no update, no checks, no commit.
 
-The same lane also carries the address refresh (AXP1-ZnQ —
-Architect's eXecution Protocol 1, night-learning-into-darkness-1 —
-the protocol's front door is `docs/AXP1-ZnQ.md`): after `cargo test`
-and before the commit step, `scripts/dev/axp1znq_refresh.py` re-probes
+The same lane also carries the address refresh (oQs-BW1 —
+oxyzenQ-systems Bot Work 1, night-learning-into-darkness-1 —
+the protocol's front door is `docs/oQs-BW1.md`): after `cargo test`
+and before the commit step, `scripts/dev/oqsbw1_refresh.py` re-probes
 the whole `repos-for-ci/` catalog concurrently — an address survives
 only when it answers AND serves a fresh index (the InRelease `Date:`
 header is the freshness witness against `--max-age-days`, default 14)

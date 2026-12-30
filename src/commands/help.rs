@@ -25,7 +25,7 @@
 //! environment rows default prose (an environment variable is not a
 //! flag), examples green.
 
-use crate::cli::{ABOUT, LICENSE_LINE};
+use crate::cli::ABOUT;
 use crate::output::{BRAND_OPEN, GREY_OPEN, OK_OPEN, RESET};
 
 /// Greedy word-wrap at `width` columns (night-hunter-2): the banner's
@@ -81,97 +81,77 @@ pub(crate) fn render_reference(color: bool) -> String {
         "━━━ zylaxion — keyboard sound, decided in the kernel, synthesized in pure math ━━━",
     ));
     push(String::new());
-    // night-hunter-2: the subtitle is the Cargo.toml description,
-    // word-wrapped — the drift pin in the test tree holds it against
-    // any hand-edited second copy.
+    // The subtitle is the Cargo.toml description, word-wrapped (the
+    // drift pin in the test tree holds it against a hand-edited copy).
     for line in wrap_prose(ABOUT, 72) {
         push(line);
     }
     push(String::new());
 
-    // The masterclass usage block (the zelynic help lineage): every
-    // reference opens with the one usage line and three runnable
-    // examples, so the quick-start lives above the full command tour.
-    // The grammar mirrors clap's own error footer byte for byte
-    // (night-dragon-perch-1): one usage grammar on every surface,
-    // never a curated second spelling.
+    // The zyntralium reference rhythm: content follows Usage and
+    // Examples directly; a blank follows Commands: and each command
+    // group heading; examples are bare runnable lines.
     push(brand("Usage:"));
-    push(String::new());
+    // The grammar mirrors clap's own error footer byte for byte: one
+    // usage grammar on every surface, never a curated second spelling.
     push(grey("  zylaxion [OPTIONS] [COMMAND]"));
-    push(String::new());
-    push(brand("Examples:"));
-    push(String::new());
-    push("  # hear it right now (the compiled default preset)".into());
-    push(ok("  zylaxion on"));
-    push("  # the deep read appends the kernel-side typing telemetry".into());
-    push(ok("  zylaxion status --verbose"));
-    push("  # the first stop when audio is silent".into());
-    push(ok("  zylaxion doctor"));
-    push(String::new());
 
-    push(brand("Run:"));
+    push(brand("Examples:"));
+    push(ok("  zylaxion on"));
+    push(ok("  zylaxion status --verbose"));
+    push(ok("  zylaxion doctor"));
+
+    // Command rows: grey synopsis at two spaces, plain description and
+    // green examples at four.
+    push(brand("Commands:"));
+    push(String::new());
+    push(brand("  kernel — the one privileged surface"));
     push(String::new());
     push(grey("  sudo zylaxion attach"));
-    push("      Plant the kernel-side tap + pinned control plane (once per boot).".into());
-    push("      The ONE privileged surface; every other verb stays unprivileged.".into());
-    push(ok("      sudo zylaxion attach"));
+    push("    Plant the kernel-side tap + pinned control plane (once per boot).".into());
+    push("    The ONE privileged surface; every other verb stays unprivileged.".into());
+    push(ok("    sudo zylaxion attach"));
+    push(grey("  sudo zylaxion detach"));
+    push("    Unpin everything — nothing of zylaxion remains in the kernel.".into());
+
+    push(brand("  session — the sound"));
     push(String::new());
     push(grey("  zylaxion on [--preset <NAME>]"));
-    push("      Turn the sound on — spawns the stateless player, no daemon.".into());
-    push("      # hear it right now".into());
-    push(ok("      zylaxion on"));
-    push("      # a specific preset from the compiled registry".into());
-    push(ok("      zylaxion on --preset cherryMX"));
-    push(String::new());
+    push("    Turn the sound on — spawns the stateless player, no daemon.".into());
+    push("    # hear it right now".into());
+    push(ok("    zylaxion on"));
+    push("    # a specific preset from the compiled registry".into());
+    push(ok("    zylaxion on --preset cherryMX"));
     push(grey("  zylaxion preset --switch <NAME>"));
-    push("      Switch the acoustic preset live while playing.".into());
-    push(ok("      zylaxion preset --switch topre"));
-    push(String::new());
+    push("    Switch the acoustic preset live while playing.".into());
+    push(ok("    zylaxion preset --switch topre"));
     push(grey("  zylaxion volume --percent <0-200>"));
-    push(
-        "      Retune the master volume live (100 = the compiled default; 200 = the \
-         safety cap; --force-this overrides up to 10000)."
-            .into(),
-    );
-    push(ok("      zylaxion volume --percent 60"));
-    push(String::new());
+    push("    Retune the loudness live, 0-200 (100 is the compiled default).".into());
+    push(ok("    zylaxion volume --percent 60"));
     push(grey("  zylaxion off"));
-    push("      Turn the sound off — the player self-exits, zero processes remain.".into());
-    push(ok("      zylaxion off"));
-    push(String::new());
-    push(grey("  sudo zylaxion detach"));
-    push("      Unpin everything — nothing of zylaxion remains in the kernel.".into());
-    push(String::new());
+    push("    Turn the sound off — the player self-exits, zero processes remain.".into());
+    push(ok("    zylaxion off"));
     push(grey("  zylaxion status [--verbose]"));
-    push("      The one-screen truth: kernel verdict, tap residency, player state.".into());
-    push("      # the deep read appends the kernel-side typing telemetry".into());
-    push(ok("      zylaxion status --verbose"));
-    push(String::new());
+    push("    The one-screen truth: kernel verdict, tap residency, player state.".into());
+    push("    # the deep read appends the kernel-side typing telemetry".into());
+    push(ok("    zylaxion status --verbose"));
 
-    push(brand("Diagnostics:"));
+    push(brand("  support — read the truth"));
     push(String::new());
     push(grey("  zylaxion doctor"));
-    push("      System health report: build facts, kernel/eBPF verdict, audio.".into());
-    push("      # the first stop when audio is silent".into());
-    push(ok("      zylaxion doctor"));
-    push(String::new());
-
-    push(brand("Discover:"));
-    push(String::new());
+    push("    System health report: build facts, kernel/eBPF verdict, audio.".into());
+    push(ok("    zylaxion doctor"));
     push(grey("  zylaxion list-presets"));
-    push("      List the acoustic presets compiled into this binary.".into());
-    push(String::new());
+    push("    List the acoustic presets compiled into this binary.".into());
     push(grey("  zylaxion list-backends"));
-    push("      List available audio backends.".into());
-    push(String::new());
+    push("    List available audio backends.".into());
     push(grey("  zylaxion sig"));
-    push("      Provenance depth-matrix report: the embedded masked".into());
-    push("      signature, verified layer by layer (exit 2 on tamper,".into());
-    push("      1 on an unsigned commit).".into());
+    push("    Provenance depth-matrix report: the embedded masked".into());
+    push("    signature, verified layer by layer (exit 1 on any".into());
+    push("    non-authentic verdict).".into());
     push(String::new());
 
     push(brand("Global options:"));
-    push(String::new());
     for (spelling, desc) in [
         (
             "-V, --version",
@@ -188,18 +168,11 @@ pub(crate) fn render_reference(color: bool) -> String {
     }
     push(String::new());
 
-    // night-improve-25 (the zelynic NIGHT-improve-45 lineage): the
-    // Pro mode estate — every hidden and advanced spelling documented
-    // COMPLETELY on the one reference surface, grouped by the lane
-    // that owns it. Geometry (the hunt-35 law, adapted): ONE
-    // description column across every group and its continuations,
-    // COMPUTED from the estate's longest spelling so it cannot drift
-    // per row. Tier law: flag spellings and the verb synopsis ride
-    // grey (grammar); the environment rows ride default prose — an
-    // environment variable is not a flag (the hunt-39 boundary);
-    // runnable examples ride green, and every example spelling is new
-    // to the surface (the no-duplicate law — the Run section owns the
-    // long spellings, Pro mode owns the short ones).
+    // Pro mode: every hidden and advanced spelling, grouped by the lane
+    // that owns it. ONE description column across the groups and their
+    // continuations, computed from the longest spelling so no row
+    // drifts. Flag spellings ride grey (grammar); the environment rows
+    // ride default prose (a variable is not a flag); examples ride green.
     let aliases: &[(&str, &str)] = &[
         (
             "-s, --switch <NAME>",
@@ -230,9 +203,8 @@ pub(crate) fn render_reference(color: bool) -> String {
         "zylaxion _play",
         "the internal stateless player behind the\non verb; it owns no options of its own —\nrun it in the foreground for the full\nerror when it dies at startup",
     )];
-    // night-hunter-2: the volume verb's escape flag was taught only in
-    // the Run section's prose — the Pro mode estate documents it as a
-    // first-class row so the advanced vocabulary is complete.
+    // The volume verb's escape flag is a first-class row so the
+    // advanced vocabulary is complete.
     let advanced_flags: &[(&str, &str)] = &[(
         "--force-this",
         "volume's 200% safety-cap override, up to the 10000 force ceiling",
@@ -264,55 +236,43 @@ pub(crate) fn render_reference(color: bool) -> String {
             push(format!("{cont}{line}"));
         }
     }
+    // A blank follows the intro only; each sub-heading is followed by
+    // its content directly and preceded by the previous group's blank.
     push(brand("Pro mode:"));
     push(String::new());
     push("  The hidden and advanced vocabulary, complete — grouped by".into());
     push("  the lane that owns it.".into());
     push(String::new());
-    push("  Short aliases:".into());
-    push(String::new());
+    push(brand("  Short aliases:"));
     for (spelling, desc) in aliases {
         pro_row(&mut push, pro_col, &grey(spelling), spelling, desc);
     }
     push(String::new());
-    push("      # the short spellings in action".into());
-    push(ok("      zylaxion preset -s topre"));
-    push(ok("      zylaxion volume -p 60"));
-    push(ok("      zylaxion status -v"));
+    push("    # the short spellings in action".into());
+    push(ok("    zylaxion preset -s topre"));
+    push(ok("    zylaxion volume -p 60"));
+    push(ok("    zylaxion status -v"));
     push(String::new());
-    push("  Advanced options:".into());
-    push(String::new());
+    push(brand("  Advanced options:"));
     for (spelling, desc) in advanced_flags {
         pro_row(&mut push, pro_col, &grey(spelling), spelling, desc);
     }
     push(String::new());
-    push("      # the forced loudness, stated in writing".into());
-    push(ok("      zylaxion volume -p 250 --force-this"));
+    push("    # the forced loudness, stated in writing".into());
+    push(ok("    zylaxion volume -p 250 --force-this"));
     push(String::new());
-    push("  Environment (the no-config law):".into());
-    push(String::new());
-    for (spelling, desc) in environment {
-        pro_row(&mut push, pro_col, spelling, spelling, desc);
-    }
-    push(String::new());
-    push("      # the headphones gain, every start".into());
-    push(ok("      ZYLAXION_VOLUME=1.5 zylaxion on"));
-    push(String::new());
-    push("  The hidden verb:".into());
-    push(String::new());
+    push(brand("  The hidden verb:"));
     for (spelling, desc) in hidden_verbs {
         pro_row(&mut push, pro_col, &grey(spelling), spelling, desc);
     }
     push(String::new());
-    push("Without a subcommand: a quick status overview.".into());
+    push(brand("  Environment (the no-config law):"));
+    for (spelling, desc) in environment {
+        pro_row(&mut push, pro_col, spelling, spelling, desc);
+    }
     push(String::new());
-    // night-arc-gems.3: the reference names BOTH license doors — the
-    // stale single-door line here was the exact rot the shared const
-    // exists to prevent; it rides `cli::LICENSE_LINE` now, no second
-    // copy in the tree.
-    push(format!(
-        "{LICENSE_LINE} | https://github.com/oxyzenQ-systems/zylaxion"
-    ));
+    push("    # the headphones gain, every start".into());
+    push(ok("    ZYLAXION_VOLUME=1.5 zylaxion on"));
     out
 }
 

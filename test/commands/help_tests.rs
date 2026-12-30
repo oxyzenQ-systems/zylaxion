@@ -36,9 +36,10 @@ fn reference_carries_every_subcommand_and_group() {
     for heading in [
         "Usage:",
         "Examples:",
-        "Run:",
-        "Diagnostics:",
-        "Discover:",
+        "Commands:",
+        "  kernel — the one privileged surface",
+        "  session — the sound",
+        "  support — read the truth",
         "Global options:",
         "Pro mode:",
         "Advanced options:",
@@ -97,21 +98,24 @@ fn tiers_carry_and_plain_mode_is_byte_clean() {
     );
 }
 
-/// The no-subcommand contract and the license footer close the
-/// reference — the same facts the old clap `after_help` carried,
-/// now on the one curated surface.
+/// The reference closes on its last example (the zyntralium shape):
+/// no license footer and no no-subcommand line ride the help — the
+/// license line lives on `-V`, where the build facts already are.
 #[test]
-fn reference_closes_with_contract_and_license() {
+fn reference_closes_on_its_last_example() {
     let text = render_reference(false);
-    assert!(
-        text.contains("Without a subcommand: a quick status overview."),
-        "the no-subcommand contract must be taught"
+    let last = text.trim_end().lines().last().expect("non-empty");
+    assert_eq!(
+        last, "    ZYLAXION_VOLUME=1.5 zylaxion on",
+        "the reference must end on its last runnable example"
     );
     assert!(
-        text.contains(&format!(
-            "{LICENSE_LINE} | https://github.com/oxyzenQ-systems/zylaxion"
-        )),
-        "the license footer must close the reference, naming both doors"
+        !text.contains("Without a subcommand"),
+        "the no-subcommand line is not part of the reference"
+    );
+    assert!(
+        !text.contains("License:"),
+        "the license footer is not part of the reference"
     );
 }
 

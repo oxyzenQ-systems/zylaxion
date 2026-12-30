@@ -84,8 +84,8 @@ fn interpret_http_status(code: u16) -> &'static str {
 /// A failed update check: the bare reason on the labeled error lane,
 /// then exit 1 (the zyntralium contract — a check that could not
 /// answer is a failure a script must see, never a silent exit 0).
-fn fail(reason: &str) -> ! {
-    crate::output::error(reason);
+fn fail(reason: impl AsRef<str>) -> ! {
+    crate::output::error(reason.as_ref());
     std::process::exit(1);
 }
 
@@ -138,14 +138,14 @@ pub fn run_check_update() {
                 // night-improve-6: every failure rides the labeled lane.
                 fail("curl is not available on PATH");
             } else {
-                fail(&e.to_string());
+                fail(e.to_string());
             }
         }
     };
 
     if !output.status.success() {
         let code = output.status.code().unwrap_or(-1);
-        fail(&interpret_curl_exit(code).to_string());
+        fail(interpret_curl_exit(code));
     }
 
     let raw = match String::from_utf8(output.stdout) {
@@ -163,7 +163,7 @@ pub fn run_check_update() {
     };
     let status: u16 = status_str.trim().parse().unwrap_or(0);
     if status != 200 {
-        fail(&interpret_http_status(status).to_string());
+        fail(interpret_http_status(status));
     }
 
     let latest_tag = match extract_tag_name(body) {

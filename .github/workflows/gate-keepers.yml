@@ -17,18 +17,21 @@
 # any ref burns every gate); a docs-only or workflow-only change never
 # skips the gates that police it. Zero build minutes (no Rust
 # toolchain, no compile): bash, git, python3, the pinned b3sum, and
-# four pinned lint tools are the whole budget.
+# the pinned lint tools are the whole budget.
 #
 # The workflow lint quad (actionlint, yamllint, codespell) moved here
 # from ci.yml's "Workflow lint + codespell" job (night-badas-6): under
 # that job's build-gated shape a docs-only push skipped the very gates
 # that could catch it, and a workflow-file-only change (which matches
 # no build glob) skipped them entirely. Same pins, new unfiltered home.
+# The markdown and Python lint seats (gate sections 21 and 22) skip
+# with a line when their tool is not on PATH, so this workflow has to
+# install both — a lane whose tool is never installed never runs.
 #
 # Tool pins make findings meaningful: a red run means the tree drifted,
 # never that a linter released overnight. actionlint is pinned to
-# 1.7.7 and b3sum to 1.8.7 — the exact binaries this repo's gates
-# were validated with.
+# 1.7.7, ruff to 0.16.8, markdownlint-cli2 to 0.18.1 and b3sum to
+# 1.8.7 — the exact versions this repo's gates were validated with.
 # =============================================================================
 ---
 name: oQs Guard - Gate-keepers
@@ -70,17 +73,20 @@ jobs:
       # run before a single gate executed, and without -f a 5xx page
       # lands in the tarball and dies later inside tar with a
       # misleading error.
-      - name: Install the lint quad (pinned)
+      - name: Install the lint tools (pinned)
         run: |
-          python3 -m pip install --user yamllint==1.38.0 codespell==2.4.3
+          python3 -m pip install --user yamllint==1.38.0 codespell==2.4.3 ruff==0.16.8
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 --retry-max-time 300 --connect-timeout 15 \
             -o /tmp/actionlint.tgz \
             https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
           tar -xzf /tmp/actionlint.tgz -C /tmp actionlint
           sudo install -m755 /tmp/actionlint /usr/local/bin/actionlint
+          npm install -g markdownlint-cli2@0.18.1
           yamllint --version
           codespell --version
           actionlint --version
+          ruff --version
+          markdownlint-cli2 --version
 
       # The evidence hash lane (night-art-master-1, gate section 15)
       # and the prebuilt parity lane (night-zen-lts-Z-3, gate section

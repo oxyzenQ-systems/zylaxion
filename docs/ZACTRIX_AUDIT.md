@@ -223,7 +223,7 @@ were re-tuned and re-audited, and every tier delta is named above.
 The pass record lives in the CHANGELOG; the engine carries the
 Zactrix name with the thesis in one doc comment.
 
-# The Range Question — night-private-research-2xblade-2
+## The Range Question — night-private-research-2xblade-2
 
 The 2xblade audit closed by naming its one structural ceiling and
 deferring the decision: the Q range contract `[0.1, 10.0]` caps the
@@ -477,7 +477,7 @@ need a physically longer ring stage, which remains an owner-level
 architecture decision. The four refusals stay as authored: the audit
 measures identities, not wishes.
 
-# The denormal policy law — night-depth-mariana-1
+## The denormal policy law — night-depth-mariana-1
 
 ## The finding
 

@@ -325,6 +325,21 @@ def _loading_lane(ledger: Ledger, binary: str) -> None:
                 "the loading lane stays off a piped stderr",
                 "byte-silent: no frames, no clears, no carriage returns",
             )
+        elif rc == 1 and out.startswith("error: ") and clean:
+            # night-cybermaster-1: the network's availability is not
+            # the contract either (the legs below already live by
+            # "the network's speed is not the contract"). A
+            # rate-limited or unreachable API hands the update lane
+            # its honest error verdict, and the piped contract is the
+            # SAME silence over it — no frames, no clears, no
+            # carriage returns. The 4b9e930 CI run proved the need
+            # live: a runner IP the GitHub API rate-limited turned
+            # this row red while the binary told the truth.
+            ledger.pass_row(
+                "the loading lane reports a failed check honestly on a piped stderr",
+                "the environment's error verdict, byte-silent: no frames, no clears, "
+                "no carriage returns",
+            )
         else:
             ledger.fail_row(
                 "the loading lane stays honest on a piped stderr",
@@ -359,7 +374,7 @@ def _loading_lane(ledger: Ledger, binary: str) -> None:
                     "the guard refuses before the lane arms, the pty stays frame-free",
                 )
                 continue
-            stdout_clean = rc == 0 and "\r" not in out_stdout and label_prefix not in out_stdout
+            stdout_silent = "\r" not in out_stdout and label_prefix not in out_stdout
             seat_ok = True
             clear_ok = True
             if starts:
@@ -390,7 +405,16 @@ def _loading_lane(ledger: Ledger, binary: str) -> None:
                 clear = "\r" + " " * clear_width + "\r"
                 clear_ok = clear in plain[starts[-1] :]
             verdict = f"frames={len(starts)}, seat={'ok' if seat_ok else 'drift'}, clear={'ok' if clear_ok else 'MISSING'}"
-            if stdout_clean and seat_ok and clear_ok:
+            # night-cybermaster-1: the same law the piped door learned
+            # — the fetch's own verdict may be an honest error (the
+            # API rate-limited or unreachable, rc=1 with the error
+            # label) beside the success verdict, and the pins stay
+            # the seat, the clear, and stdout's byte silence. Any
+            # other verdict shape (a crash code, a dirty stream) is a
+            # failure — the honesty gate is a label check, not an
+            # anything-goes arm.
+            honest = rc == 0 or (rc == 1 and "error:" in plain)
+            if stdout_silent and seat_ok and clear_ok and honest:
                 ledger.pass_row(name, verdict)
             else:
                 ledger.fail_row(name, f"rc={rc}: {verdict}: {plain[:90]!r}")

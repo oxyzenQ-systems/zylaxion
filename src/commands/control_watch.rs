@@ -220,25 +220,23 @@ pub(crate) fn spawn(
                     // Drain the notice ring: every record is a
                     // kernel-timestamped wake hint, and the row names
                     // how long the hint waited — the evented plane's
-                    // own evidence line. The record's alignment is the
-                    // ringbuf contract (8-aligned), asserted like the
-                    // events ring's.
+                    // own evidence line. The record is read by value, so the
+                    // ring's record alignment is not relied on.
                     if let Some(ring) = notices.as_mut() {
                         while let Some(item) = ring.next() {
                             if item.len() < crate::ebpf::notice::NOTICE_RECORD_SIZE {
                                 continue;
                             }
-                            debug_assert!((item.as_ptr() as usize).is_multiple_of(
-                                std::mem::align_of::<crate::ebpf::notice::ControlNotice>()
-                            ));
-                            // SAFETY: the record is read through a
-                            // reference built from the ringbuf item's
-                            // own bytes: the length was bounds-checked
-                            // above (NOTICE_RECORD_SIZE), the alignment is
-                            // the ringbuf contract the debug_assert names,
-                            // and the item outlives the read.
+                            // SAFETY: the record is read BY VALUE from
+                            // the ringbuf item's own bytes, through
+                            // read_unaligned: the length was
+                            // bounds-checked above (NOTICE_RECORD_SIZE),
+                            // no reference is formed so no alignment is
+                            // required, and ControlNotice is Copy.
                             let raw = unsafe {
-                                &*(item.as_ptr() as *const crate::ebpf::notice::ControlNotice)
+                                std::ptr::read_unaligned(
+                                    item.as_ptr() as *const crate::ebpf::notice::ControlNotice,
+                                )
                             };
                             notices_drained += 1;
                             let wake_ns = now_ns().saturating_sub(raw.ns);

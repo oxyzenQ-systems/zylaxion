@@ -335,23 +335,19 @@ pub fn cmd_play() {
                         if item.len() < std::mem::size_of::<KeyRingEvent>() {
                             continue;
                         }
-                        // night-dragon-lts: aya hands out 8-byte-aligned
-                        // ring records (the ring buf consumer pages are
-                        // aligned); the cast below relies on it. The
-                        // length check above guards the size half of the
-                        // contract — this asserts the alignment half in
-                        // debug builds and compiles out on the release
-                        // hot path.
-                        debug_assert!(
-                            (item.as_ptr() as usize)
-                                .is_multiple_of(std::mem::align_of::<KeyRingEvent>())
-                        );
-                        // SAFETY: the record is read through a reference
-                        // built from the ringbuf item's own bytes: the
-                        // length was bounds-checked above, the alignment is
-                        // the ringbuf contract the debug_assert names, and
-                        // the item outlives the read.
-                        let raw = unsafe { &*(item.as_ptr() as *const KeyRingEvent) };
+                        // The length check above is the whole contract:
+                        // the record is read by value, so the ring's
+                        // record alignment is not relied on at all.
+                        // SAFETY: the record is read BY VALUE from the
+                        // ringbuf item's own bytes, through read_unaligned:
+                        // the length was bounds-checked above, no
+                        // reference is formed so no alignment is required
+                        // (the debug-only alignment assert this site used
+                        // to carry left the release build exposed), and
+                        // KeyRingEvent is Copy.
+                        let raw = unsafe {
+                            std::ptr::read_unaligned(item.as_ptr() as *const KeyRingEvent)
+                        };
                         let event = crate::core::KeyEvent {
                             scancode: raw.keycode,
                             pressed: raw.value == 1,

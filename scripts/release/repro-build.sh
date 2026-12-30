@@ -171,7 +171,7 @@ case "$ALSALIBS" in
 esac
 
 # ── the pinned flag composition (redacted paths, static musl, v3) ─────
-export RUSTFLAGS="-D warnings -C target-cpu=x86_64-v3 -C target-feature=+crt-static --remap-path-prefix=${HOME}/.cargo=redacted --remap-path-prefix=${PWD}=redacted"
+export RUSTFLAGS="-D warnings -C target-cpu=x86-64-v3 -C target-feature=+crt-static --remap-path-prefix=${HOME}/.cargo=redacted --remap-path-prefix=${PWD}=redacted"
 echo "repro flags: $RUSTFLAGS"
 
 build_once() {

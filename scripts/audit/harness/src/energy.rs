@@ -375,7 +375,7 @@ mod tests {
     /// The power law: a microjoule per microsecond is a watt, and
     // the idle draw this ledger prices keeps its precision.
     #[test]
-    fn watts_law_converts_uJ_per_us() {
+    fn watts_law_converts_uj_per_us() {
         assert_eq!(watts_mw(1_000_000, 1_000_000), 1000);
         assert_eq!(watts_mw(0, 1_000_000), 0);
         // 2.5 W over one second: 2_500_000 uJ / 1_000_000 us.

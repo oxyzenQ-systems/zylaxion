@@ -107,6 +107,12 @@ push:
   was deliberately not).
 - Every commit carries the `Signed-off-by:` line (DCO + CLA
   acceptance in one).
+- A tool vendor's attribution line never rides a commit: no
+  `Co-Authored-By:` from a third-party AI vendor (its agent name or
+  its domain). The Owner's own `oQs-` agent family and human
+  co-authors are fine. The `commit-msg` hook enforces it
+  (`scripts/gates/check-commit-trailers.sh`, also a gate-keepers
+  seat on `HEAD`), so `--no-verify` is not a way around it.
 - Never amend or force-push `main`; the history is the audit trail.
 
 ## Reporting

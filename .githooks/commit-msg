@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Copyright (C) 2026 rezky_nightky
+# SPDX-License-Identifier: AGPL-3.0-only
+# PLATFORM: UNIX-only (Linux). zylaxion is a Linux-only tool.
+#
+# Git commit-msg hook shim (night-cybermaster-1, the same shape as
+# the pre-commit shim beside it).
+#
+# Deliberately a shim: the enforcement logic lives in
+# scripts/gates/check-commit-trailers.sh — git's own trailer parser
+# against an anchored vendor denylist, with its own fixture matrix
+# (--self-test) — so this file stays trivial on purpose. git hands
+# this hook the message file path as its only argument; the gate
+# reads it, and a non-zero exit abandons the commit with the message
+# preserved in .git/COMMIT_EDITMSG for a fix. gate-keepers.sh
+# self-installs the wiring (core.hooksPath=.githooks) on its first
+# wholesale run, after which every commit on the clone runs both the
+# prebuilt commit gate and this trailer gate.
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+exec bash "${REPO_ROOT}/scripts/gates/check-commit-trailers.sh" "$1"

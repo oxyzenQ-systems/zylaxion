@@ -61,9 +61,11 @@
 #       --global, so every future commit on that clone executes the
 #       commit-time prebuilt gate (scripts/gates/check-commit-gate.sh:
 #       parity + the ebpf/ <-> ebpf-prebuilt/ pairing rule) even when
-#       this wholesale script is forgotten. The hook enforces the same
-#       lane contract at commit time that sections above enforce at
-#       push time. Wiring, not a gate: it runs before section 1 and
+#       this wholesale script is forgotten. The commit-msg shim beside
+#       it runs the trailer gate (section 19) the same way. The hooks
+#       enforce the same lane contracts at commit time that sections
+#       above enforce at push time. Wiring, not a gate: it runs
+#       before section 1 and
 #       carries no run_section number)
 #   10. Documentation disclaimer (night-dragon-maintenance-3 —
 #       scripts/gates/inject-disclaimer.sh --check: every living .md
@@ -121,6 +123,15 @@
 #       figure; a zylaxion tier figure re-echoed into README.md
 #       reds the push - current and retired figures alike, the
 #       zelynic F4 shape ported)
+#   19. Commit trailer gate (night-cybermaster-1 —
+#       scripts/gates/check-commit-trailers.sh: a tool vendor's
+#       attribution line never rides a commit. git's own trailer
+#       parser feeds an anchored vendor denylist; the owner's oQs-
+#       agent family and human co-authors pass. The seat runs the
+#       gate's fixture matrix first, so a gate broken into
+#       pass-everything is itself a finding, then scans HEAD - the
+#       wholesale arm behind the .githooks/commit-msg shim, the one
+#       that still sees a commit made with --no-verify)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -180,9 +191,9 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
                 git config --local core.hooksPath .githooks
                 echo ""
                 echo "── [0] pre-commit hook (self-install) ──────────────────"
-                echo "core.hooksPath=.githooks — every commit now runs the prebuilt commit gate"
+                echo "core.hooksPath=.githooks — every commit now runs the prebuilt and trailer commit gates"
         else
-                echo "core.hooksPath already .githooks — the commit gate is active"
+                echo "core.hooksPath already .githooks — the commit gates are active"
         fi
 else
         echo "not inside a git work tree — hook self-install skipped"
@@ -386,6 +397,13 @@ run_section 17 "Dependency bans" \
 #        spot (the zelynic F4 shape ported).
 run_section 18 "README price echo" \
         bash scripts/gates/check-readme-prices.sh
+
+# ── 19. Commit trailer gate (night-cybermaster-1) ─────────────────────────
+#        The fixture matrix first: a trailer gate that had broken into
+#        pass-everything would otherwise be invisible from its own OK.
+#        Then HEAD: the wholesale arm behind the commit-msg shim.
+run_section 19 "Commit trailer gate" \
+        bash -c 'bash scripts/gates/check-commit-trailers.sh --self-test && bash scripts/gates/check-commit-trailers.sh --check'
 
 # ── Verdict ─────────────────────────────────────────────────────────────
 echo ""

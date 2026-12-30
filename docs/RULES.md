@@ -367,6 +367,7 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
 - **File headers:** All code, config and doc files MUST carry the
   masterclass SPDX form (night-ux-orion-2, enforced by
   `scripts/gates/check-headers.sh`):
+
   ```
   SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
   SPDX-License-Identifier: AGPL-3.0-only OR Commercial

@@ -139,6 +139,11 @@
 #       (__pycache__, *.pyc, target/, *.o outside ebpf-prebuilt/,
 #       editor and OS residue); a `git add -f` around the ignore
 #       fails the push by name)
+#   21. Markdown lint (night-cybermaster-1, the zyntralium gate
+#       parity — markdownlint-cli2 over every .md with the repo's
+#       .markdownlint.json; CHANGELOG.md, docs/archive/ and the dated
+#       audit records are frozen history and excluded; skips, with a
+#       line, when the tool is not on PATH — the zyntralium shape)
 #
 # Usage:
 #   bash scripts/gate-keepers.sh             # full gate run
@@ -417,6 +422,16 @@ run_section 19 "Commit trailer gate" \
 #        is already tracked fails here, whatever put it there.
 run_section 20 "Tracked names" \
         bash scripts/gates/check-tracked-names.sh
+
+# ── 21. Markdown lint (night-cybermaster-1) ────────────────────────────────
+#        Skip-with-a-line when markdownlint-cli2 is not installed (the
+#        reference gate's shape); the frozen records are excluded.
+run_section 21 "Markdown lint" \
+        bash -c 'if command -v markdownlint-cli2 >/dev/null 2>&1; then
+                markdownlint-cli2 "**/*.md" "!CHANGELOG.md" "!docs/archive/**" "!docs/audit-*.md" "!**/target/**"
+        else
+                echo "skip: markdownlint-cli2 not installed"
+        fi'
 
 # ── Verdict ─────────────────────────────────────────────────────────────
 echo ""

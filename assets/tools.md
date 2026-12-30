@@ -13,13 +13,13 @@ the 120x40 grid every demo screenshot uses). Nothing here builds or
 tests the binary; the tools page exists so the asset shapes
 reproduce exactly instead of drifting by hand.
 
-### usually for rounder corner image
+## usually for rounder corner image
 
 ```sh
 magick input.png \( -size 1254x1254 xc:none -fill white -draw 'roundrectangle 0,0 1253,1253 68,68' \) -alpha off -compose CopyOpacity -composite output.png
 ```
 
-### for demo on terminal use this size
+## for demo on terminal use this size
 
 ```sh
 alacritty -o "window.dimensions.columns=120" -o "window.dimensions.lines=40"

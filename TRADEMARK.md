@@ -14,7 +14,7 @@ AGPL-3.0-only license that covers the source code.
 > repository's git history is the revision record, and the version in
 > force for a given use is the version published at the time of that
 > use. Earlier, unversioned revisions are recorded in git history.
-
+>
 > **Policy version 1.1** (2026-12-17) — the signed-name origin record
 > now ships as [BRAND_ORIGIN.md](BRAND_ORIGIN.md) (the
 > night-masterclass-branding-1 session): creator, first documented
@@ -22,7 +22,7 @@ AGPL-3.0-only license that covers the source code.
 > the provenance evidence map. No permission rule changed.
 
 **Owner:** rezky_nightky (oxyzenQ)
-**Repository:** https://github.com/oxyzenQ-systems/zylaxion
+**Repository:** <https://github.com/oxyzenQ-systems/zylaxion>
 **License:** AGPL-3.0-only (source code)
 
 Commercial licensing is separate from trademark licensing. A

@@ -25,7 +25,7 @@ What it does (all lanes verified in-situ):
    one package) and every own-version sibling manifest the scan
    discovers, wherever it sits (night-improve-9 generalized; today
    `ebpf/`, `fuzz/`, `proofs/`, and `scripts/audit/harness/`, each
-   carrying its own `version = ` line). night-cafe-mclaren-1: discovery
+   carrying its own `version =` line). night-cafe-mclaren-1: discovery
    is dynamic — a manifest added tomorrow (a new test crate, a
    `cosmostrix-*` lane) rides the next bump with zero script changes —
    and segment-scoped: any `/target/`, `/vendor/` or `/.git/` path
@@ -134,6 +134,7 @@ sections. The sections and their home gates:
 | 18 | README price echo (COMMERCIAL_LICENSE.md is the one home for every price figure) | `scripts/gates/check-readme-prices.sh` |
 | 19 | Commit trailer gate (no vendor attribution trailer; fixture matrix, then HEAD) | `scripts/gates/check-commit-trailers.sh` |
 | 20 | Tracked names (no secret or junk name tracked, whatever put it there) | `scripts/gates/check-tracked-names.sh` |
+| 21 | Markdown lint (markdownlint-cli2, repo `.markdownlint.json`; frozen records excluded; skips without the tool) | `markdownlint-cli2` |
 
 A new gate joins this table and the orchestrator in the same commit —
 a gate that is not wired is a wish, not a gate.

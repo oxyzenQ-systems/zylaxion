@@ -156,11 +156,15 @@ pub fn cmd_play() {
     //    measured those arena mappings at 264 kB combined (180 kB +
     //    84 kB) in a process whose whole bar is < 5 MB: the player
     //    owns exactly four threads (main, bridge, watcher, the cpal
-    //    callback), all of them allocate only at STARTUP — the render
-    //    path is allocation-free by contract (the pool's fixed arrays,
-    //    the pre-built batch buffer) — so the contention a second
-    //    arena exists to relieve never arrives. One arena, the main
-    //    heap absorbs everything, the two anonymous mappings
+    //    callback), and the render path is allocation-free by contract
+    //    (the pool's fixed arrays, the pre-built batch buffer). The
+    //    per-wake lanes allocate only the two small poll sets (one
+    //    Vec per wake, freed before the next park; the ring items are
+    //    borrowed from the mmap'd pages, never copied) — night-oQs-1:
+    //    the old "allocate only at STARTUP" wording was false for
+    //    those — so the contention a second arena exists to relieve
+    //    never arrives. One arena, the main heap absorbs everything,
+    //    the two anonymous mappings
     //    collapse. Best-effort by contract: a libc that refuses the
     //    tuning is logged and lived with (the contract stays honest —
     //    the measured value gates either way).

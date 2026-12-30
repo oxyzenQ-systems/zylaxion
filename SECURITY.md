@@ -115,8 +115,11 @@ gate-keepers:
 3. **The control plane has no protocol at all** (night-improve-23):
    there is no socket, no daemon, no IPC. The pinned BPF maps are the
    only control surface, and bpffs file permissions decide who can
-   write them — the attach hands ownership to the invoking sudo user,
-   so other users can neither steer nor stop your sound.
+   write them — the attach hands ownership to one desktop user (the
+   invoking sudo user, or on the boot lane the lowest `/run/user` uid
+   at or above 1000 — `desktop_recipient` in
+   `src/ebpf/loader/chain.rs`), so other users can neither steer nor
+   stop your sound.
 
 Reports that show a violation of any of the three above are
 critical-severity by default, regardless of exploit complexity.

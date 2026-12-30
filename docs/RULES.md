@@ -163,7 +163,8 @@ zylaxion has a **zero-leakage** posture. Hard rules:
   IPC socket (and its `0o600` law died with it — there is no socket).
   The pinned BPF maps are the only control surface; bpffs file
   permissions decide who can write them, and the attach hands the
-  pins to the invoking sudo user.
+  pins to one desktop user (the invoking sudo user, or on the boot
+  lane the lowest `/run/user` uid at or above 1000).
 - **No inbound network.** zylaxion opens no TCP listener, no HTTP
   server, no gRPC port, no Unix socket.
 - **No outbound telemetry.** The only network call is the explicit

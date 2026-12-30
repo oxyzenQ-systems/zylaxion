@@ -209,10 +209,14 @@ fn splitmix64(x: u64) -> u64 {
 /// # Hot-reload
 ///
 /// The model is `Send + Sync` and immutable once constructed. The
-/// orchestrator still swaps the entire `ZactrixEngine` instance
-/// behind an `ArcSwap` — active voices continue rendering with their
-/// cached profile (captured at trigger time). Since night-improve-22
-/// nothing swaps it: a preset change is a process restart.
+/// player swaps the entire `ZactrixEngine` instance behind an
+/// `ArcSwap` when the control map's preset slot changes
+/// (`src/commands/control_watch.rs`, night-frontier-Z2 B1) — active
+/// voices continue rendering with their cached profile (captured at
+/// trigger time) and new keypresses pick the new preset up
+/// immediately. night-improve-22 retired only the per-key override
+/// map's reload (the registry data is compiled in); the whole-model
+/// swap stands.
 pub struct ZactrixEngine {
     /// The active preset's acoustic profile — one validated DSP table
     /// applied to every key (night-improve-22: the registry replaced

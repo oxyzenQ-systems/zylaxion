@@ -98,7 +98,8 @@ chmod'd by any lane); the pin FILES' modes are never touched by the
 tree — the `BPF_OBJ_PIN` path carries no mode argument, so the mode
 is whatever the kernel assigned at pin time, and the hand-over
 (`std::os::unix::fs::chown`, `chain.rs`) changes OWNERSHIP to the
-invoking sudo user, never modes. The single relaxation the product
+resolved desktop user (`$SUDO_USER`, or on the boot lane the lowest
+`/run/user` uid at or above 1000), never modes. The single relaxation the product
 ever performs is the mount front door's `o+x`
 (`relax_bpffs_traversal`, night-depth-hardening-gems-1): one bit on
 the mount root so a hand-over recipient's doctor can reach the

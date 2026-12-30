@@ -98,10 +98,13 @@
 #[inline]
 fn read_mxcsr() -> u32 {
     let mut mxcsr: u32 = 0;
-    // SAFETY: the asm only stores the FP control register into a
-    // register-held pointer to this local — no memory write, no stack
-    // use (options(nostack)), and the flags it reads are not the
-    // caller's flags (preserves_flags).
+    // SAFETY: `stmxcsr` writes exactly the 4 control bytes through
+    // the pointer handed to it — this function's own `u32` local,
+    // initialized and naturally 4-byte aligned, which satisfies the
+    // instruction's operand rule. No other memory is touched, no
+    // stack use (options(nostack)), and the flags it reads are not
+    // the caller's flags (preserves_flags). The pointer never escapes:
+    // it lives in a register for the duration of the asm only.
     unsafe {
         core::arch::asm!(
             "stmxcsr [{mxcsr_ptr}]",
@@ -113,14 +116,19 @@ fn read_mxcsr() -> u32 {
 }
 
 /// Write the x86-64 SSE control word (`ldmxcsr`, memory operand —
-/// same barrier discipline as [`read_mxcsr`]).
+/// same barrier discipline as [`read_mxcsr`]). The caller must pass
+/// a VALID MXCSR image: a value [`read_mxcsr`] returned, with at
+/// most the FTZ bit changed.
 #[cfg(all(target_arch = "x86_64", not(any(miri, kani))))]
 #[inline]
 fn write_mxcsr(bits: u32) {
-    // SAFETY: the asm only loads the FP control register from a
-    // register-held pointer to this local — no memory write, no stack
-    // use, no flags clobber; the register round-trips the caller's
-    // bits unchanged.
+    // SAFETY: `ldmxcsr` reads exactly the 4 bytes at the pointer —
+    // this call's `u32` argument, naturally 4-byte aligned — and
+    // writes no memory, uses no stack (options(nostack)), and clobbers
+    // no flags. The one real hazard is the VALUE: loading a word with
+    // reserved bits set (anything that is not a register image) raises
+    // #GP, so the contract above is load-bearing — every caller in
+    // this module is a read-modify-write over [`read_mxcsr`].
     unsafe {
         core::arch::asm!(
             "ldmxcsr [{mxcsr_ptr}]",

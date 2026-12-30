@@ -527,11 +527,14 @@ Two measurements, both through the real VoicePool render path:
 ## The law
 
 `VoicePool` construction now pins the calling thread's control word
-(one write per pool, never per sample): FTZ + DAZ on x86-64 (MXCSR
-bits 15 and 6), FZ on AArch64 (FPCR bit 24) — the architecture
-defines FZ as flushing denormalized input operands AND output
-results for scalar and vector f32, the DAZ+FTZ pair in one word, so
-the policy is symmetric by specification across both shipped lanes.
+(one write per pool, never per sample): FTZ on x86-64 (MXCSR bit
+15, flush denormal results), FZ on AArch64 (FPCR bit 24) — the same
+output-flush contract in each architecture's control word, so the
+policy is symmetric by specification across both shipped lanes. DAZ
+(MXCSR bit 6, input flush) is NOT part of the law: rendering with
+FTZ+DAZ produced hashes identical to FTZ-only on every preset ×
+rate (the rates audit, DIFF_COUNT 0), so the law pins the bit the
+bytes obey — FTZ (`src/engine/denormals.rs` is the file of truth).
 Rounding mode and exception masks are preserved (read-modify-write).
 The audio callback thread is untouched by design. The full-IEEE
 branch (pin the bits clear) was measured and rejected: it keeps the

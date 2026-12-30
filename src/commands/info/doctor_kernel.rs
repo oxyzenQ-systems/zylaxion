@@ -68,9 +68,9 @@ pub(super) fn kernel_station(root: bool) -> bool {
             &crate::output::kv(
                 "Root:",
                 &if root {
-                    crate::output::warn_line("YES — the session the verdicts describe")
+                    crate::output::ok_bold("YES")
                 } else {
-                    "NO".to_string()
+                    crate::output::warn_bold("NO")
                 },
             )
             .to_string(),
@@ -79,22 +79,22 @@ pub(super) fn kernel_station(root: bool) -> bool {
             crate::output::print_stdout_line(
                 &crate::output::kv(
                     "eBPF:",
-                    &crate::output::ok_line(&format!(
+                    &format!(
                         "{} ({} meets the 5.15 minimum)",
-                        kernel.verdict(),
+                        crate::output::ok_bold(kernel.verdict()),
                         kernel.release
-                    )),
+                    ),
                 )
                 .to_string(),
             );
         } else {
             crate::output::print_stdout_line(&crate::output::kv(
                     "eBPF:",
-                    &crate::output::fail_line(&format!(
+                    &format!(
                         "{} ({} is below the 5.15 minimum — zylaxion is eBPF-only, upgrade the kernel)",
-                        kernel.verdict(),
+                        crate::output::error_bold(kernel.verdict()),
                         kernel.release
-                    ))
+                    )
                 ).to_string());
             ok = false;
         }
@@ -107,7 +107,7 @@ pub(super) fn kernel_station(root: bool) -> bool {
                 &format!(
                     "{} ({})",
                     if kernel.btf {
-                        crate::output::ok_line("present")
+                        crate::output::ok_bold("present")
                     } else {
                         crate::output::tip_line("absent")
                     },

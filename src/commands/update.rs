@@ -81,6 +81,14 @@ fn interpret_http_status(code: u16) -> &'static str {
 /// human message and returns. The caller exits 0 for those (informational
 /// flag). The euid-0 refusal exits 1 (night-improve-16, the module docs
 /// carry the contract).
+/// A failed update check: the bare reason on the labeled error lane,
+/// then exit 1 (the zyntralium contract — a check that could not
+/// answer is a failure a script must see, never a silent exit 0).
+fn fail(reason: &str) -> ! {
+    crate::output::error(reason);
+    std::process::exit(1);
+}
+
 pub fn run_check_update() {
     // Privilege guard first (night-improve-16, the zelynic placement):
     // refuse euid 0 before any network I/O — this is the one command
@@ -128,54 +136,40 @@ pub fn run_check_update() {
         Err(e) => {
             if e.kind() == std::io::ErrorKind::NotFound {
                 // night-improve-6: every failure rides the labeled lane.
-                crate::output::error("update check failed: curl is not available on PATH");
+                fail("curl is not available on PATH");
             } else {
-                crate::output::error(format!("update check failed: {e}"));
+                fail(&e.to_string());
             }
-            return;
         }
     };
 
     if !output.status.success() {
         let code = output.status.code().unwrap_or(-1);
-        crate::output::error(format!(
-            "update check failed: {}",
-            interpret_curl_exit(code)
-        ));
-        return;
+        fail(&interpret_curl_exit(code).to_string());
     }
 
     let raw = match String::from_utf8(output.stdout) {
         Ok(s) => s,
         Err(_) => {
-            crate::output::error("update check failed: response was not valid UTF-8");
-            return;
+            fail("response was not valid UTF-8");
         }
     };
 
     let (body, status_str) = match raw.rsplit_once('\n') {
         Some(pair) => pair,
         None => {
-            crate::output::error("update check failed: GitHub API response was malformed");
-            return;
+            fail("GitHub API response was malformed");
         }
     };
     let status: u16 = status_str.trim().parse().unwrap_or(0);
     if status != 200 {
-        crate::output::error(format!(
-            "update check failed: {}",
-            interpret_http_status(status)
-        ));
-        return;
+        fail(&interpret_http_status(status).to_string());
     }
 
     let latest_tag = match extract_tag_name(body) {
         Some(t) => t,
         None => {
-            crate::output::error(
-                "update check failed: could not parse latest release tag from GitHub response",
-            );
-            return;
+            fail("could not parse latest release tag from GitHub response");
         }
     };
 
@@ -188,15 +182,13 @@ pub fn run_check_update() {
     // action implied (an update exists), grey for the passive
     // informational shape — instead of bare white.
     let status_colored = match compare_versions(CURRENT_VERSION, &latest_tag) {
-        UpdateStatus::UpToDate => crate::output::ok_line("up to date"),
-        UpdateStatus::UpdateAvailable => crate::output::warn_line("update available"),
-        UpdateStatus::CurrentIsNewer => {
-            crate::output::tip_line("current is newer than latest release")
-        }
+        UpdateStatus::UpToDate => crate::output::ok_bold("up to date"),
+        UpdateStatus::UpdateAvailable => crate::output::warn_bold("update available"),
+        UpdateStatus::CurrentIsNewer => "current is newer than latest release".to_string(),
     };
     crate::output::print_stdout_line(&format!(
         "{}\n",
-        crate::output::section("zylaxion update check")
+        crate::output::section("zylaxion Update Check")
     ));
     crate::output::print_stdout_line(
         &crate::output::kv("Current:", &normalize_version(CURRENT_VERSION)).to_string(),

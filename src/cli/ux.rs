@@ -45,9 +45,13 @@ use clap::error::{ContextKind, ContextValue};
 use super::suggestion::closest_long_flag_ci;
 
 /// Canonical clap help-footer wording — appended by the bridge because
-/// clap's formatter skips it without an ArgAction::Help argument.
-fn help_footer() -> &'static str {
-    "For more information, try '--help'."
+/// clap's formatter skips it without an ArgAction::Help argument. The
+/// flag token rides the grey tier (the zyntralium footer shape).
+fn help_footer() -> String {
+    format!(
+        "For more information, try '{}'.",
+        crate::output::grey_err("--help")
+    )
 }
 
 /// Top-level-authority flags (the zelynic NIGHT-boost-12 lineage):

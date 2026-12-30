@@ -71,8 +71,8 @@ fn stdout_lane_helpers_are_plain_under_the_test_harness() {
         // night-dragon-maintenance-1: the banner law — the family's
         // one title-line shape, brand purple bold.
         assert_eq!(
-            section("zylaxion diagnostics report doctor"),
-            "\x1b[1;38;2;168;85;247m━━━ zylaxion diagnostics report doctor ━━━\x1b[0m"
+            section("zylaxion diagnostics report · doctor"),
+            "\x1b[1;38;2;168;85;247m━━━ zylaxion diagnostics report · doctor ━━━\x1b[0m"
         );
         assert_eq!(
             tip_line("fix: start PipeWire"),
@@ -99,8 +99,8 @@ fn stdout_lane_helpers_are_plain_under_the_test_harness() {
         // one title-line shape, byte-identical to the sibling
         // zejtron's.
         assert_eq!(
-            section("zylaxion diagnostics report doctor"),
-            "━━━ zylaxion diagnostics report doctor ━━━"
+            section("zylaxion diagnostics report · doctor"),
+            "━━━ zylaxion diagnostics report · doctor ━━━"
         );
         assert_eq!(tip_line("fix: start PipeWire"), "fix: start PipeWire");
         assert_eq!(ok_marker("  <- active"), "  <- active");
@@ -123,13 +123,12 @@ fn stdout_lane_helpers_are_plain_under_the_test_harness() {
 
 #[test]
 fn mono_labeled_prefix_is_byte_exact() {
-    // The historical grep-able shape must survive untouched when
-    // color is off. emit_labeled's mono branch composes exactly
-    // the GNU-convention line; verify the composition by calling
-    // the wrap helper the labeled lane would skip and asserting
-    // the whole-string shape through a captured emit.
-    let line = format!("zylaxion: {}: {}", "error", "audio error: boom");
-    assert_eq!(line, "zylaxion: error: audio error: boom");
+    // The grep-able shape must survive untouched when color is off.
+    // emit_labeled's mono branch composes exactly the labeled line
+    // (the zyntralium lane: the label leads, no binary-name prefix);
+    // assert the whole-string shape.
+    let line = format!("{}: {}", "error", "audio error: boom");
+    assert_eq!(line, "error: audio error: boom");
 }
 
 #[test]

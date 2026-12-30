@@ -87,10 +87,17 @@ pub(crate) struct BuildInfo {
     /// The one-line profile verdict (see [`profile_line`]).
     pub profile: String,
     /// The workspace dependency-set fingerprint (FNV-1a 64 over
-    /// Cargo.lock, see [`lock_hash`]).
+    /// Cargo.lock, see [`lock_hash`]). Provenance the build stamps and
+    /// the test suite pins (test/info/build_tests.rs); the doctor
+    /// report carries no row for it — the zyntralium doctor shape,
+    /// which this report follows byte for byte, has none — so no
+    /// release surface reads it today.
+    #[allow(dead_code)]
     pub lock_hash: String,
     /// Which clock answered the build-time stamp (see
-    /// [`epoch_source`]).
+    /// [`epoch_source`]). Same standing as [`Self::lock_hash`]: stamped,
+    /// tested, and carried for the surfaces that will read it.
+    #[allow(dead_code)]
     pub epoch_source: String,
 }
 

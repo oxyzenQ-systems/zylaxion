@@ -6,7 +6,8 @@
 //! All user-facing error and warning messages go through these helpers
 //! to guarantee a consistent prefix and one palette:
 //!
-//!   - errors:   `zylaxion: error: <message>` — bold red label, red body
+//!   - errors:   `error: <message>` — bold red label, red body (the
+//!     zyntralium labeled lane: no binary-name prefix)
 //!   - warnings: `zylaxion: warning: <message>` — bold yellow label, yellow body
 //!
 //! This matches the GNU coding-standard convention used by `gcc`,
@@ -72,6 +73,8 @@ const ERROR_BOLD_OPEN: &str = "\x1b[1;38;2;255;90;90m";
 const WARN_OPEN: &str = "\x1b[38;2;255;235;60m";
 /// Warning yellow, bold — the label token itself.
 const WARN_BOLD_OPEN: &str = "\x1b[1;38;2;255;235;60m";
+/// Status green, bold — a verdict word (`FULL-LIFE`, `YES`, `Ready:`).
+const OK_BOLD_OPEN: &str = "\x1b[1;38;2;80;250;123m";
 /// Brand purple `#A855F7`, bold — section headers.
 pub(crate) const BRAND_OPEN: &str = "\x1b[1;38;2;168;85;247m";
 /// Calm grey `#8B8B8B` — the passive-suggestion tier.
@@ -143,7 +146,8 @@ pub(crate) fn grey_err(msg: &str) -> String {
 
 /// Print an error message to stderr in the standard format.
 ///
-/// Format: `zylaxion: error: <message>\n` — bold red label, red body.
+/// Format: `error: <message>\n` — bold red label, red body (no
+/// binary-name prefix, the zyntralium labeled lane).
 /// Suggestion lines inside a multi-line body (`tip:`, `hint:`, `fix:`,
 /// possible-value lists, did-you-mean) ride the calm-grey tier; a tip
 /// quoting a runnable command (`'zylaxion ...`) rides the status-green
@@ -168,14 +172,14 @@ pub fn warning(msg: impl AsRef<str>) {
 /// color. Mono mode reproduces the exact plain prefix byte-for-byte.
 fn emit_labeled(label: &str, label_open: &str, body_open: &str, msg: &str) {
     if !color_enabled() {
-        emit(&format!("zylaxion: {label}: {msg}"));
+        emit(&format!("{label}: {msg}"));
         return;
     }
     let mut out = String::with_capacity(msg.len() + 64);
     for (i, line) in msg.lines().enumerate() {
         if i == 0 {
             out.push_str(&format!(
-                "{label_open}zylaxion: {label}:{RESET} {body_open}{line}{RESET}"
+                "{label_open}{label}:{RESET} {body_open}{line}{RESET}"
             ));
         } else {
             out.push_str(&wrap_body_line(line, body_open));
@@ -243,6 +247,36 @@ pub fn warn_line(text: &str) -> String {
         return text.to_string();
     }
     format!("{WARN_OPEN}{text}{RESET}")
+}
+
+/// A bold verdict word in the affirmative tier — the zyntralium
+/// report law: a row colors and emboldens only its verdict token
+/// (`FULL-LIFE`, `YES`, `Ready:`), the plain fact beside it stays
+/// plain. Same stdout gate as [`ok_line`].
+pub fn ok_bold(text: &str) -> String {
+    if !stdout_color_enabled() {
+        return text.to_string();
+    }
+    format!("{OK_BOLD_OPEN}{text}{RESET}")
+}
+
+/// A bold verdict word in the caution tier — [`warn_line`]'s weight
+/// twin for `NO` / `STALE` / `UNKNOWN` tokens and the `Warnings:`
+/// header.
+pub fn warn_bold(text: &str) -> String {
+    if !stdout_color_enabled() {
+        return text.to_string();
+    }
+    format!("{WARN_BOLD_OPEN}{text}{RESET}")
+}
+
+/// A bold verdict word in the failing tier — [`fail_line`]'s weight
+/// twin for `NOT SUPPORTED` / `NO` tokens.
+pub fn error_bold(text: &str) -> String {
+    if !stdout_color_enabled() {
+        return text.to_string();
+    }
+    format!("{ERROR_BOLD_OPEN}{text}{RESET}")
 }
 
 /// The report banner: the family's one title-line shape, the sibling

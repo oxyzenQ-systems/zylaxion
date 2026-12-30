@@ -3,8 +3,6 @@
 
 //! The `doctor` subcommand: the four-station system-health report.
 
-use std::process;
-
 use cpal::traits::{DeviceTrait, HostTrait};
 
 use super::alsa_guard::QuietAlsa;
@@ -23,7 +21,7 @@ use super::alsa_guard::QuietAlsa;
 pub fn cmd_doctor() {
     crate::output::print_stdout_line(&format!(
         "{}\n",
-        crate::output::section("zylaxion diagnostics report doctor")
+        crate::output::section("zylaxion diagnostics report · doctor")
     ));
 
     let mut ok = true;
@@ -59,7 +57,10 @@ pub fn cmd_doctor() {
     crate::output::print_stdout_line(
         &crate::output::kv(
             "Build:",
-            &crate::output::ok_line(&format!("FULL-LIFE (eBPF objects: {lane})")),
+            &format!(
+                "{} (eBPF objects: {lane})",
+                crate::output::ok_bold("FULL-LIFE")
+            ),
         )
         .to_string(),
     );
@@ -68,21 +69,11 @@ pub fn cmd_doctor() {
     );
     crate::output::print_stdout_line(&crate::output::kv("Commit:", &build.git_sha).to_string());
     crate::output::print_stdout_line(&crate::output::kv("Variant:", &build.variant).to_string());
-    crate::output::print_stdout_line(
-        &crate::output::kv(
-            // night-frontier-2B: the stamp names its own clock — the
-            // reproducible posture (SOURCE_DATE_EPOCH pinned) reads
-            // differently from a live wall-clock build.
-            "Built:",
-            &format!("{} ({})", build.build_time, build.epoch_source),
-        )
-        .to_string(),
-    );
+    crate::output::print_stdout_line(&crate::output::kv("Built:", &build.build_time).to_string());
     crate::output::print_stdout_line(
         &crate::output::kv("Rustc:", &build.rustc_version).to_string(),
     );
     crate::output::print_stdout_line(&crate::output::kv("Profile:", &build.profile).to_string());
-    crate::output::print_stdout_line(&crate::output::kv("Lock:", &build.lock_hash).to_string());
 
     // 1. Kernel / eBPF capability (night-improve-23, the eBPF-only
     //    floor): the whole station lives in doctor_kernel.rs now (the
@@ -301,21 +292,22 @@ pub fn cmd_doctor() {
         // warning tier with its rows — the caution block reads as one
         // yellow lane, scannable on a color terminal, byte-identical
         // plain otherwise.
-        crate::output::print_stdout_line(&crate::output::warn_line("Warnings:").to_string());
+        crate::output::print_stdout_line(&crate::output::warn_bold("Warnings:").to_string());
         for w in &warnings {
             crate::output::print_stdout_line(&crate::output::warn_bullet(w).to_string());
         }
     }
 
-    crate::output::print_stdout_line("");
+    // The zyntralium doctor contract: no summary verdict line and
+    // exit 0 always — the report is a diagnosis, the failing rows and
+    // the fix tips above ARE the verdict, and a script reads the
+    // kernel station's own rows (or `sig`) to gate. When the kernel
+    // station is clean, one bold Ready line names the verb to run.
     if ok {
-        crate::output::print_stdout_line(
-            &crate::output::ok_line("All checks passed — zylaxion is ready to run.").to_string(),
-        );
-    } else {
-        crate::output::print_stdout_line(
-            &crate::output::fail_line("Some checks failed — see above for fixes.").to_string(),
-        );
-        process::exit(1);
+        crate::output::print_stdout_line("");
+        crate::output::print_stdout_line(&format!(
+            "  {} Run 'zylaxion on' to start, 'zylaxion status' to read the session.",
+            crate::output::ok_bold("Ready:")
+        ));
     }
 }

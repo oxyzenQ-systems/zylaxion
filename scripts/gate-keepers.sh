@@ -163,7 +163,9 @@
 #       The engine's pre-rename name (every case variant), the
 #       pre-oQs-BW1 bot names and the pre-oQs Guard names are
 #       refused in the content AND the path of every living tracked
-#       file (night-oQs-1 added the path seat); the frozen records
+#       file (night-oQs-1 added the path seat, then the fold seat:
+#       a two-word name hard-wrapped across a line break, which a
+#       line-by-line grep cannot see); the frozen records
 #       (CHANGELOG.md, docs/audits, docs/archive) keep their era)
 #
 # Usage:
@@ -475,9 +477,11 @@ run_section 23 "Rust version sync" \
 #        The retired-name wall: a name the project renamed must never
 #        ride a living tracked file again — the engine's pre-rename
 #        name (every case variant), the pre-oQs-BW1 bot names, the
-#        pre-oQs Guard names. The frozen records (CHANGELOG.md,
-#        docs/audits, docs/archive) keep their era by law; the gate's
-#        own dictionary is the one self-exclusion.
+#        pre-oQs Guard names — in every file's content, line by line
+#        and with line breaks folded, and in every file's path. The
+#        frozen records (CHANGELOG.md, docs/audits, docs/archive)
+#        keep their era by law; the gate's own dictionary is the one
+#        self-exclusion.
 run_section 24 "Legacy names" \
         bash scripts/gates/check-legacy-names.sh
 

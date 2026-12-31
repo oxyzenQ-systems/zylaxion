@@ -12,7 +12,7 @@ attribution line can never ride a commit, and keep hunting in the
 five lanes of the first pass (stability, hygiene, optimization,
 security, LTS) with the same rule: skip what is at peak, name the
 instrument that closed every claim. The pass opened on `deb9bc8`; its
-last code change is `2de1ad9`, and this record follows it.
+last code change is `bb525ab`, and this record follows it.
 
 ## The commits (each one task, each one verified)
 
@@ -21,6 +21,7 @@ last code change is `2de1ad9`, and this record follows it.
 | `84eeea0` | `.github/workflows/release.yml` pins `softprops/action-gh-release` at `4b16ca36ffa0` (v3.1.1, published 2026-12-25). The pin had gone stale after the weekly dependency sweep, and the commit gate's section 3 refused every commit from a fresh clone until it moved | the sweep reports 112 kept, 0 healed; the target commit was resolved again by hand through the GitHub API (the v3.1.1 annotated tag dereferences to the same object the checker named) before the heal was kept |
 | `0575651` | gate-keepers section 24 refuses a retired name in the PATH of a living tracked file as well as in its content | eight cases run by hand against the gate (below); the previous shape passed a planted `docs/zactrix-notes.md` with empty content |
 | `2de1ad9` | `scripts/package/uninstall.sh` hands sudo an absolute, canonical path and runs a binary as root only when every component up to `/` is root-owned and not writable by group or other | a sixteen-check harness over seven cases, run with no real root (below); twelve of the same checks fail on the previous script |
+| `bb525ab` | `scripts/audit/cli-e2e.sh` resolves the binary under test to an absolute path when it is on `PATH`, before batch 6 reaches it through sudo; an explicit `ZY=` still overrides | the resolution expression checked in isolation in its three cases (on `PATH`, off `PATH`, overridden); the battery itself needs a real desktop and was not run |
 
 ## The instruments, run live (the evidence)
 

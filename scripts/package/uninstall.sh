@@ -10,7 +10,8 @@
 #   binary:    /usr/bin/, ~/.local/bin/
 #   oneshot:   /etc/systemd/system/zylaxion-attach.service
 #   hand-over: /etc/systemd/system/zylaxion-handover.{path,service}
-#   kernel:    the pinned tap (sudo zylaxion detach)
+#   kernel:    the pinned tap (sudo <absolute binary path> detach; only a
+#              root-safe binary is run as root — see the sweep below)
 #   legacy:  /etc/zylaxion/, ~/.config/zylaxion/ (config-era leftovers;
 #            night-improve-22 retired the config file — the binary no
 #            longer reads either directory, uninstall still cleans them)
@@ -101,9 +102,48 @@ echo ">> Uninstalling ${PROJECT_NAME}"
 # pinned tap outlives the binary otherwise — night-improve-23's detach
 # is the only clean unpinner. Best-effort: a host without the tap (or
 # without sudo) skips this and bpftool remains the manual escape hatch.
-if command -v "${PROJECT_NAME}" >/dev/null 2>&1; then
-    echo ">> detaching the kernel-side tap (best effort)"
-    sudo "${PROJECT_NAME}" detach 2>/dev/null ||         echo "   (detach skipped — no tap attached, or no sudo; manual: sudo bpftool path delete, or ignore: a reboot clears bpffs)"
+#
+# night-oQs-1 — the binary reaches sudo as an ABSOLUTE path, and only
+# when it is root-safe. sudo re-resolves a bare name through its own
+# PATH: under sudo's default secure_path a user-dir install is missed
+# and the detach silently never happens, and on a host whose sudoers
+# drops secure_path the name follows the CALLER's PATH, so a same-named
+# file planted earlier there would run as root. A binary that is not
+# root-owned, that group or other may write, or that sits under any
+# directory group or other may write (the directory's owner can swap
+# the file) is never run as root from here: the script prints the exact
+# command and the user runs it. The guard narrows the window; it cannot
+# close a swap that lands between the stat and the exec.
+detach_bin="$(command -v "${PROJECT_NAME}" 2>/dev/null || true)"
+
+root_safe_path() {
+    # root_safe_path <path>: every component from the path up to / is
+    # owned by root (uid 0) and writable by neither group nor other.
+    local path="$1" owner mode
+    while [[ -n "${path}" ]]; do
+        owner="$(stat -Lc %u -- "${path}" 2>/dev/null || printf '?')"
+        mode="$(stat -Lc %a -- "${path}" 2>/dev/null || printf '?')"
+        [[ "${owner}" == "0" && "${mode}" =~ ^[0-7]+$ ]] || return 1
+        (( (8#${mode} & 8#022) == 0 )) || return 1
+        [[ "${path}" == "/" ]] && return 0
+        path="$(dirname -- "${path}")"
+    done
+    return 1
+}
+
+if [[ -n "${detach_bin}" && -x "${detach_bin}" ]]; then
+    detach_bin="$(readlink -e -- "${detach_bin}" 2>/dev/null || printf '%s' "${detach_bin}")"
+    if root_safe_path "${detach_bin}"; then
+        echo ">> detaching the kernel-side tap (best effort)"
+        sudo "${detach_bin}" detach 2>/dev/null ||
+            echo "   (detach skipped — no tap attached, or no sudo; manual: sudo bpftool path delete, or ignore: a reboot clears bpffs)"
+    else
+        echo ">> the kernel-side tap was NOT detached: ${detach_bin} is not root-safe"
+        echo "   (not root-owned, writable by group/other, or under a writable directory)"
+        echo "   this script never runs such a binary as root. To detach, run it yourself:"
+        echo "     sudo ${detach_bin} detach"
+        echo "   (or: sudo bpftool path delete, or ignore: a reboot clears bpffs)"
+    fi
 fi
 
 case "${MODE}" in

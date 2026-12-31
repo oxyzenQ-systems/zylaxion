@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
+// The zero-warning law rides every crate root the tree compiles
+// (night-oQs-1): a warning here fails the build in every lane, with
+// or without -D warnings.
+#![deny(warnings)]
+
 //! Sanity test for the v5.0.0 micro-randomization: render two voices
 //! with the SAME profile and verify their waveforms differ. Before
 //! v5.0.0 the waveforms were bit-identical (deterministic synthesis

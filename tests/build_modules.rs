@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
+// The zero-warning law rides every crate root the tree compiles
+// (night-oQs-1): a warning here fails the build in every lane, with
+// or without -D warnings.
+#![deny(warnings)]
+
 //! The build-script modules' dormant-test fix (night-zen-lts-Z-3).
 //!
 //! `build.rs` pulls `build/*.rs` in through `#[path]` modules — and

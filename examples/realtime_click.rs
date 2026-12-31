@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
+// The zero-warning law rides every crate root the tree compiles
+// (night-oQs-1): a warning here fails the build in every lane, with
+// or without -D warnings.
+#![deny(warnings)]
+
 //! Real-time click demo: triggers scancode 30 every 500 ms for 3 seconds.
 //!
 //! Run manually:

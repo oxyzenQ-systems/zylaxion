@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
+// The zero-warning law rides every crate root the tree compiles
+// (night-oQs-1): a warning here fails the build in every lane, with
+// or without -D warnings.
+#![deny(warnings)]
+
 //! night-netrunner-Z2: the proof-harness package's root (the sampled
 //! tier, the zelynic night-frontier-Z6 lineage adapted to this tree).
 //! The pure gain-law core and the clock core compile here from their

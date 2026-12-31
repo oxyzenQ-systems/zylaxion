@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
+// The zero-warning law rides every crate root the tree compiles
+// (night-oQs-1): a warning here fails the build in every lane, with
+// or without -D warnings.
+#![deny(warnings)]
+
 //! Quick sanity test: render N samples with and without the housing
 //! layer (mix=0) and verify the housing layer contributes audible
 //! energy. This is a one-off dev test, NOT a unit test — run with:

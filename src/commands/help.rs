@@ -149,19 +149,31 @@ pub(crate) fn render_reference(color: bool) -> String {
     push("    Provenance depth-matrix report: the embedded masked".into());
     push("    signature, verified layer by layer (exit 1 on any".into());
     push("    non-authentic verdict).".into());
+    push(grey("  zylaxion help [topic]"));
+    push("    The reference again, or one verb's help door — 'help on' prints".into());
+    push("    exactly what 'zylaxion on --help' prints. Bare, the whole reference.".into());
     push(String::new());
 
     push(brand("Global options:"));
+    // The reference order (the zyntralium shape): the root's help
+    // first, the note under it naming the verbs' own door.
     for (spelling, desc) in [
+        (
+            "-h, --help",
+            "This end-to-end reference (usage, commands, examples)",
+        ),
+        (
+            "",
+            "each verb carries its own: 'zylaxion on -h' (or 'zylaxion help on')",
+        ),
         (
             "-V, --version",
             "Print complete version and build information",
         ),
         (
             "    --check-update",
-            "Check the latest upstream GitHub release",
+            "Check the latest upstream GitHub release (refuses sudo)",
         ),
-        ("-h, --help", "Print this reference"),
     ] {
         let pad = 19usize.saturating_sub(spelling.len()).max(1);
         push(format!("  {}{}{}", grey(spelling), " ".repeat(pad), desc));

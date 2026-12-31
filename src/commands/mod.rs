@@ -31,6 +31,9 @@ pub mod stats;
 
 pub(crate) mod control_watch;
 pub(crate) mod help;
+/// The `help [topic]` verb's door (night-cybermaster-1): the
+/// reference bare, one verb's clap help with a topic.
+pub(crate) mod help_topic;
 pub mod info;
 pub(crate) mod player;
 pub mod update;

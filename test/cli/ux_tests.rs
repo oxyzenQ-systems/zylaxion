@@ -12,14 +12,17 @@ const FOOTER: &str = "For more information, try '--help'.";
 
 #[test]
 fn every_fatal_path_ends_with_exactly_one_footer() {
+    // A verb's verbatim `-h`/`--help` and the `help` word are help
+    // REQUESTS now (the local-help door, night-cybermaster-1) — they
+    // parse or render a door and never reach this list; the caps
+    // variants the door declines stay fatal.
     for argv in [
         vec!["zylaxion", "on", "--pres"],
-        vec!["zylaxion", "on", "--help"],
         vec!["zylaxion", "--CHECK-UPDATE"],
         vec!["zylaxion", "startt"],
         vec!["zylaxion", "on", "--PRESET", "x"],
         vec!["zylaxion", "preset", "--HELP"],
-        vec!["zylaxion", "help"],
+        vec!["zylaxion", "on", "--", "-h"],
     ] {
         let rendered = render_via_bridge(&argv);
         let count = rendered.matches(FOOTER).count();
@@ -49,10 +52,12 @@ fn clap_own_tip_is_never_duplicated() {
 
 #[test]
 fn root_only_flag_typed_at_subcommand_position_tips_the_authority() {
-    let rendered = render_via_bridge(&["zylaxion", "on", "--help"]);
+    // --check-update is the root-only flag the door has no reading
+    // for: typed under a verb it tips the root spelling, as before.
+    let rendered = render_via_bridge(&["zylaxion", "on", "--check-update"]);
     assert!(
-        rendered.contains("'zylaxion --help'"),
-        "help must redirect to the top-level surface: {rendered}"
+        rendered.contains("'zylaxion --check-update'"),
+        "the root-only flag must redirect to the top-level surface: {rendered}"
     );
 }
 
@@ -100,19 +105,72 @@ fn bare_short_version_spelling_tips_the_version_authority() {
     assert_eq!(rendered.matches("tip:").count(), 1, "one tip: {rendered}");
 }
 
-/// The help word typed in the subcommand position tips the reference
-/// surface it means: `zylaxion help` is the universal first instinct,
-/// the help subcommand is disabled (night-improve-15's single-tier
-/// law), and clap's own subcommand engine has no close match for the
-/// word — the word-rescue table gives the instinct its redirect.
+/// The subcommand local-help door (night-cybermaster-1): a verb's
+/// verbatim `-h` is the help request it is — the door renders THAT
+/// verb's own clap door (its usage line, the help option), the way
+/// clap's native flag would; the bridge prints it on stdout, exit 0.
 #[test]
-fn help_word_in_the_subcommand_position_tips_the_reference() {
-    let rendered = render_via_bridge(&["zylaxion", "help"]);
+fn verb_level_h_renders_that_verb_own_help_door() {
+    let rendered = local_help_via_bridge(&["zylaxion", "attach", "-h"])
+        .expect("a verb's -h is a help request");
     assert!(
-        rendered.contains("'zylaxion --help'"),
-        "the help word must tip the reference surface: {rendered}"
+        rendered.contains("Usage: zylaxion attach"),
+        "the door names the verb: {rendered}"
     );
-    assert_eq!(rendered.matches("tip:").count(), 1, "one tip: {rendered}");
+    assert!(
+        rendered.contains("-h, --help"),
+        "clap's own door shape: {rendered}"
+    );
+    assert!(
+        !rendered.contains("error:"),
+        "a help request is never an error: {rendered}"
+    );
+}
+
+/// `--help` is the long door, `-h` the summary — clap's own two-depth
+/// contract: the long render carries the verb's doc comment prose the
+/// summary leaves out.
+#[test]
+fn verb_level_long_help_renders_the_long_door() {
+    let short = local_help_via_bridge(&["zylaxion", "attach", "-h"]).unwrap();
+    let long = local_help_via_bridge(&["zylaxion", "attach", "--help"])
+        .expect("--help after a verb is a help request");
+    assert!(
+        long.len() > short.len(),
+        "the long door carries more than the summary: {long}"
+    );
+    assert!(
+        long.contains("Usage: zylaxion attach"),
+        "the long door names the verb too: {long}"
+    );
+}
+
+/// The door declines every shape that is not a verbatim verb-level
+/// help request: a `-h` past the escape hatch is a value-slot error,
+/// another flag stays an error, a caps variant is the authority
+/// table's work, and a parse that succeeds never reaches the bridge.
+#[test]
+fn local_help_door_declines_every_other_shape() {
+    assert!(
+        local_help_via_bridge(&["zylaxion", "on", "--", "-h"]).is_none(),
+        "a -h past the escape hatch is not a help request"
+    );
+    assert!(
+        local_help_via_bridge(&["zylaxion", "on", "--pres"]).is_none(),
+        "another unknown flag is an error"
+    );
+    assert!(
+        local_help_via_bridge(&["zylaxion", "on", "--HELP"]).is_none(),
+        "a caps variant is the authority table's work, not the door's"
+    );
+    assert!(
+        local_help_via_bridge(&["zylaxion", "-h"]).is_none(),
+        "the root's -h parses as the help field and never reaches the bridge"
+    );
+    assert!(
+        local_help_via_bridge(&["zylaxion", "help"]).is_none(),
+        "the help word parses as the help verb"
+    );
 }
 
 #[test]

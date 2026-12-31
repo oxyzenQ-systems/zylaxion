@@ -20,11 +20,17 @@
 //! surface: `-V` is a global field, so every position prints the same
 //! report from the same site.
 //!
-//! The help surface is the zelynic single-tier law (night-improve-15):
-//! clap's auto help and its `help` subcommand are disabled — the only
-//! help surface is the curated reference in [`crate::commands::help`],
-//! dispatched from the [`Cli::help`] field. Subcommand-level `--help`
-//! is an unknown-argument error, never a second help wall.
+//! The help surface is the two-tier house law (night-cybermaster-1,
+//! the zyntralium reference shape): the top level is the ONE curated
+//! reference in [`crate::commands::help`], dispatched from the
+//! [`Cli::help`] field — clap's auto help flag and its auto `help`
+//! subcommand stay disabled so no second help wall is ever generated.
+//! The verbs own the second tier: `-h`/`--help` typed after a verb is
+//! a help REQUEST the error bridge answers with that verb's own clap
+//! door ([`ux::exit_clap_error`], exit 0), and the explicit
+//! [`Commands::Help`] verb is the same door by name — bare, the
+//! reference; with a topic, that verb's door
+//! ([`crate::commands::help_topic`]).
 //!
 //! Fatal parse errors render through [`ux`] (night-improve-19, the
 //! zelynic UX bridge lineage): brand-styled, one canonical footer,
@@ -167,7 +173,8 @@ mod tests;
 /// grey grammar tier for every flag spelling and command synopsis) into
 /// every surface clap renders — see `cli_styles` for the contract.
 /// The help flag is disabled here and redeclared as the [`Cli::help`]
-/// field below: one curated reference, the zelynic single-tier law.
+/// field below: one curated reference for the root (the verbs keep
+/// clap's own door, reached through the error bridge — see [`ux`]).
 #[derive(Parser)]
 #[command(
     name = "zylaxion",
@@ -181,12 +188,12 @@ mod tests;
 pub struct Cli {
     /// Print the end-to-end reference (commands, examples, flags)
     ///
-    /// Single-tier help surface (night-improve-15): the former clap
-    /// auto-help and its `help` subcommand are disabled; this field is
-    /// the only help surface, intercepted in `main` to print the
-    /// curated reference from `commands::help`. At subcommand level
-    /// (`zylaxion on --help`) there is no help flag at all — clap
-    /// answers unknown-argument with a suggestion, exit 2.
+    /// The root's one help surface (night-improve-15): clap's auto
+    /// help flag and `help` subcommand stay disabled; this field is
+    /// intercepted in `main` to print the curated reference from
+    /// `commands::help`. At subcommand level (`zylaxion on --help`)
+    /// the word is the verb's own help request — the error bridge
+    /// renders that verb's clap door, exit 0 (night-cybermaster-1).
     #[arg(short = 'h', long = "help", global = false)]
     pub help: bool,
     /// Print the version report (build facts, signature, depth matrix)
@@ -252,23 +259,28 @@ pub enum Commands {
     /// Set the master volume as a percent of the compiled default
     /// (100 = the laptop-speaker-tuned 5.5x gain).
     Volume {
-        /// Volume percent, 0 (silence) to 200 (the night-improve-27
-        /// safety cap). Above 200 the session gate refuses — values
-        /// that loud can damage speakers — unless `--force-this`
-        /// rides along, which lifts the ceiling to 10000 (the force
-        /// cap; anything past it is refused outright).
+        /// Volume percent, 0 (silence) to 200 (the safety cap). Above
+        /// 200 the session gate refuses — values that loud can damage
+        /// speakers — unless `--force-this` rides along, which lifts
+        /// the ceiling to 10000 (the force cap; anything past it is
+        /// refused outright).
+        ///
+        /// night-improve-27: the cap is a gate, not a parser limit.
         #[arg(long, short)]
         percent: u32,
         /// Override the 200% safety cap, up to the 10000 force
-        /// ceiling (night-improve-27). Above 10000 nothing passes.
+        /// ceiling. Above 10000 nothing passes.
+        ///
+        /// night-improve-27.
         #[arg(long)]
         force_this: bool,
     },
 
     /// Show the one-screen truth: kernel verdict, tap residency,
     /// player state, active posture — the master status report
-    /// (night-improve-24: the former `stats` verb merged in; the
-    /// deep read is `--verbose`).
+    ///
+    /// night-improve-24: the former `stats` verb merged in; the
+    /// deep read is `--verbose`.
     Status {
         /// Also print the kernel-side typing telemetry — the per-key
         /// counters the tap accumulated since attach, at zero
@@ -278,24 +290,32 @@ pub enum Commands {
         verbose: bool,
     },
 
-    /// Print system health diagnostic
+    /// Check host eBPF support and this binary's build facts — the
+    /// BUILD block (version, commit, variant, rustc, profile) leads,
+    /// the kernel/eBPF verdict and the audio device follow
     Doctor,
 
-    /// Render the provenance depth-matrix report
-    /// (night-signature-advanced-1): the four verification depths over
-    /// the masked signature layers — runtime identity, layer binding,
-    /// the blake3 anchor recompute, and the running image's own
-    /// self-hash fingerprint. Exit 2 when any depth fails, so release
-    /// lanes and scripts can gate on the verdict.
+    /// Render the provenance depth-matrix report: the four
+    /// verification depths over the masked signature layers — runtime
+    /// identity, layer binding, the blake3 anchor recompute, and the
+    /// running image's own self-hash fingerprint. Exit 1 when any
+    /// depth fails, so release lanes and scripts can gate on the
+    /// verdict.
+    ///
+    /// night-signature-advanced-1.
     Sig,
 
     /// Load and pin the eBPF tap (the kernel-side control plane).
-    /// Run under sudo — the one privileged surface; the pins are handed
-    /// to your user afterwards (night-improve-23).
+    /// Run under sudo — the one privileged surface; the pins are
+    /// handed to your user afterwards.
+    ///
+    /// night-improve-23.
     Attach,
 
     /// Unpin everything — after this, nothing of zylaxion remains in
-    /// the kernel (night-improve-23).
+    /// the kernel.
+    ///
+    /// night-improve-23.
     Detach,
 
     /// The internal stateless player (night-improve-23). Hidden: users
@@ -317,10 +337,26 @@ pub enum Commands {
     #[command(hide = true, name = "_play")]
     Play,
 
-    /// List available acoustic presets from the compiled registry
-    /// (night-improve-22: no config file — the registry is the source).
+    /// List available acoustic presets from the compiled registry.
+    ///
+    /// night-improve-22: no config file — the registry is the source.
     ListPresets,
 
     /// List available audio backends
     ListBackends,
+
+    /// Show the reference — the whole vocabulary, or one verb's help door
+    ///
+    /// The convention door every clap tool trains (night-cybermaster-1,
+    /// the zyntralium reference shape): bare, the same end-to-end
+    /// reference `--help` prints; with a topic, that verb's door —
+    /// `help on` prints exactly what `zylaxion on --help` prints. The
+    /// hidden vocabulary does not resolve (what the help hides, help
+    /// cannot name).
+    #[command(name = "help")]
+    Help {
+        /// The verb to describe. Omit it for the whole reference
+        #[arg(value_name = "TOPIC")]
+        topic: Option<String>,
+    },
 }

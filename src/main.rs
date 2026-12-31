@@ -159,6 +159,9 @@ fn main() {
             cli::Commands::Play => commands::player::cmd_play(),
             cli::Commands::ListPresets => commands::info::cmd_list_presets(),
             cli::Commands::ListBackends => commands::info::cmd_list_backends(),
+            cli::Commands::Help { topic } => {
+                commands::help_topic::handle_topic(topic.as_deref());
+            }
         },
         None => commands::info::cmd_overview(),
     }

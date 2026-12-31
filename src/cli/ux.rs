@@ -27,17 +27,21 @@
 //! so clap never injects the "to pass as a value" tip), no removed-
 //! subcommand or hidden-vocabulary rescues (zylaxion renamed no
 //! subcommand, and its one hidden verb — the `_play` player — is
-//! documented on the help reference, not a rescue candidate; the ONE
-//! subcommand-position rescue is the help word itself — `zylaxion
-//! help` tips the reference surface it means, because the help
-//! subcommand is disabled and the word would otherwise land
-//! tip-less), and no shadowed-suggestion rescue (the
-//! subcommand flag pools are two flags wide — a shadowing typo cannot
-//! clear the 0.7 bar against them). The flag-pool fallback walks argv
-//! to the failing subcommand so a subcommand-level caps typo
-//! (`zylaxion preset --PRESET`) rescues from the pool the user is
-//! actually in — the root-only pool the reference scores from would
-//! miss it.
+//! documented on the help reference, not a rescue candidate), and no
+//! shadowed-suggestion rescue (the subcommand flag pools are two flags
+//! wide — a shadowing typo cannot clear the 0.7 bar against them). The
+//! flag-pool fallback walks argv to the failing subcommand so a
+//! subcommand-level caps typo (`zylaxion preset --PRESET`) rescues from
+//! the pool the user is actually in — the root-only pool the reference
+//! scores from would miss it.
+//!
+//! The subcommand local-help door (night-cybermaster-1, the zyntralium
+//! reference shape): clap's help flag is disabled globally so the root
+//! owns ONE curated reference, which makes a verb's own `-h`/`--help`
+//! an UnknownArgument in clap's eyes. The bridge reads that shape as
+//! the help REQUEST it is — the verb's own clap door renders on
+//! stdout, exit 0 — and only every other error reaches the render
+//! below.
 
 use clap::CommandFactory;
 use clap::error::{ContextKind, ContextValue};
@@ -46,8 +50,10 @@ use super::suggestion::closest_long_flag_ci;
 
 /// Canonical clap help-footer wording — appended by the bridge because
 /// clap's formatter skips it without an ArgAction::Help argument. The
-/// flag token rides the grey tier (the zyntralium footer shape).
-fn help_footer() -> String {
+/// flag token rides the grey tier (the zyntralium footer shape). The
+/// help verb's unknown-topic block borrows the same footer (one
+/// canonical wording, one seat).
+pub(crate) fn help_footer() -> String {
     format!(
         "For more information, try '{}'.",
         crate::output::grey_err("--help")
@@ -57,12 +63,14 @@ fn help_footer() -> String {
 /// Top-level-authority flags (the zelynic NIGHT-boost-12 lineage):
 /// names whose appearance anywhere — root or subcommand position, any
 /// letter case — must tip the exact top-level spelling instead of the
-/// fuzzy rescue. `--help` is the single-tier help surface (root only,
-/// night-improve-15); `--check-update` is deliberately root-only
-/// (`global = false`); `--version` is the intercepted brand report.
-/// The lookup lowercases both sides (the rescue is for a typo'd
-/// INTENT, and `--HELP` typed at `zylaxion preset` level must reach
-/// the same authority `--help` reaches); the fuzzy engine is
+/// fuzzy rescue. The help spelling reaches this table only in a shape
+/// the local-help door declines (a caps variant, or a `-h` past the
+/// escape hatch) — the verbatim verb-level `-h`/`--help` is a help
+/// request the door answers first; `--check-update` is deliberately
+/// root-only (`global = false`); `--version` is the intercepted brand
+/// report. The lookup lowercases both sides (the rescue is for a
+/// typo'd INTENT, and `--HELP` typed at `zylaxion preset` level must
+/// reach the same authority `--help` reaches); the fuzzy engine is
 /// intent-blind on these (a bare `v` scores
 /// jaro_ci("v", "version") = 0.714 and clears the bar), this table is
 /// not.
@@ -86,48 +94,86 @@ fn top_level_flag_rescue(typed: &str) -> Option<&'static str> {
         .map(|(_, authority)| *authority)
 }
 
-/// Subcommand-word authorities: bare words typed in the subcommand
-/// position that name no verb, yet name the help surface itself.
-/// `zylaxion help` is the universal first instinct and clap answers
-/// "unrecognized subcommand" with no pointer (the help subcommand is
-/// disabled — night-improve-15's single-tier law); this one-row table
-/// gives that instinct its redirect. The tip rides the same
-/// SuggestedArg render as the flag table.
-const SUBCOMMAND_WORD_RESCUES: &[(&str, &str)] = &[("help", "zylaxion --help")];
-
-/// The subcommand-position word a typed verb must be redirected to,
-/// or `None` when it is not a help-word authority.
-fn subcommand_word_rescue(typed: &str) -> Option<&'static str> {
-    let needle = typed.trim().to_lowercase();
-    SUBCOMMAND_WORD_RESCUES
-        .iter()
-        .find(|(name, _)| *name == needle)
-        .map(|(_, authority)| *authority)
+/// The subcommand argv addresses: the first non-flag token, when it
+/// names a subcommand (zylaxion has one subcommand level, no nesting;
+/// a token that names no verb ends the walk). `None` when argv stops
+/// at the root. One walk, two consumers: the flag pool a rescue scores
+/// from, and the subcommand the local-help door renders.
+fn addressed_subcommand<'a>(
+    cmd: &'a clap::builder::Command,
+    argv: &[std::ffi::OsString],
+) -> Option<&'a clap::builder::Command> {
+    let tok = argv.iter().find_map(|tok| {
+        let tok = tok.to_string_lossy();
+        (!tok.starts_with('-')).then(|| tok.into_owned())
+    })?;
+    cmd.find_subcommand(&tok)
 }
 
 /// The long-flag pool of the command argv actually addresses: the root
-/// pool by default, the named subcommand's pool once argv names one
-/// (zylaxion has one subcommand level, no nesting).
+/// pool by default, the named subcommand's pool once argv names one.
 fn failing_command_pool<'a>(
     cmd: &'a clap::builder::Command,
     argv: &[std::ffi::OsString],
 ) -> Vec<&'a str> {
-    let mut level = cmd;
-    for tok in argv {
-        let tok = tok.to_string_lossy().to_string();
-        if tok.starts_with('-') {
-            break; // flags never name a subcommand
-        }
-        match level.find_subcommand(&tok) {
-            Some(sub) => level = sub,
-            None => break,
-        }
-    }
-    level
+    addressed_subcommand(cmd, argv)
+        .unwrap_or(cmd)
         .get_arguments()
         .filter(|arg| !arg.is_hide_set())
         .filter_map(|arg| arg.get_long())
         .collect()
+}
+
+/// The subcommand local-help door.
+///
+/// When the error is an UnknownArgument for the verbatim `-h`/`--help`
+/// AND argv addresses a subcommand, the user asked THAT verb for help:
+/// the request renders the verb's own clap door — `-h` the summary,
+/// `--help` the long one, clap's own two-depth contract — instead of
+/// dying. The brand styles ride the clone explicitly: the derive hangs
+/// them on the root only, and a local render with clap's default
+/// palette would break the one-paint law this bridge keeps. `None` for
+/// every other error kind and every other token: a `-h` past the
+/// escape hatch (`--`) is a value-slot error, not a help request, and
+/// a token clap reports without argv carrying it verbatim (a short
+/// cluster's tail) proves nothing. The root's own `-h` never reaches
+/// this door — it parses as the `help` field before any error fires.
+fn subcommand_local_help(
+    e: &clap::Error,
+    cmd: &clap::builder::Command,
+    argv: &[std::ffi::OsString],
+) -> Option<clap::builder::StyledStr> {
+    if e.kind() != clap::error::ErrorKind::UnknownArgument {
+        return None;
+    }
+    let token = match e.get(ContextKind::InvalidArg) {
+        Some(ContextValue::String(s)) => s.as_str(),
+        _ => return None,
+    };
+    if token != "-h" && token != "--help" {
+        return None;
+    }
+    let dashdash_at = argv
+        .iter()
+        .position(|arg| arg.as_os_str() == std::ffi::OsStr::new("--"));
+    let token_at = argv
+        .iter()
+        .position(|arg| arg.as_os_str() == std::ffi::OsStr::new(token));
+    if let (Some(dd), Some(tp)) = (dashdash_at, token_at)
+        && tp > dd
+    {
+        return None;
+    }
+    let sub = addressed_subcommand(cmd, argv)?;
+    let mut sub = sub
+        .clone()
+        .bin_name(format!("zylaxion {}", sub.get_name()))
+        .styles(crate::cli::styles::styles());
+    Some(if token == "--help" {
+        sub.render_long_help()
+    } else {
+        sub.render_help()
+    })
 }
 
 /// Enrich a fatal parse error with the tip clap's case-sensitive
@@ -137,11 +183,9 @@ fn failing_command_pool<'a>(
 /// 1. clap's own tip stands — never duplicated, never replaced (the
 ///    shadowed-suggestion rescue the reference runs has no honest work
 ///    on a two-flag pool; see the module doc).
-/// 2. the authority tables — a root-only flag typed at subcommand
+/// 2. the authority table — a root-only flag typed at subcommand
 ///    position in any letter case (`zylaxion preset --HELP`) tips the
-///    exact top-level spelling, and the help word typed in the
-///    subcommand position (`zylaxion help`) tips the reference
-///    surface.
+///    exact top-level spelling.
 /// 3. the case-insensitive Jaro fallback over the FAILING command's
 ///    flag pool — fires only where clap was silent, so it can never
 ///    suggest a flag clap would have rejected for the same lowercase
@@ -154,24 +198,6 @@ fn enrich_unknown_arg_suggestion(
     cmd: &mut clap::builder::Command,
     argv: &[std::ffi::OsString],
 ) {
-    if e.kind() == clap::error::ErrorKind::InvalidSubcommand {
-        if e.get(ContextKind::SuggestedSubcommand).is_some()
-            || e.get(ContextKind::SuggestedArg).is_some()
-        {
-            return; // clap fired its own tip — the last word
-        }
-        let typed = match e.get(ContextKind::InvalidSubcommand) {
-            Some(ContextValue::String(s)) => s.clone(),
-            _ => return,
-        };
-        if let Some(authority) = subcommand_word_rescue(&typed) {
-            e.insert(
-                ContextKind::SuggestedArg,
-                ContextValue::String(authority.to_string()),
-            );
-        }
-        return;
-    }
     if e.kind() != clap::error::ErrorKind::UnknownArgument {
         return;
     }
@@ -210,24 +236,38 @@ fn enrich_unknown_arg_suggestion(
 /// one canonical footer and exit 2; the version surface keeps clap's
 /// exit 0 (its body is the shared version report, it carries no
 /// footer). Broken pipe is swallowed, matching clap's own exit()
-/// behavior.
+/// behavior. Two doors run before the render: a verb's own
+/// `-h`/`--help` is the help request it is (stdout, exit 0), then the
+/// version report for a parse that fails while argv carries `-V`.
 pub fn exit_clap_error(e: clap::Error) -> ! {
     let mut e = e;
     let mut cmd = super::Cli::command();
+    let argv = env_argv();
+    // The door reads the UNBUILT tree: `build()` is what propagates
+    // the root's global disable-help setting into every verb, and the
+    // clone the door renders must keep clap's own `-h, --help` row —
+    // the reference's door shape. The build follows, for the pool the
+    // enrichment scores from.
+    if let Some(help) = subcommand_local_help(&e, &cmd, &argv) {
+        let text = if crate::output::stdout_color_enabled() {
+            help.ansi().to_string()
+        } else {
+            help.to_string()
+        };
+        crate::output::print_stdout_raw(&text);
+        std::process::exit(0);
+    }
     cmd.build();
     // The version door (the zyntralium shape): clap's own flag is
     // disabled and -V is a global field, so a parse that still fails
     // while argv carries the flag verbatim — an unknown subcommand
     // beside it, say — answers with the report on stdout, exit 0,
     // never with an error about the flag itself.
-    if std::env::args()
-        .skip(1)
-        .any(|a| a == "-V" || a == "--version")
-    {
+    if argv.iter().any(|a| a == "-V" || a == "--version") {
         super::print_version_report();
         std::process::exit(0);
     }
-    enrich_unknown_arg_suggestion(&mut e, &mut cmd, &env_argv());
+    enrich_unknown_arg_suggestion(&mut e, &mut cmd, &argv);
     let rendered = e.format(&mut cmd).render();
     crate::output::print_stderr_render(&rendered);
     // The clap render ends with a bare newline; the append closes it
@@ -271,6 +311,23 @@ fn render_via_bridge(argv: &[&str]) -> String {
     enrich_unknown_arg_suggestion(&mut err, &mut cmd, &owned);
     let rendered = err.format(&mut cmd).render().to_string();
     strip_csi(&format!("{rendered}\n{}\n", help_footer()))
+}
+
+/// Drive the subcommand local-help door the way the bridge does,
+/// minus the print and the exit: `Some(rendered)` means the door
+/// fires (the verb's own clap door, plain text), `None` every shape it
+/// declines. argv carries argv[0] like `render_via_bridge`; the door
+/// itself scores the argv[0]-stripped vector production hands it.
+#[cfg(test)]
+fn local_help_via_bridge(argv: &[&str]) -> Option<String> {
+    use clap::Parser as _;
+    let err = super::Cli::try_parse_from(argv).err()?;
+    // The unbuilt tree, exactly as the bridge hands it (see
+    // exit_clap_error): the clone keeps clap's own `-h, --help` row.
+    let cmd = super::Cli::command();
+    let owned: Vec<std::ffi::OsString> =
+        argv.iter().skip(1).map(std::ffi::OsString::from).collect();
+    subcommand_local_help(&err, &cmd, &owned).map(|help| strip_csi(&help.to_string()))
 }
 
 /// The text of a rendered string with its CSI escape sequences

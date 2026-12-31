@@ -162,7 +162,8 @@
 #       scripts/gates/check-legacy-names.sh: the retired-name wall.
 #       The engine's pre-rename name (every case variant), the
 #       pre-oQs-BW1 bot names and the pre-oQs Guard names are
-#       refused in every living tracked file; the frozen records
+#       refused in the content AND the path of every living tracked
+#       file (night-oQs-1 added the path seat); the frozen records
 #       (CHANGELOG.md, docs/audits, docs/archive) keep their era)
 #
 # Usage:

@@ -137,7 +137,7 @@ sections. The sections and their home gates:
 | 21 | Markdown lint (markdownlint-cli2, repo `.markdownlint.json`; frozen records excluded; skips without the tool) | `markdownlint-cli2` |
 | 22 | Python lint + format (ruff check E4/E7/E9/F/I under `.ruff.toml`, then `ruff format --check`; skips without the tool) | `ruff` |
 | 23 | Rust version sync (rust-toolchain.toml channel = Cargo.toml rust-version = every workflow install pin) | `scripts/gates/check-rust-version-sync.sh` |
-| 24 | Legacy names (the engine's pre-rename name, the pre-oQs-BW1 bot names, the pre-oQs Guard names — every case variant; the frozen records keep their era) | `scripts/gates/check-legacy-names.sh` |
+| 24 | Legacy names (the engine's pre-rename name, the pre-oQs-BW1 bot names, the pre-oQs Guard names — every case variant, refused in the content and in the path of every living tracked file; the frozen records keep their era) | `scripts/gates/check-legacy-names.sh` |
 
 A new gate joins this table and the orchestrator in the same commit —
 a gate that is not wired is a wish, not a gate.

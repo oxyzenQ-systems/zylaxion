@@ -6,11 +6,18 @@
 # ZYLAXION LEGACY-NAMES GATE (night-cybermaster-1)
 #
 # The retired-name wall: a name the project has renamed must never
-# ride a LIVING tracked file again. Refused on content, everywhere:
+# ride a LIVING tracked file again. Refused on two seats:
 #   - the engine/architecture's pre-rename name, every case variant
 #     (the total rename made it oQs-ZADC — night-cybermaster-1);
 #   - the pre-oQs-BW1 bot names (AXP1, ZnQ, gitbot);
 #   - the pre-oQs Guard guard names (Dragon Guard, X Guard).
+# Each name is refused in the CONTENT of every living tracked file and
+# in the PATH of every living tracked file. The path seat exists
+# because the rename itself moved nineteen files by name: a file
+# NAMED after the old engine with clean content rides the tree exactly
+# like a content hit, and a wall that only reads content lets it in
+# (night-oQs-1 closed that gap: a planted path with clean content now
+# fails the wall, verified by hand against this gate).
 #
 # The frozen records keep their era by law — dated history is never
 # rewritten — so the scan excludes exactly the frozen sets:
@@ -27,7 +34,9 @@
 # so no committed hash can trip the wall by accident. The one
 # case-sensitive pattern is "X Guard": the capital X names the retired
 # CI guard, while a lowercase neighbor ("max guard") is prose, not a
-# name.
+# name. The path patterns are the same tokens with an optional
+# separator class for the two-word names, so dragon-guard.yml,
+# X_Guard.sh and "dragon guard" all read as the name.
 #
 # Usage: bash scripts/gates/check-legacy-names.sh
 
@@ -46,7 +55,19 @@ EXCLUDES=(
 hits="$(git grep -n -I -i -E 'zactrix|axp1|znq|gitbot|dragon guard' -- "${EXCLUDES[@]}" || true)"
 guard_hits="$(git grep -n -I -F 'X Guard' -- "${EXCLUDES[@]}" || true)"
 
-if [ -n "$hits" ] || [ -n "$guard_hits" ]; then
+# The path seat. Only the two frozen directories are excluded: a
+# retired token cannot name CHANGELOG.md or this gate, and this gate's
+# own path must stay visible to the wall like every other living path.
+PATH_EXCLUDES=(
+        ':!docs/audits'
+        ':!docs/archive'
+)
+path_hits="$(git ls-files -- "${PATH_EXCLUDES[@]}" \
+        | grep -i -E 'zactrix|axp1|znq|gitbot|dragon[-_. ]?guard' || true)"
+path_guard_hits="$(git ls-files -- "${PATH_EXCLUDES[@]}" \
+        | grep -E 'X[-_. ]?Guard' || true)"
+
+if [ -n "$hits" ] || [ -n "$guard_hits" ] || [ -n "$path_hits" ] || [ -n "$path_guard_hits" ]; then
         echo "LEGACY-NAMES FAIL:"
         if [ -n "$hits" ]; then
                 printf '%s\n' "$hits"
@@ -54,10 +75,14 @@ if [ -n "$hits" ] || [ -n "$guard_hits" ]; then
         if [ -n "$guard_hits" ]; then
                 printf '%s\n' "$guard_hits"
         fi
+        if [ -n "$path_hits" ] || [ -n "$path_guard_hits" ]; then
+                echo "  (in a tracked path)"
+                printf '%s\n' "${path_hits}" "${path_guard_hits}" | sed '/^$/d'
+        fi
         echo ""
         echo "  a retired name rides a living file — the rename is law:"
         echo "    the engine is oQs-ZADC, the bot is oQs-BW1, the guards are oQs Guard"
         exit 1
 fi
 
-echo "OK: no retired name rides a living file (the frozen records keep their era)"
+echo "OK: no retired name rides a living file's content or path (the frozen records keep their era)"

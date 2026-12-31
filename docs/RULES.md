@@ -335,7 +335,15 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   mainline / 6.8 noble GA runtime records, night-runner-1) and the
   mainline-head seat (`supermassive e2e - mainline head (the 7.4
   witness)`, kernel 7.4 on the pinned Ubuntu mainline artifacts,
-  night-cybermaster-1). No musl twins in the E2E matrix: glibc is the
+  night-cybermaster-1). The mainline-head seat is the frontier, and
+  its law is the owner's: it tracks the latest kernel.org mainline
+  RELEASE, never an `-rc`; it moves the day the next mainline release
+  has a frozen Ubuntu mainline build to pin (image and modules debs,
+  both sha256-pinned from the build directory's `CHECKSUMS`), and it
+  stays where it is until then. Checked on 2026-12-31: kernel.org's
+  latest release was still 7.4 (no 7.5, no 7.5-rc; the `v7.5` mainline
+  build directory did not exist), so the seat stays on 7.4. No musl
+  twins in the E2E matrix: glibc is the
   only libc the matrix ships.
 - **Reproducible release chain lane (night-depth-hardening-Z1):**
   `oQs Guard - Reproducible Release Chain` (reproducible.yml) runs

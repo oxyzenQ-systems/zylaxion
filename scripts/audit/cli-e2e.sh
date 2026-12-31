@@ -35,7 +35,11 @@
 
 set +e  # every failure IS a test case; the script never bails
 
-ZY="${ZY:-zylaxion}"
+# The binary under test. Resolved to an absolute path when the name is
+# on PATH (night-oQs-1): batch 6 reaches it through sudo, and sudo
+# re-resolves a bare name through ITS own PATH, not this shell's — an
+# explicit ZY=/path/to/binary still overrides the default.
+ZY="${ZY:-$(command -v zylaxion 2>/dev/null || echo zylaxion)}"
 BATCH="${1:-all}"
 
 r() { echo; echo "═══ $* ═══"; "$@"; echo "[exit=$?]"; }

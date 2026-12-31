@@ -38,8 +38,12 @@ fn reach_identity() -> (u32, u32) {
 
 /// Render the kernel/eBPF station and return its verdict: false when
 /// any row of the station failed (the floor, the mount, the reach,
-/// the ownership, lockdown, or the unprivileged-bpf posture).
-pub(super) fn kernel_station(root: bool) -> bool {
+/// the ownership, lockdown, or the unprivileged-bpf posture). Every
+/// remedy the station has rides the shared warnings collector as one
+/// `problem — remedy` sentence for the report's Warnings block (the
+/// zyntralium doctor shape): the rows state facts, the block states
+/// what to do about them.
+pub(super) fn kernel_station(root: bool, warnings: &mut Vec<String>) -> bool {
     let mut ok = true;
     // 1. Kernel / eBPF capability (night-improve-23, the eBPF-only
     //    floor): the input tap is a passive kernel-side probe on the
@@ -151,15 +155,12 @@ pub(super) fn kernel_station(root: bool) -> bool {
                     )
                     .to_string(),
                 );
-                crate::output::print_stdout_line(
-                    &crate::output::kv(
-                        "fix:",
-                        &crate::output::tip_line(
-                            "sudo chmod o+x /sys/fs/bpf (one command; attach does this \
-                             automatically whenever it has a desktop user to hand the pins to)",
-                        ),
-                    )
-                    .to_string(),
+                warnings.push(
+                    "the running identity cannot walk to the bpffs mount (mode 0700, the \
+                     Debian 13 default) — sudo chmod o+x /sys/fs/bpf (one command; attach \
+                     does this automatically whenever it has a desktop user to hand the \
+                     pins to)"
+                        .to_string(),
                 );
                 ok = false;
             } else if reach.pin_dir_present && !reach.pin_dir_traversable {
@@ -174,15 +175,11 @@ pub(super) fn kernel_station(root: bool) -> bool {
                     )
                     .to_string(),
                 );
-                crate::output::print_stdout_line(
-                    &crate::output::kv(
-                        "fix:",
-                        &crate::output::tip_line(
-                            "sudo chmod o+x /sys/fs/bpf/zylaxion (attach plants it 0755; \
-                             this one was tightened by hand)",
-                        ),
-                    )
-                    .to_string(),
+                warnings.push(
+                    "/sys/fs/bpf/zylaxion denies the walk to the running identity — \
+                     sudo chmod o+x /sys/fs/bpf/zylaxion (attach plants it 0755; this one \
+                     was tightened by hand)"
+                        .to_string(),
                 );
                 ok = false;
             } else if reach.pin_dir_present {
@@ -227,15 +224,11 @@ pub(super) fn kernel_station(root: bool) -> bool {
                             )
                             .to_string(),
                         );
-                        crate::output::print_stdout_line(
-                            &crate::output::kv(
-                                "fix:",
-                                &crate::output::tip_line(
-                                    "sudo zylaxion attach (heals in place — it hands the \
-                                     pins over without a detach cycle)",
-                                ),
-                            )
-                            .to_string(),
+                        warnings.push(
+                            "the control map is owned by another uid (the boot attach ran \
+                             before your login) — sudo zylaxion attach (heals in place: it \
+                             hands the pins over without a detach cycle)"
+                                .to_string(),
                         );
                         ok = false;
                     }
@@ -274,14 +267,11 @@ pub(super) fn kernel_station(root: bool) -> bool {
                 )
                 .to_string(),
             );
-            crate::output::print_stdout_line(
-                &crate::output::kv(
-                    "fix:",
-                    &crate::output::tip_line(
-                        "sudo mount -t bpf bpf /sys/fs/bpf (normally automatic)",
-                    ),
-                )
-                .to_string(),
+            warnings.push(
+                "BPF filesystem not mounted at /sys/fs/bpf — the pinned state store has \
+                 nowhere to live; mount it: sudo mount -t bpf bpf /sys/fs/bpf (normally \
+                 automatic)"
+                    .to_string(),
             );
             ok = false;
         }
@@ -334,14 +324,10 @@ pub(super) fn kernel_station(root: bool) -> bool {
                 )
                 .to_string(),
             );
-            crate::output::print_stdout_line(
-                &crate::output::kv(
-                    "fix:",
-                    &crate::output::tip_line(
-                        "choose a kernel lockdown mode that allows BPF (integrity or none)",
-                    ),
-                )
-                .to_string(),
+            warnings.push(
+                "kernel lockdown 'confidentiality' is active — the kernel withdraws BPF; \
+                 choose a lockdown mode that allows BPF (integrity or none)"
+                    .to_string(),
             );
             ok = false;
         }

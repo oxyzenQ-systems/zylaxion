@@ -34,11 +34,12 @@ pub fn cmd_doctor() {
     // fact row in the session group states the posture where the
     // zelynic reference puts it, and the report-level Warnings block
     // carries the consequence.
-    let mut warnings: Vec<&'static str> = Vec::new();
+    let mut warnings: Vec<String> = Vec::new();
     let root = crate::session::privilege::euid_is_root();
     if root {
         warnings.push(
-            "running as root — the verdicts above describe root's session, not yours; re-run without sudo",
+            "running as root — the verdicts above describe root's session, not yours; re-run without sudo"
+                .to_string(),
         );
     }
 
@@ -80,7 +81,7 @@ pub fn cmd_doctor() {
     //    LOC-gate split, a pure move) - one probe feeds both this
     //    report and the attach path, so the two surfaces can never
     //    drift.
-    if !super::doctor_kernel::kernel_station(root) {
+    if !super::doctor_kernel::kernel_station(root, &mut warnings) {
         ok = false;
     }
 
@@ -182,12 +183,9 @@ pub fn cmd_doctor() {
                     )
                     .to_string(),
                 );
-                crate::output::print_stdout_line(
-                    &crate::output::kv(
-                        "fix:",
-                        &crate::output::tip_line("export XDG_RUNTIME_DIR=/run/user/$(id -u)"),
-                    )
-                    .to_string(),
+                warnings.push(
+                    "$XDG_RUNTIME_DIR is not set — export XDG_RUNTIME_DIR=/run/user/$(id -u)"
+                        .to_string(),
                 );
                 ok = false;
             }
@@ -255,13 +253,8 @@ pub fn cmd_doctor() {
                 )
                 .to_string(),
             );
-            crate::output::print_stdout_line(
-                &crate::output::kv(
-                    "fix:",
-                    &crate::output::tip_line("start PipeWire or PulseAudio"),
-                )
-                .to_string(),
-            );
+            warnings
+                .push(format!("default output device ({name}) is present but not openable — start PipeWire or PulseAudio"));
             ok = false;
         }
         None => {
@@ -272,20 +265,17 @@ pub fn cmd_doctor() {
                 )
                 .to_string(),
             );
-            crate::output::print_stdout_line(
-                &crate::output::kv(
-                    "fix:",
-                    &crate::output::tip_line("start PipeWire or PulseAudio"),
-                )
-                .to_string(),
-            );
+            warnings
+                .push("no audio output device found — start PipeWire or PulseAudio".to_string());
             ok = false;
         }
     }
 
-    // The report-level Warnings block (the zelynic shape): cautions
-    // that belong to the whole report, rendered between the facts and
-    // the exit verdict.
+    // The report-level Warnings block (the zyntralium doctor shape):
+    // every problem the stations found, one `problem — remedy` sentence
+    // each, rendered between the facts and the exit verdict. The rows
+    // above state the facts; this block is the only place a remedy is
+    // printed, so a reader learns what to do in one place.
     if !warnings.is_empty() {
         crate::output::print_stdout_line("");
         // night-dragon-maintenance-4: the block's header rides the

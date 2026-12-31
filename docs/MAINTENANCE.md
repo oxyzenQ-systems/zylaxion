@@ -349,8 +349,8 @@ never the actor.
 The lane's third platform law is the expiry (night-independent-8,
 night-master-infra-1): a pull request the owner never blesses must
 not linger for months — it is the queue the owner asked to keep
-clean. The daily lane janitor (`lane-janitor.yml`, the Dragon
-Guard - Lane Janitor, the 03:30 UTC anchor, the zylaxium sibling's
+clean. The daily lane janitor (`lane-janitor.yml`, the
+oQs Guard - Lane Janitor, the 03:30 UTC anchor, the zylaxium sibling's
 shared-engine shape ported bit-to-bit) runs two passes in one run:
 the expiry pass (`scripts/ci/lane-expiry.sh`) closes every open
 chore/deps-YYYY-MM-DD pull request older than the expiry TTL

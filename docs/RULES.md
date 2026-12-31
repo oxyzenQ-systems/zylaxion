@@ -205,8 +205,8 @@ grep -rn 'scancode' src/ examples/ --include='*.rs' | \
   GitHub's native path filter) is gone (night-badas-6, the zelynic
   NIGHT-improve-13 lineage) and stays gone — unfiltered needs no
   detector at all.
-- **CLA/DCO acceptance gate (night-master-hardening-1):** `Dragon
-  Guard - CLA/DCO Gate` (cla-dco.yml, PR-triggered, read-only) holds
+- **CLA/DCO acceptance gate (night-master-hardening-1):** `oQs Guard -
+  CLA/DCO Gate` (cla-dco.yml, PR-triggered, read-only) holds
   the legal foundation the dual-license offer stands on: every pull
   request carries ONE of the two CLA.md section 6 acceptance options
   — a `Signed-off-by:` line on every commit (DCO style), or the

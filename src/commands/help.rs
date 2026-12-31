@@ -1,11 +1,14 @@
 // SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-//! The single help authority for `zylaxion -h` / `--help`
-//! (night-improve-15, the zelynic NIGHT-improve-3 single-tier lineage:
-//! clap's auto help and its `help` subcommand are disabled — this
-//! curated reference is the only help surface, and subcommand-level
-//! `--help` is an unknown-argument error, never a second help wall).
+//! The single help authority for `zylaxion -h` / `--help` / `help`
+//! (night-improve-15 opened the surface, night-cybermaster-1 brought
+//! it to the zyntralium reference shape): clap's auto help flag and
+//! its auto `help` subcommand stay disabled, so this curated reference
+//! is the only help WALL the root ever prints — the `help` verb bare
+//! prints these same bytes. The verbs own the second tier: their own
+//! `-h`/`--help` doors and `help <verb>` render clap's local help (see
+//! [`crate::cli::ux`] and [`super::help_topic`]).
 //!
 //! The integration-pin discipline is the zelynic one: every subcommand
 //! the CLI exposes must appear in the reference, and the group

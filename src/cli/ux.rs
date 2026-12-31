@@ -10,10 +10,10 @@
 //! the version surface exits 0. Every fatal CLI path renders through
 //! this module so all layers end identically — with exactly one
 //! canonical `For more information, try '--help'.` footer. clap cannot
-//! render that footer itself (the footer key comes from an
-//! ArgAction::Help argument; zylaxion's `--help` is a parsed field per
-//! the single-tier help law, night-improve-15), so the bridge appends
-//! the canonical wording itself — exactly once, never duplicated.
+//! render that footer itself at the root (the footer key comes from an
+//! ArgAction::Help argument; the root's `--help` is a parsed field,
+//! night-improve-15), so the bridge appends the canonical wording
+//! itself — exactly once, never duplicated.
 //!
 //! Rendering: clap errors are re-rendered with the command's brand
 //! styles (purple headers/usage, red error label, grey valid tips —

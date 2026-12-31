@@ -18,14 +18,15 @@
 //! through your speakers, through the kernel-side eBPF tap and
 //! low-latency audio via cpal / ALSA.
 //!
-//! # The Cosmic Dragon Engine (night-improve-21, the unified architecture)
+//! # The oQs-ZADC Engine (night-improve-21, the unified architecture)
 //!
 //! night-improve-21 collapses the six-crate workspace (oqs-zadc-engine,
 //! oqs-zadc-profiles, zylaxion-core, zylaxion-input, zylaxion-output,
-//! zylaxion) into ONE package — the cosmic dragon engine and
-//! architecture. `src/main.rs` is the ONLY file at the src root —
-//! bootstrap + dispatch; every concern lives in its own folder, the
-//! former crate boundaries now module boundaries:
+//! zylaxion) into ONE package — the oQs-ZADC engine and architecture
+//! (Zenlysium Adaptive Dynamic Curiosity, the one name the engine and
+//! the architecture share). `src/main.rs` is the ONLY file at the src
+//! root — bootstrap + dispatch; every concern lives in its own folder,
+//! the former crate boundaries now module boundaries:
 //!
 //! the engine body (synthesis + I/O):
 //!
@@ -35,7 +36,7 @@
 //!   oqs-zadc-engine)
 //! - [`audio`]     — the cpal sink and the SPSC ring bridge (the former
 //!   zylaxion-output)
-//! - [`core`]      — the Orchestrator, the dragon's spine: events ->
+//! - [`core`]      — the Orchestrator, oQs-ZADC's spine: events ->
 //!   engine -> audio (the former zylaxion-core; since night-improve-23
 //!   the events come from the kernel-side eBPF tap, and the KeyEvent
 //!   contract lives here)

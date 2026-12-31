@@ -13,7 +13,7 @@
 #   ./scripts/dev/version-to.sh                  # Show current version
 #
 # Single source of truth: the root Cargo.toml [package] version
-# (night-improve-21: one package, the cosmic dragon unification).
+# (night-improve-21: one package, the oQs-ZADC unification).
 # Files updated:
 #   Cargo.toml                     (the source of truth itself)
 #   Cargo.lock                     (every workspace member entry, cargo-synced)

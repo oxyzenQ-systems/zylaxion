@@ -54,7 +54,7 @@ runs).
 ## Project Structure
 
 ```
-src/                   — one package, the cosmic dragon engine
+src/                   — one package, the oQs-ZADC engine
   core/                — the orchestrator: wires key events to synthesis
   ebpf/                — the userspace eBPF loader: attach/pin/detach
                          (night-improve-23; the kernel-side source is ebpf/src)

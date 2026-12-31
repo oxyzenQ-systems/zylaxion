@@ -43,8 +43,8 @@ FOUND=0
 # Checked FIRST: a stray root module is a layout failure, not a size
 # one. The repo-root src/ holds exactly one .rs file at its root —
 # the entry point (main.rs or lib.rs).
-# night-improve-21: the six-crate workspace is gone — the cosmic
-# dragon unification moved every former crate into the repo-root src/
+# night-improve-21: the six-crate workspace is gone — the oQs-ZADC
+# unification moved every former crate into the repo-root src/
 # module tree, so the per-crate loop over crates/*/src is retired.
 # The policy now has exactly one subject: the unified crate at src/.
 ROOT_VIOLATIONS=0
@@ -70,7 +70,7 @@ check_src_root() {
 
 if [ -d src ]; then
         # the unified crate (night-improve-21): one repo-root src/, one
-        # entry file, the cosmic dragon shape
+        # entry file, the oQs-ZADC shape
         if [ -f src/main.rs ]; then
                 check_src_root src main.rs
         else

@@ -25,7 +25,7 @@ the tuning surface is judged by a headless audit harness, not by ear.
 The core these entries compose has a name: **oQs-ZADC** — the
 time-variant synthesis engine behind every keystroke, and the name of
 the whole procedural model (engine, profiles, presets, audit
-instrument). The unified package is **the cosmic dragon engine and
+instrument). The unified package is **the oQs-ZADC engine and
 architecture** (night-improve-21): the former six-crate workspace
 (oqs-zadc-engine, oqs-zadc-profiles, zylaxion-core, zylaxion-input,
 zylaxion-output, zylaxion) collapsed into ONE package at the repo

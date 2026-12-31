@@ -1,15 +1,16 @@
 # SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
-# night-improve-21: the cosmic dragon unification. The six-crate
+# night-improve-21: the oQs-ZADC unification (the one name the engine
+# and the architecture share). The six-crate
 # workspace (oqs-zadc-engine, oqs-zadc-profiles, zylaxion-core,
 # zylaxion-input, zylaxion-output, zylaxion) is now ONE package at the
-# repo root — the cosmic dragon engine and architecture. The former
+# repo root — the oQs-ZADC engine and architecture. The former
 # crate boundaries survive as the unified module tree:
 #
 #   src/engine/    <- oqs-zadc-engine   (the voice pool and its voices)
 #   src/profiles/  <- oqs-zadc-profiles (params, model, mechanical, tpt)
-#   src/core/      <- zylaxion-core    (the Orchestrator, the dragon's spine)
+#   src/core/      <- zylaxion-core    (the Orchestrator, oQs-ZADC's spine)
 #   src/ebpf/       <- zylaxion-input   (the kernel tap, night-improve-23)
 #   src/audio/     <- zylaxion-output  (cpal sink, SPSC ring bridge)
 #   src/{cli,commands,info,output,session}/ <- the former binary crate

@@ -41,7 +41,7 @@ What it does (all lanes verified in-situ):
    laws (night-cleaning-7, the zyntralium shape): shape (exactly one
    `[Released]` and one `[Unreleased]` heading, Released first, the
    pure ledger block — blank spacers + bare version lines down to
-   the next `## ` heading, the zone law this changelog needs for the
+   the next `##` heading, the zone law this changelog needs for the
    hand-authored version sections below the ledger; the two
    repairable shapes heal in place: a Released block stranded below
    `[Unreleased]` relocates, a version line stranded outside the

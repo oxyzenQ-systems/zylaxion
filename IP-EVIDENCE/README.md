@@ -13,8 +13,9 @@ with a verifiable creation history kept beside the code it belongs to.
 The layout:
 
 - `00-original-master/` - the original artwork bytes as they entered
-  the repository's history (the raw pick, extracted verbatim from the
-  commit that carried it).
+  the repository's history (the raw picks, extracted verbatim from
+  the commits that carried them: the 2026 origin pick and the 2027
+  master pick).
 - `01-design-iterations/` - superseded visual states, archived rather
   than deleted (the archive policy, section 4 of the governance
   standard); the git history remains the canonical chronology, these
@@ -31,7 +32,7 @@ The layout:
 - `manifests/` - the triple-hash manifests: BLAKE3, SHA-512, and
   SHAKE256 (64-byte output), one lane per algorithm family. The three
   manifests exclude each other by design; every other file under
-  `IP-EVIDENCE/` (nine files) is covered by all three.
+  `IP-EVIDENCE/` (eleven files) is covered by all three.
 - `timeline.md` - the chronological record, pinned to commits.
 
 Verification is mechanical and does not trust this page: run

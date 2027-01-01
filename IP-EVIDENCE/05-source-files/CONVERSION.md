@@ -43,6 +43,19 @@ Honesty notes, on purpose:
   by the three hash lanes, which pin the approved bytes, not a
   re-rendering of them.
 
+The 2027 upgrade (night-art-master-2, 2027-01-01): the owner's new
+pick (`00-original-master/zylaxion-logo-master-2027.png`, 1,168,642
+bytes, 1254x1254) is masked to the active master under the same
+1254x1254 / 68px round-corner law. The production run reused the
+approved master's alpha channel verbatim instead of re-deriving the
+mask - the corner geometry is the pinned mask itself, bit for bit,
+so no re-derivation can drift - with the new artwork's RGB composed
+underneath after the four corner squares verified content-free. The
+toolkit on the production host was PIL (numpy composition,
+ImageMagick absent there); the `magick` recipe above remains the
+toolkit law and reproduces the same shape on any host that carries
+it.
+
 The master is the owner's approved rendering of the original pick -
 one master, one recipe, no reinterpretations.
 

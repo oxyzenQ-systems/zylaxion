@@ -31,6 +31,11 @@ expression of each decision.
    record (this directory's evidence system), the triple-hash
    manifests, and the enforcement gate are installed; the freeze
    becomes a rule the build enforces, not a sentence in a document.
+7. **Approve the 2027 master upgrade** (this commit): the owner
+   picked the new plate from their own design work; the superseded
+   state archives under `01-design-iterations/` as iteration 3, the
+   raw pick joins the first pick under `00-original-master/`, and
+   the active master name is retained by owner call (no rename).
 
 <!-- ZYLAXION-DISCLAIMER -->
 <!--

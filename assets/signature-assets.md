@@ -110,7 +110,22 @@ implementation `b3sum` wraps — and `hashlib.shake_256` squeezed at
 the explicit 64-byte length). The logo's detached `.asc` stays
 outside the set, byte-identical.
 
-## the logo's detached signature (assets/zylaxion-original-logo-2026.png.asc)
+night-art-master-2 (2027-01-01) lands the owner's 2027 master pick:
+the active plate is replaced in place — the same
+`zylaxion-original-logo-2026.png` name, the same 1254x1254 canvas,
+the same 68px corner law — with the owner's new artwork. The raw
+pick is archived byte-exact at
+`IP-EVIDENCE/00-original-master/zylaxion-logo-master-2027.png`, the
+superseded state archives as iteration 3, and the house alpha
+channel is reused verbatim from the approved master, so the corner
+geometry is the pinned mask itself, not a re-derivation. The logo
+row below carries the new bytes; every other row of the signed set
+is untouched. The logo's detached `.asc` is withdrawn in the same
+change — the section below records the withdrawal state; the owner
+re-signs the new bytes locally and lands the fresh `.asc` as its
+own commit.
+
+## the logo's detached signature (withdrawn, pending the owner's re-sign)
 
 The master logo carries a fourth evidence lane the sidecar set does
 not and cannot own: a detached OpenPGP signature made by the
@@ -137,17 +152,20 @@ release tarballs and the commit signatures use, no keyserver trip
 required. The `.asc` itself stays OUTSIDE the three sidecars and
 the signed set on purpose: a signature over the logo is evidence
 ABOUT the PNG, not an image or a trust anchor, and the sidecars
-pin file bytes, not OpenPGP armor. The signature was cut at the
-owner's console on 2026-12-15 (commit `6b1ba6d`, the same commit
-that carries the `.asc`) with
-`gpg --local-user ... --armor --detach-sign`; re-signing is the
-same command, and a re-encoded logo needs a fresh signature in
-the same commit or the old `.asc` fails verification exactly as
-it should. Verified live before this section landed: the `.asc`
-checks Good against the pinned key in an isolated keyring, the
-signature packet binds via the SIGN-LOCAL subkey under the pinned
-master fingerprint, and all three sidecar lanes still pass over
-the unchanged signed set.
+pin file bytes, not OpenPGP armor.
+
+night-art-master-2 (2027-01-01) withdraws the detached signature:
+the owner's 2027 master pick replaced the signed bytes, and the
+`.asc` over the retired state was removed in the same change
+rather than left dangling — a stale signature fails verification
+exactly as it should, and a withdrawal states itself instead of
+pretending. The retired signature (cut 2026-12-15 at the owner's
+console, commit `6b1ba6d`) lives in the git history. The owner
+re-signs the new plate at their console with
+`gpg --local-user ... --armor --detach-sign` and lands the fresh
+`.asc` as its own commit — the same protocol the sibling estates
+run — and this section resumes its verification role the day that
+commit lands.
 
 Tools: `cargo install b3sum` (the BLAKE3 team's canonical CLI),
 `sha512sum` (coreutils), and any SHA-3 implementation with an
@@ -167,7 +185,7 @@ python3 -c "import hashlib,sys; bad=[p for l in open('assets/signature.shake256'
 | gpg/maintainer-9877FF11433117A3.asc | 2,395 | `ed1bc60b5ef7abbdb6dc281af7111ba6b7cb0769c9c97221f681407cdf25bb89` |
 | gpg/pinned-maintainer-fpr.txt | 40 | `82e5cf3a2f5d54cde3ac6023c164444c6a0841b0c37a5aef2429cea95a05b14f` |
 | zylaxion-demo-status-verbose.png | 117,385 | `d187a3784ff44c42f6c9b7735e200d74b6681958485cb27c93ccb3e136a0c28b` |
-| zylaxion-original-logo-2026.png | 1,347,996 | `31081091ede857e08a78ba2fe9e923fac71bbb52e1c08679c53719f195286837` |
+| zylaxion-original-logo-2026.png | 1,175,715 | `5e860e1c2c2eef36b58b651ac3222b1cdb9dc1d7ce6ef883510d81c7aa272d01` |
 
 night-business-1 (2026-12-01): the three donation QR codes left the
 tree and this signed set — their addresses are retired and the wallets

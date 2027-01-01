@@ -693,6 +693,24 @@ v80.0.0-alpha.1
   Versioned 1.0 with the estate's revision grammar; the documentation
   map and CONTRIBUTING's reporting list carry the pointers.
 
+- night-art-master-2: the owner's 2027 master pick replaces the
+  active logo plate in place — same `zylaxion-original-logo-2026.png`
+  name (no rename), same 1254x1254 canvas and 68px corner law, the
+  house alpha channel reused verbatim so the corner geometry is the
+  pinned mask itself (3,824 transparent pixels; the four corner
+  squares verified content-free before the clip; the interior RGB
+  identical to the owner's upload). The superseded state archives as
+  iteration 3, the raw pick joins `00-original-master/` as
+  `zylaxion-logo-master-2027.png`, the `02-selected-master` twin
+  stays byte-identical to the active asset, all three assets sidecar
+  lanes regenerate over the new bytes, and the logo's detached `.asc`
+  is withdrawn for the owner's local re-sign (its section records the
+  withdrawal; the fresh `.asc` lands as the owner's own commit). The
+  evidence prose tells the 2027 story (timeline, decisions, human
+  record, conversion recipe, the evidence README's file count), and
+  HUMAN-RECORD's stale release-key name (the retired primary's anchor
+  file) is corrected to the LTS key in the same change.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

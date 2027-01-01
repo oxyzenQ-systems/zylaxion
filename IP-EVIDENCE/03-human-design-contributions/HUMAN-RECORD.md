@@ -20,6 +20,12 @@ tooling executing the mechanical steps those choices specified.
 - The upgrade approvals: the owner approved the two recorded upgrade
   passes over the master (commits `2543e0e` and `ba32e02`), the last
   of which produced the approved bytes active today.
+- The 2027 master pick: the owner selected the new plate from
+  their own design work and ordered the in-place upgrade at this
+  commit (night-art-master-2): the raw pick archived byte-exact
+  beside the first pick under `00-original-master/`, the superseded
+  state archived as iteration 3, the active master name retained
+  by owner call (no rename).
 - The evidence decisions: the owner extended the asset proof to the
   three-lane sidecar standard at commit `61a3a86`, and declared the
   approved master permanent for the project's lifetime under the
@@ -28,7 +34,7 @@ tooling executing the mechanical steps those choices specified.
 
 No external party contributed to the identity's design; the
 repository's signed commits and the owner's release key
-(`assets/gpg/maintainer-47A50AEF4B65AAC2.asc`) carry the attribution
+(`assets/gpg/maintainer-9877FF11433117A3.asc`) carry the attribution
 record.
 
 <!-- ZYLAXION-DISCLAIMER -->

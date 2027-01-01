@@ -61,7 +61,12 @@ width 260px. Its bytes — and every other image and trust anchor in
 identity's provenance record — the raw pick, the archived iterations,
 the byte-identical master twin, and the commit-pinned timeline —
 lives under [`IP-EVIDENCE/`](../IP-EVIDENCE/README.md) and is frozen
-by [`MASTER-ASSET-GOVERNANCE.md`](MASTER-ASSET-GOVERNANCE.md).
+by [`MASTER-ASSET-GOVERNANCE.md`](MASTER-ASSET-GOVERNANCE.md). The
+2027 master pick (night-art-master-2) replaced the plate's artwork
+in place — same name, same 1254x1254 canvas, same 68px corner law,
+the house alpha reused verbatim — with the superseded state archived
+as iteration 3 and the raw pick beside the first pick under
+`IP-EVIDENCE/00-original-master/`.
 
 ## Immutable Master (LTS Governance)
 
@@ -70,7 +75,10 @@ permanently frozen for the project's lifetime:
 
 - **No redesign** — no regeneration, replacement, or reinterpretation;
   geometry, proportions, emblem, colors, and visual character do not
-  move. LTS means no future redesign.
+  move. LTS means no future redesign. The one exception the standard
+  itself names — a documented, owner-approved identity change — has
+  fired once: the owner's 2027 master pick (night-art-master-2),
+  recorded in the evidence system's own chronology.
 - **Technical conversions only** — format and size changes that
   preserve the original visual identity are permitted; every export
   must reproduce the master, never reinterpret it.
@@ -80,10 +88,11 @@ permanently frozen for the project's lifetime:
   [`IP-EVIDENCE/00-original-master/`](../IP-EVIDENCE/README.md) and
   [`IP-EVIDENCE/01-design-iterations/`](../IP-EVIDENCE/README.md).
   The master landed whole at `15e86a0` (the v80.5.9
-  release) and nothing has superseded it since; if a future pass
-  ever retires an asset, the commit chain keeps every earlier
-  iteration retrievable forever, and the active `assets/` set carries
-  only the master.
+  release) and stood unsuperseded until the owner's 2027 pick
+  (night-art-master-2) replaced the plate in place; the commit chain
+  keeps every earlier iteration retrievable forever — the superseded
+  2026 bytes live as iteration 3 — and the active `assets/` set
+  carries only the master.
 - **Provenance is time plus bytes** — the commit chain dates every
   change, and the three evidence sidecars
   (`assets/signature.b3sum`, `signature.sha512sum`,

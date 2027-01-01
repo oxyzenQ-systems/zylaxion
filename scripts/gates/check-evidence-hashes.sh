@@ -78,7 +78,7 @@ echo "  evidence structure: 12 files + the active master present"
 # current directory, so the check runs from IP-EVIDENCE/, the same
 # base the generator wrote the paths against.
 if (cd "${EVIDENCE_DIR}" && b3sum -c manifests/BLAKE3SUMS >.verify-b3.out 2>&1); then
-	echo "  BLAKE3 lane: 9/9 files OK"
+	echo "  BLAKE3 lane: $(grep -c . "${EVIDENCE_DIR}/manifests/BLAKE3SUMS")/$(grep -c . "${EVIDENCE_DIR}/manifests/BLAKE3SUMS") files OK"
 else
 	cat "${EVIDENCE_DIR}/.verify-b3.out"
 	fail_line "BLAKE3 lane mismatch - regenerate with scripts/dev/generate-evidence-manifests.sh after a documented change, or restore the bytes"
@@ -87,7 +87,7 @@ rm -f "${EVIDENCE_DIR}/.verify-b3.out"
 
 # 3. The SHA-512 lane.
 if (cd "${EVIDENCE_DIR}" && sha512sum -c --quiet manifests/SHA512SUMS); then
-	echo "  SHA-512 lane: 9/9 files OK"
+	echo "  SHA-512 lane: $(grep -c . "${EVIDENCE_DIR}/manifests/SHA512SUMS")/$(grep -c . "${EVIDENCE_DIR}/manifests/SHA512SUMS") files OK"
 else
 	fail_line "SHA-512 lane mismatch"
 fi

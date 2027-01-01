@@ -19,9 +19,14 @@ exact blob sizes at the pinned commits.
 | 2026-11-29 | `61a3a86` | The asset evidence standard goes three-lane: the signature sidecars (BLAKE3, SHA-512, SHAKE256 at a 64-byte output) pin every active asset, the master included. |
 | this commit | this commit | The asset-governance standard is adopted for this project (`docs/MASTER-ASSET-GOVERNANCE.md`): the master is frozen for the project's lifetime, the provenance record is built from git-pinned bytes (this directory), and the triple-hash manifests go under gate enforcement (`scripts/gates/check-evidence-hashes.sh`, gate-keepers section 15). |
 
+| 2027-01-01 | this commit | The owner's 2027 master pick replaces the active plate in place (night-art-master-2): new artwork on the same 1254x1254 canvas and 68px corner law, the house alpha reused verbatim; the superseded state archives as iteration 3 and the raw pick joins `00-original-master/` as `zylaxion-logo-master-2027.png`; the active name is retained (no rename) and the logo's detached `.asc` is withdrawn for the owner's local re-sign. |
+
 From this commit forward, the master identity is immutable by rule
 and by gate: any edit to the selected master, its active copy, or any
-evidence byte turns the gate red before it can reach `main`.
+evidence byte turns the gate red before it can reach `main` — the
+governance standard's own healing recipe names the one sanctioned
+event, the documented owner-approved identity change this row
+records.
 
 <!-- ZYLAXION-DISCLAIMER -->
 <!--

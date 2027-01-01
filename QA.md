@@ -47,20 +47,11 @@ that activates it, not to add a second crate doing the same job.
 
 ## Q2 — What exactly does `-V` / `--version` print, and why that shape?
 
-The zelynic reference contract
-(`src/cli/`, night-improve-13):
-
-```
-zylaxion: v<version>
-Keyboard sound for Linux, decided in the kernel, synthesized in pure math. A passive eBPF input tap hears every keystroke; the zero-sample procedural engine voices it. Boring and stealth.
-Build: local-linux-amd64-gnu (<short-sha or unknown>)
-Build-time: YYYY-MM-DD HH:MMZ
-Signature: Pure eBPF builtin — Official Build by rezky_nightky (oxyzenQ)
-Depth-matrix: fp=<16-hex> status=verified anchor=b3:<64-hex> layers=d0:masked-words,d1:masked-words,d2:dual-fingerprint,d3:blake3-anchor (runtime depths; d4/d5 ride zylaxion sig)
-Copyright (c) 2025-2027 rezky_nightky (oxyzenQ)
-License: AGPL-3.0-only OR LicenseRef-Commercial
-Source: https://github.com/oxyzenQ-systems/zylaxion
-```
+The zelynic reference contract (`src/cli/`, night-improve-13) is
+pinned line by line in [RULES.md's Version & Update Command
+law](RULES.md) — one home for the exact format, the unit tests in
+`test/cli/version_report_tests.rs` beside the source they pin. The
+shape, line by line:
 
 - The `Build:` label comes from the canonical label chain
   (`src/info/build.rs`): the `ZYLAXION_BUILD` env

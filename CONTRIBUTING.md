@@ -15,17 +15,11 @@ ride on the [Contributor License Agreement](CLA.md): it grants the
 Owner the right to relicense your Contribution — including into the
 commercial lane — while you keep full copyright of your own work.
 There is no separate document to sign: the DCO-style `Signed-off-by:`
-line is the acceptance. Sign every commit with `git commit -s` (the
-flag appends the line from your configured git identity), or comment
-`I have read the CLA and I agree` on the pull request. The full terms
-and the acceptance options live in [CLA.md](CLA.md). A CI gate
-(night-master-hardening-1, `.github/workflows/cla-dco.yml`) enforces
-the acceptance on every pull request: commits without the sign-off
-line and without the author's agreeing comment are marked failing
-until one of the two options is added. Bot-authored pull requests,
-the owner's own pull requests, and the `cla-exempt` label are the
-exemption lanes (the first two by design, the label granted
-deliberately).
+line is the acceptance (`git commit -s` appends it from your
+configured git identity). The second acceptance option (the agreeing
+pull-request comment), the CI gate that enforces either on every
+pull request, and the exemption lanes live in [CLA.md section
+6](CLA.md) — one home for the acceptance law.
 
 ## Prerequisites
 
@@ -87,7 +81,7 @@ push:
    `scripts/` files carry a 1000-line cap with the `# LOC_EXEMPT:`
    self-declaration mechanism for tracked migration debt. Over the
    Rust cap means split the file — a pure move, gates green in
-   between.
+   between. The law's home is [docs/RULES.md](docs/RULES.md).
 3. **Permissions freeze.** Tracked files carry mode 644, executables
    and directories 755. `scripts/gates/check-permissions.sh --fix`
    repairs a drifted worktree.

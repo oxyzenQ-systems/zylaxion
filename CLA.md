@@ -94,7 +94,8 @@ Contributions land through the same gates the Owner's own work does:
 - **The 600-line law** — every `.rs` file stays under 600 lines;
   scripts under `scripts/` carry a 1000-line cap with the
   `# LOC_EXEMPT:` self-declaration mechanism for tracked migration
-  debt. Over the Rust cap means split, not exempt.
+  debt. Over the Rust cap means split, not exempt (the law's home:
+  `docs/RULES.md`).
 - **Gate-keepers green** — `./scripts/build.sh check-all -q` and
   `./scripts/gate-keepers.sh` must pass on every commit you propose.
 - **Commit shape** — micro commits, one purpose each, pure English,

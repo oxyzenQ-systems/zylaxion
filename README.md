@@ -782,22 +782,13 @@ rezky_nightky (oxyzenQ).
 ## What You're Actually Licensing
 
 The OEM / Redistribution tier licenses the technology stack, not just
-the keyboard sound binary. The five assets below are what that license
-actually covers — each one is verifiable from this tree, not from a
-pitch:
-
-1. **The eBPF input tap architecture** — passive kernel-side capture
-   with zero device grab, hotplug-safe and suspend-safe.
-2. **The daemonless control plane** — pinned BPF maps as state store,
-   attach-once, unprivileged-verb pattern.
-3. **The oQs-ZADC Engine** — time-variant spectral envelope synthesis,
-   LTS-frozen with six proofs
-   ([docs/OQS_ZADC_LTS.md](docs/OQS_ZADC_LTS.md)) and full security
-   audit ([docs/OQS_ZADC_SECURITY.md](docs/OQS_ZADC_SECURITY.md)).
-4. **Zero-sample DSP architecture** — no audio decoder, no wavetable,
-   no sample asset (the ELF `DT_NEEDED` sweep proves it).
-5. **The micro-randomization and sample-rate-honest laws** — the
-   `c^(R/S)` renormalization and per-keystroke jitter algorithms.
+the keyboard sound binary — five verifiable assets: the eBPF input
+tap architecture, the daemonless control plane, the oQs-ZADC Engine,
+the zero-sample DSP architecture, and the micro-randomization and
+sample-rate-honest laws. Each asset's definition and its tree-side
+verification live in one place —
+[COMMERCIAL_LICENSE.md section 4](COMMERCIAL_LICENSE.md), the
+licensing facts' one home.
 
 If you want to adopt, adapt, or integrate any of these into your own
 product (closed-source, proprietary, or SaaS), the OEM /
@@ -806,19 +797,11 @@ source under AGPL-3.0-only, the Personal tier is free.
 
 ## Use Cases Beyond Keyboard Sound
 
-The same stack serves problems beyond the desktop keyboard. The tap,
-the control plane, the engine, and the zero-sample law are separable
-assets, and each use case below adapts one or more of them:
-
-- **Accessibility tools** — auditory feedback for visually impaired
-  users, adaptive input devices.
-- **Remote desktop / VDI** — input capture without daemon overhead.
-- **Embedded devices** — zero-sample audio feedback for kiosks, ATMs,
-  medical devices with storage constraints.
-- **Game engines** — input sound module without audio assets.
-- **Security / observability tools** — kernel-side input capture for
-  auditing, parental control, or compliance.
-- **Hardware keyboards** — built-in synthesis in firmware.
+The same stack serves problems beyond the desktop keyboard —
+accessibility tools, remote desktop / VDI, embedded devices, game
+engines, security and observability tooling, and hardware keyboards
+— with the separable assets each use case adapts named in one
+place, [COMMERCIAL_LICENSE.md section 5](COMMERCIAL_LICENSE.md).
 
 Commercial licenses cover adaptation into any of these contexts —
 Enterprise Internal for use inside the enterprise, OEM /

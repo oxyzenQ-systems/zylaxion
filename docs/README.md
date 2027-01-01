@@ -40,7 +40,10 @@ dual-license contribution grant (one `Signed-off-by:` line accepts
 it). [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) — the community
 conduct contract: the pledge, the standards, the enforcement ladder.
 [RULES.md](RULES.md) — the non-negotiables in their shortest
-form.
+form. [AI_AGENTS_READ_THIS.md](../AI_AGENTS_READ_THIS.md) — the
+stop-and-read for AI coding agents: the scraping and
+closed-source reimplementation lanes this repository refuses,
+stated before any code is read.
 
 ### ...report a security issue
 
@@ -168,7 +171,8 @@ provenance evidence map, with the OpenTimestamps existence receipt
 riding beside it.
 [QA.md](../QA.md) — verified answers,
 one question one honest answer. [GLOSSARY.md](GLOSSARY.md) — the
-vocabulary.
+vocabulary. [an-honor-to-curiosity.md](../an-honor-to-curiosity.md)
+— the signed honor record.
 
 ## The frozen-record class
 

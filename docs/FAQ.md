@@ -182,46 +182,45 @@ pros-and-cons ledger.
 ### Isn't this just a keyboard sound tool? Why is it priced like architecture?
 
 The keyboard sound is the proof of concept. The architecture is the
-asset. See "What You're Actually Licensing" in the README (five
-patterns: eBPF input tap, daemonless control plane, oQs-ZADC Engine
-LTS-frozen with six proofs, zero-sample DSP discipline,
-micro-randomization law) and "Use Cases Beyond Keyboard Sound"
-(accessibility, VDI, embedded devices, game engines, security
-tooling, hardware keyboards). The Professional tier ($1,899/year)
-licenses the keyboard sound for a solo developer or freelancer. The
-Enterprise Internal tier ($19,999/year) licenses
-the architecture for internal use; OEM / Redistribution ($79,999/year,
-or $129,999 perpetual + 20%/year) licenses it for embedding and
-resale. Different products, different prices.
+asset. The five licensed patterns (eBPF input tap, daemonless
+control plane, oQs-ZADC Engine, zero-sample DSP discipline,
+micro-randomization law) and the use cases beyond keyboard sound
+live in one place, [COMMERCIAL_LICENSE.md sections 4 and
+5](../COMMERCIAL_LICENSE.md). The tier prices — Professional for
+the solo developer or freelancer, Enterprise Internal for internal
+use, OEM / Redistribution for embedding and resale — live in
+[section 3](../COMMERCIAL_LICENSE.md), the one home for every
+figure. Different products, different prices.
 
 ### Is there a tier for a small studio, between solo and Business?
 
-There is — Professional ($1,899/year) is the entry paid tier: solo
-developers, freelancers, and small teams at revenue under $100K.
-Business ($2,199) starts at $100K and is disproportionately heavy
-for a small studio; Professional bridges the gap. The former $99
-Individual tier is retired in this revision — existing
-Individual-tier buyers are grandfathered at $99 for the term they
-bought.
+There is — Professional is the entry paid tier: solo developers,
+freelancers, and small teams at revenue under $100K. Business
+starts at $100K and is disproportionately heavy for a small studio;
+Professional bridges the gap. The former Individual tier is
+retired in this revision — its buyers are grandfathered for the
+term they bought. The figures live in
+[COMMERCIAL_LICENSE.md section 3](../COMMERCIAL_LICENSE.md).
 
 ### What is the difference between Enterprise Internal and OEM / Redistribution?
 
-Enterprise Internal ($19,999/year) is internal use only — run it
-inside the enterprise, no redistribution. OEM / Redistribution
-($79,999/year or $129,999 perpetual + 20%/yr) grants the right to
-embed or resell zylaxion inside a shipped product. The architecture
-licensed is identical; the difference is distribution rights.
+Enterprise Internal is internal use only — run it inside the
+enterprise, no redistribution. OEM / Redistribution grants the
+right to embed or resell zylaxion inside a shipped product. The
+architecture licensed is identical; the difference is distribution
+rights. The figures for both live in
+[COMMERCIAL_LICENSE.md section 3](../COMMERCIAL_LICENSE.md).
 
-### Why is the OEM tier $79,999 and not $29,999?
+### Why is the OEM tier priced so far above the others?
 
 Because zylaxion is the only tool in the Linux ecosystem that ships
-eBPF input-event capture wired directly to a procedural DSP engine.
-Not "one of a few" — one of one. The other approaches (userspace
+eBPF input-event capture wired directly to a procedural DSP engine —
+one of one, not "one of a few". The other approaches (userspace
 daemon, evdev grabber, LD_PRELOAD, sample player) each violate at
-least one of the four constraints the architecture exists to satisfy.
-The price reflects a category that has no competitor, not a LOC
-count. See [COMMERCIAL_LICENSE.md](../COMMERCIAL_LICENSE.md) for the
-full reasoning.
+least one of the four constraints the architecture exists to
+satisfy. The price reflects a category that has no competitor, not
+a LOC count. The figures and the full pricing reasoning live in
+[COMMERCIAL_LICENSE.md section 3](../COMMERCIAL_LICENSE.md).
 
 ### How was this built with AI?
 

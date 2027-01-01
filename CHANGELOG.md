@@ -654,6 +654,22 @@ v80.0.0-alpha.1
   render's line drift; the version tests' home in QA; and a
   twice-pasted sentence in OQS_ZADC_SECURITY.
 
+- night-cleaning-3: the tell-once pass — every second full copy of a
+  licensing fact folds into its one home: the README's five-asset and
+  use-case lists become summaries pointing at COMMERCIAL_LICENSE
+  sections 4 and 5; the FAQ's tier figures leave its answers for
+  section 3, the one home for every figure; QA's verbatim `-V` block
+  cedes to RULES.md's Version & Update Command law; CONTRIBUTING's
+  CLA paragraph and the 600-line bullets in CONTRIBUTING and CLA now
+  name their homes; the dead README pricing-mirror exception leaves
+  MAINTENANCE's sanctioned list (the mirror was cut long before, the
+  price gate enforces the emptiness); and the documentation map gains
+  the two root docs it never listed (AI_AGENTS_READ_THIS.md,
+  an-honor-to-curiosity.md). The retired-crypto-address warnings stay
+  in both the README and the license by design — each is a
+  document-local safety notice over immutable history, not a
+  driftable fact.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

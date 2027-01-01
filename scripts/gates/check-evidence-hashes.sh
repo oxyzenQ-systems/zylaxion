@@ -36,8 +36,8 @@
 set -euo pipefail
 
 EVIDENCE_DIR="IP-EVIDENCE"
-SELECTED="02-selected-master/zylaxion-original-logo-2026.png"
-ACTIVE_ASSET="assets/zylaxion-original-logo-2026.png"
+SELECTED="02-selected-master/zylaxion-original-logo-2027.png"
+ACTIVE_ASSET="assets/zylaxion-original-logo-2027.png"
 
 FAILED=0
 

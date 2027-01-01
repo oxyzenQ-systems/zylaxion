@@ -694,8 +694,8 @@ v80.0.0-alpha.1
   map and CONTRIBUTING's reporting list carry the pointers.
 
 - night-art-master-2: the owner's 2027 master pick replaces the
-  active logo plate in place — same `zylaxion-original-logo-2026.png`
-  name (no rename), same 1254x1254 canvas and 68px corner law, the
+  active logo plate — landing in place under the 2026 spelling —
+  same 1254x1254 canvas and 68px corner law, the
   house alpha channel reused verbatim so the corner geometry is the
   pinned mask itself (3,824 transparent pixels; the four corner
   squares verified content-free before the clip; the interior RGB
@@ -710,6 +710,17 @@ v80.0.0-alpha.1
   record, conversion recipe, the evidence README's file count), and
   HUMAN-RECORD's stale release-key name (the retired primary's anchor
   file) is corrected to the LTS key in the same change.
+
+- night-art-master-3: the owner calls the 2026 spelling stale and
+  renames the active master to `assets/zylaxion-original-logo-2027.png`
+  (the `02-selected-master` twin follows) — a pure rename, the blob
+  unchanged, so every digest value in the three assets sidecars and
+  the three evidence manifests stays byte-for-byte the same while
+  the paths move; the evidence gate's SELECTED/ACTIVE_ASSET seats,
+  the README render, the toolkit law, the branding and governance
+  prose, and the signature registry follow the new name, the swap
+  records amend their no-rename clauses, and the 2026 spelling stays
+  on the archived states and the dated records.
 
 ## [v80.5.8] — 2026-11-27
 

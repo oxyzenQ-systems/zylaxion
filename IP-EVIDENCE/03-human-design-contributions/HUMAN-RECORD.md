@@ -24,8 +24,12 @@ tooling executing the mechanical steps those choices specified.
   their own design work and ordered the in-place upgrade at this
   commit (night-art-master-2): the raw pick archived byte-exact
   beside the first pick under `00-original-master/`, the superseded
-  state archived as iteration 3, the active master name retained
-  by owner call (no rename).
+  state archived as iteration 3, the plate landing in place under
+  the 2026 spelling.
+- The 2027 rename call: the owner reviewed the in-place landing,
+  called the 2026 spelling stale, and renamed the active master to
+  `assets/zylaxion-original-logo-2027.png` at this commit
+  (night-art-master-3) - a pure rename, the bytes unchanged.
 - The evidence decisions: the owner extended the asset proof to the
   three-lane sidecar standard at commit `61a3a86`, and declared the
   approved master permanent for the project's lifetime under the

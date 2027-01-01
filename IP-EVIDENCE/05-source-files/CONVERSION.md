@@ -26,8 +26,8 @@ magick input.png \
 - Input: the raw artwork pick (1,638,174 bytes, 1254x1254), recorded
   in `00-original-master/`.
 - Output: the selected master (1,347,996 bytes, 1254x1254), recorded
-  in `02-selected-master/` and active at
-  `assets/zylaxion-original-logo-2026.png`.
+  in `02-selected-master/` and active until the 2027 plate, whose
+  seat is now `assets/zylaxion-original-logo-2027.png`.
 
 Honesty notes, on purpose:
 

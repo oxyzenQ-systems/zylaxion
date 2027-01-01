@@ -52,7 +52,7 @@ The brand conveys precision, acoustics, craftsmanship, and zero-leakage privacy.
 
 ## Logo
 
-[`assets/zylaxion-original-logo-2026.png`](../assets/zylaxion-original-logo-2026.png)
+[`assets/zylaxion-original-logo-2027.png`](../assets/zylaxion-original-logo-2027.png)
 is the master: 1254x1254 with a 68px corner radius (the recipe in
 [`assets/tools.md`](../assets/tools.md)). The README renders it at
 width 260px. Its bytes — and every other image and trust anchor in
@@ -62,11 +62,13 @@ identity's provenance record — the raw pick, the archived iterations,
 the byte-identical master twin, and the commit-pinned timeline —
 lives under [`IP-EVIDENCE/`](../IP-EVIDENCE/README.md) and is frozen
 by [`MASTER-ASSET-GOVERNANCE.md`](MASTER-ASSET-GOVERNANCE.md). The
-2027 master pick (night-art-master-2) replaced the plate's artwork
-in place — same name, same 1254x1254 canvas, same 68px corner law,
-the house alpha reused verbatim — with the superseded state archived
-as iteration 3 and the raw pick beside the first pick under
-`IP-EVIDENCE/00-original-master/`.
+2027 master pick (night-art-master-2) replaced the plate's artwork —
+landing in place under the 2026 spelling, then renamed by owner call
+to `assets/zylaxion-original-logo-2027.png` (night-art-master-3, a
+pure rename, the bytes unchanged) — same 1254x1254 canvas, same 68px
+corner law, the house alpha reused verbatim — with the superseded
+state archived as iteration 3 and the raw pick beside the first pick
+under `IP-EVIDENCE/00-original-master/`.
 
 ## Immutable Master (LTS Governance)
 

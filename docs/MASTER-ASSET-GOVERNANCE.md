@@ -37,7 +37,7 @@ platform.
 
 | Asset | Role in this project |
 |---|---|
-| Original master | The immutable source of truth (`assets/zylaxion-original-logo-2026.png`, mirrored byte-identically in `IP-EVIDENCE/02-selected-master/`) |
+| Original master | The immutable source of truth (`assets/zylaxion-original-logo-2027.png`, mirrored byte-identically in `IP-EVIDENCE/02-selected-master/`) |
 | High-resolution PNG | Primary visual deployment (the 1254x1254 repository artwork and the README demo imagery) |
 | Source master | Long-term archival and reproducibility (`IP-EVIDENCE/00-original-master/` plus the conversion recipe in `05-source-files/`) |
 | Evidence manifests | Integrity pins in three independent lanes (`IP-EVIDENCE/manifests/`) |
@@ -70,7 +70,7 @@ Historical artwork is never destroyed. Superseded visual states are
 archived under `IP-EVIDENCE/01-design-iterations/` with their
 provenance notes, while the git history remains the canonical
 chronology. Only the officially selected master belongs in the active
-master seat (`assets/zylaxion-original-logo-2026.png`); an old state
+master seat (`assets/zylaxion-original-logo-2027.png`); an old state
 found there is a gate failure, not a heritage display.
 
 ## 5. Ownership and provenance

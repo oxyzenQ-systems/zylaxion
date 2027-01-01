@@ -111,9 +111,11 @@ the explicit 64-byte length). The logo's detached `.asc` stays
 outside the set, byte-identical.
 
 night-art-master-2 (2027-01-01) lands the owner's 2027 master pick:
-the active plate is replaced in place — the same
-`zylaxion-original-logo-2026.png` name, the same 1254x1254 canvas,
-the same 68px corner law — with the owner's new artwork. The raw
+the active plate is replaced — landing in place under the 2026
+spelling, then renamed by owner call to
+`assets/zylaxion-original-logo-2027.png` (night-art-master-3, a
+pure rename, the bytes unchanged) — the same 1254x1254 canvas, the
+same 68px corner law — with the owner's new artwork. The raw
 pick is archived byte-exact at
 `IP-EVIDENCE/00-original-master/zylaxion-logo-master-2027.png`, the
 superseded state archives as iteration 3, and the house alpha
@@ -140,8 +142,8 @@ repo-pinned key:
 
 ```bash
 gpg --import assets/gpg/maintainer-9877FF11433117A3.asc
-gpg --verify assets/zylaxion-original-logo-2026.png.asc \
-             assets/zylaxion-original-logo-2026.png
+gpg --verify assets/zylaxion-original-logo-2027.png.asc \
+             assets/zylaxion-original-logo-2027.png
 ```
 
 A `Good signature from "rezky_nightky (oxyzenQ)"` line with the
@@ -185,7 +187,7 @@ python3 -c "import hashlib,sys; bad=[p for l in open('assets/signature.shake256'
 | gpg/maintainer-9877FF11433117A3.asc | 2,395 | `ed1bc60b5ef7abbdb6dc281af7111ba6b7cb0769c9c97221f681407cdf25bb89` |
 | gpg/pinned-maintainer-fpr.txt | 40 | `82e5cf3a2f5d54cde3ac6023c164444c6a0841b0c37a5aef2429cea95a05b14f` |
 | zylaxion-demo-status-verbose.png | 117,385 | `d187a3784ff44c42f6c9b7735e200d74b6681958485cb27c93ccb3e136a0c28b` |
-| zylaxion-original-logo-2026.png | 1,175,715 | `5e860e1c2c2eef36b58b651ac3222b1cdb9dc1d7ce6ef883510d81c7aa272d01` |
+| zylaxion-original-logo-2027.png | 1,175,715 | `5e860e1c2c2eef36b58b651ac3222b1cdb9dc1d7ce6ef883510d81c7aa272d01` |
 
 night-business-1 (2026-12-01): the three donation QR codes left the
 tree and this signed set — their addresses are retired and the wallets

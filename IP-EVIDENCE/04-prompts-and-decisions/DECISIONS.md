@@ -34,8 +34,13 @@ expression of each decision.
 7. **Approve the 2027 master upgrade** (this commit): the owner
    picked the new plate from their own design work; the superseded
    state archives under `01-design-iterations/` as iteration 3, the
-   raw pick joins the first pick under `00-original-master/`, and
-   the active master name is retained by owner call (no rename).
+   raw pick joins the first pick under `00-original-master/`, the
+   plate landing in place under the 2026 spelling.
+8. **Rename the active master to the 2027 spelling** (this commit):
+   the owner calls the 2026 name stale; a pure rename moves the
+   active seat to `assets/zylaxion-original-logo-2027.png`, the
+   bytes unchanged, the 2026 spelling staying on the archived states
+   and the dated records.
 
 <!-- ZYLAXION-DISCLAIMER -->
 <!--

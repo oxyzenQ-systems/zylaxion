@@ -670,6 +670,18 @@ v80.0.0-alpha.1
   document-local safety notice over immutable history, not a
   driftable fact.
 
+- night-cleaning-4: the weekly dependency bot carries the estate's
+  house commit style — the bot commits as oQs-BW1 (the landed
+  committer reads github-actions[bot] through the REBASE auto-merge),
+  the message is the fixed lane-contract body with the sweep's own
+  notes riding between the body and the oQs-BW1 sign-off, and the
+  lane pull request's title matches the subject. The commit step is
+  proven by a dry-run on a scratch clone: the extracted step runs to
+  the commit with a tracked-catalog change staged in both shapes —
+  without notes the message lands byte-exact in the house form, with
+  the security and address notes they land between body and sign-off,
+  and the trailer gate passes on both.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

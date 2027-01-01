@@ -330,8 +330,14 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -Eeuo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # night-cleaning-4 (the zenictra house style, ported): the
+          # weekly bot commits as oQs-BW1 - the owner's bot identity,
+          # the account the noreply email maps to on GitHub. The
+          # landed commit's committer reads github-actions[bot]: the
+          # REBASE auto-merge armed below stamps the server-side
+          # rebase with the job token's own identity.
+          git config user.name "oQs-BW1"
+          git config user.email "130107241+oxyzenQ@users.noreply.github.com"
           # night-independent-2 (the 9708883 staging-leak law, the
           # zejtron exact-path shape): staging is exact-path — the
           # lockfiles the wall proved, then the two directories as
@@ -361,12 +367,28 @@ jobs:
               notes="${addr}"
             fi
           fi
-          message="chore: weekly dependency update"
+          # night-cleaning-4 (the zenictra house style, ported): the
+          # weekly message names what THIS lane proved - the fixed
+          # lane-contract body the landed zenictra bot commits carry,
+          # the sweep's own notes (the Sunday security note, the
+          # address note) riding between the body and the sign-off
+          # when they exist, and the oQs-BW1 sign-off always last.
+          message="chore(deps): the weekly lock refresh
+
+          update-deps.sh refreshed every tracked Cargo.lock; the
+          prebuilt lane re-pinned through its one writer where the
+          ebpf/ tree moved; fmt, clippy --all-features and the tests
+          ran green on this tree before this branch pushed. The
+          pull_request triggers give every oQs Guard lane the full
+          verdict; the required check green merges this lane
+          automatically, red closes it with one decision left to the
+          owner."
           if [ -n "$notes" ]; then
-            git commit -m "$message" -m "$notes"
-          else
-            git commit -m "$message"
+            message="$(printf '%s\n\n%s' "$message" "$notes")"
           fi
+          message="$(printf '%s\n\n%s' "$message" \
+            'Signed-off-by: oQs-BW1 <130107241+oxyzenQ@users.noreply.github.com>')"
+          git commit -m "$message"
           # night-independent-2 (the night-zen-lts-2 self-heal,
           # ported from the zejtron reference): an owner push landing
           # on main between this lane's checkout and its ship used to
@@ -421,8 +443,9 @@ jobs:
           green-path self-delete); a red check closes this PR and
           deletes its branch the same way - neither ending leaves
           a branch behind (the post-ship witness)."
+          title="chore(deps): the weekly lock refresh ($(date -u +%Y-%m-%d))"
           if ! pr_url="$(gh pr create --repo "$REPO" --base main \
-              --head "$BRANCH" --title "$message" --body "$body" 2>&1)"; then
+              --head "$BRANCH" --title "$title" --body "$body" 2>&1)"; then
             echo "::error::the pull request could not be opened: ${pr_url}"
             echo "::error::if the error reads 'GitHub Actions is not permitted to"
             echo "::error::create or approve pull requests', the repository setting"

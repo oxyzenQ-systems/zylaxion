@@ -127,7 +127,7 @@ change — the section below records the withdrawal state; the owner
 re-signs the new bytes locally and lands the fresh `.asc` as its
 own commit.
 
-## the logo's detached signature (withdrawn, pending the owner's re-sign)
+## the logo's detached signature (assets/zylaxion-original-logo-2027.png.asc)
 
 The master logo carries a fourth evidence lane the sidecar set does
 not and cannot own: a detached OpenPGP signature made by the
@@ -168,6 +168,20 @@ re-signs the new plate at their console with
 `.asc` as its own commit — the same protocol the sibling estates
 run — and this section resumes its verification role the day that
 commit lands.
+
+night-art-master-4 (2027-01-01) ends the withdrawal: the owner
+re-signed the 2027 plate at their console with
+`gpg --local-user '825D1B98FC8233A21FDF33266CB3A1E31A796990!'
+--armor --detach-sign` and landed the fresh
+`assets/zylaxion-original-logo-2027.png.asc` as their own commit
+(`69d1a7e`). Verified live before this section resumed: the `.asc`
+checks Good against the repo-pinned key in an isolated keyring, the
+signature packet binds via the SIGN-LOCAL subkey under the pinned
+master fingerprint, and all three sidecar lanes still pass over the
+unchanged signed set — the `.asc` stays OUTSIDE the three sidecars
+by design. The withdrawal paragraph above stays as the honest
+history; this section's verification recipe is the whole protocol
+again.
 
 Tools: `cargo install b3sum` (the BLAKE3 team's canonical CLI),
 `sha512sum` (coreutils), and any SHA-3 implementation with an

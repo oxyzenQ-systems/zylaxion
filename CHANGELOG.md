@@ -722,6 +722,19 @@ v80.0.0-alpha.1
   records amend their no-rename clauses, and the 2026 spelling stays
   on the archived states and the dated records.
 
+- night-art-master-4: the owner's re-sign lands and the detached
+  signature's withdrawal ends —
+  `assets/zylaxion-original-logo-2027.png.asc` rides the SIGN-LOCAL
+  subkey over the 2027 plate as the owner's own commit (`69d1a7e`),
+  verified Good against the repo-pinned key in an isolated keyring
+  (the signature packet binds via the pinned master fingerprint),
+  and `signature-assets.md` resumes its verification role with the
+  withdrawal paragraph kept as honest history. The BRAND_ORIGIN
+  receipts' state is re-read and recorded: the `.ots` now carries
+  its completed Bitcoin attestations over the original declaration
+  bytes (the documented anchor); the current record's divergence
+  remains the named owner-side re-stamp.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

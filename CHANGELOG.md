@@ -71,6 +71,60 @@ v80.0.0-beta.2
 v80.0.0-beta.1
 v80.0.0-alpha.1
 
+## [v80.8.0] — 2026-12-31
+
+The night-cybermaster-1 / night-oQs-1 cycle: fifty work commits
+between the v80.7.4 release and this one, its full witness record in
+the three audit seats —
+[audit-night-cybermaster-1.md](docs/audits/audit-night-cybermaster-1.md),
+[audit-night-oQs-1.md](docs/audits/audit-night-oQs-1.md) and
+[audit-night-oQs-1-follow-up.md](docs/audits/audit-night-oQs-1-follow-up.md).
+What shipped:
+
+- the Rust toolchain and MSRV floor take 1.101.0 with Kani 0.69.0
+  beside them, every Rust build denies warnings locally exactly as
+  in CI, release builds keep integer overflow checks, and
+  gate-keepers section 23 (check-rust-version-sync.sh) holds the
+  channel, the floor and every workflow install pin equal;
+- the estate's names land whole — the CI family reads oQs Guard,
+  the supply-chain sentinel reads oQs-BW1, the architecture and
+  engine answer to oQs-ZADC only — and the legacy-name wall refuses
+  a retired name in any tracked path;
+- the commit trailer gate ships and is proven real
+  (check-commit-trailers.sh behind the commit-msg hook, wired by
+  gate-keepers.sh): a tool vendor's attribution line never rides a
+  commit — refused at commit time, again across every commit of a
+  push range, its fixture matrix green;
+- the secrets wall hardens twice over: .gitignore and .gitattributes
+  gain the classes the tree does not run yet, and the tracked-names
+  gate refuses a credential by name even past a careless
+  `git add -f`;
+- the CLI report surfaces reach zyntralium parity in three batches
+  (the report lanes, -V as a global field with clap literals bold,
+  the --help reference shape), clippy's update-check fail helper
+  takes AsRef<str>, rustdoc's version-surface links follow the
+  removed helper, and doctor states its facts in rows with every
+  remedy once, in the Warnings block;
+- the lint lanes actually run in CI — markdown lint (gate-keepers
+  section 21) and Python lint + format (section 22) — and the frozen
+  audit records take the reference's docs/audits/ home;
+- the e2e battery boots kernel 7.4, the mainline-head seat (the
+  latest kernel.org release; 7.4 stays while 7.5 is unreleased),
+  resolves the binary to an absolute path before it reaches sudo,
+  and uninstall hands sudo an absolute path and only a root-safe
+  binary;
+- the hardening seats: a zero-channel device is refused as an error
+  never an abort, a wake signal only ever reaches the player it
+  names, ring records are read without forming a misaligned
+  reference, and the attestation log pins its own modes instead of
+  inheriting root's umask;
+- README's Philosophy leads with the growth principle, the docs'
+  told-once pass retires the stale counts and duplicated passages,
+  and the module docs that still described the retired help law
+  join the living docs that still named the retired guard in taking
+  the current names;
+- two weekly dependency updates ride the cycle (deb9bc8, 39b63c7).
+
 ## [v80.7.0] — 2026-12-15
 
 - night-frontier-Z9: PROOF 11, the energy ledger
@@ -745,6 +799,16 @@ v80.0.0-alpha.1
   the dual `AGPL-3.0-only OR Commercial` disclosure — the same header
   the sibling estates' hooks already carry, and no live file header
   keeps a 2026-dated copyright line outside the frozen records.
+
+- night-cleaning-6: the v80.8.0 release record takes its section —
+  the fifty-work-commit night-cybermaster-1 / night-oQs-1 cycle
+  wrote its witness into the three audit seats but left [Unreleased]
+  empty at the bump, so the ledger line landed with no section of
+  its own (the shape the ledger law names from the
+  v80.0.3-through-v80.2.1 era); the section now sits under the
+  [Released] ledger in the carry's own placement, dated the release
+  commit's own 2026-12-31, its facts the shipped commit subjects
+  and its detail deferred once to the audit seats that hold it.
 
 ## [v80.5.8] — 2026-11-27
 

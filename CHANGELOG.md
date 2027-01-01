@@ -18,6 +18,7 @@ and the pre-v10 release notes live next to it in
 
 ## [Released]
 
+v80.8.1
 v80.8.0
 v80.7.4
 v80.7.3

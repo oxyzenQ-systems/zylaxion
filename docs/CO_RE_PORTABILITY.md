@@ -121,8 +121,8 @@ The "no BTF.ext on the shipped object" verdict above is now measured
 on every push, against real kernel BTF: the kernel matrix
 (`scripts/audit/oqs-zadc-kernel-matrix.sh` + the harness's
 `--btf-matrix` mode) extracts the embedded `.BTF` from sha256-pinned
-distro kernel images of the three LTS lines (Ubuntu jammy 5.15,
-Debian bookworm 6.1, Arch LTS 6.6), parses the shipped
+distro kernel images of the three kernel lines (Ubuntu jammy 5.15,
+Debian bookworm 6.1, Ubuntu mainline 6.6), parses the shipped
 `zylaxion-tap.o` through the loader's own aya-obj path, and asserts,
 per snapshot: `has_btf_relocations() == false` (the posture this
 page documents, verified on the real object), the relocation chain

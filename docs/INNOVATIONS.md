@@ -129,7 +129,7 @@ lane's job — night-frontier-Z5 (entry 47) landed it: the libm
 answers left the audio path and that boundary is closed. Files of
 truth: `src/profiles/mechanical/init.rs` (`anchor`, the f64 shape
 constants); pinned by the `night_frontier_3c_*` tests in
-`test/profiles/mechanical_tests.rs`.
+`test/profiles/curve_anchor_tests.rs`.
 
 **2. The triple TPT SVF chain.** The thinness problem: a single
 filter leaves the high-frequency click present but the body missing.
@@ -305,7 +305,7 @@ rules, no `input` group, no daemon. A pure-Rust aya-ebpf program
 probes the kernel's own `input_event()` — through an fentry trampoline
 or a kprobe, whichever the chain wins — and gates in the kernel:
 when `enabled != 1` the whole cost is one branch; unmapped keycodes
-die in the kernel; autorepeat never sounds. Events ride a 64 KiB
+die in the kernel; autorepeat never sounds. Events ride a 32 KiB
 `RingBuf` that silently drops when full ("a missed click sound is
 always preferable to blocking the input path"), and stats counters
 use 64-bit atomic fetch-adds. The ring record also carries a
@@ -402,7 +402,7 @@ through the NARROW door (`PostureFacts` — the release era and the
 sysctl facts, two bounded /proc reads, never the BTF stream): its
 startup sets the process's kernel high-water mark, and the resource
 contract gates that mark. The BTF match is documented as a preflight,
-not proof. File of truth: `src/session/kernel.rs`; nineteen tests in
+not proof. File of truth: `src/session/kernel.rs`; twenty tests in
 `test/session/kernel_tests.rs`.
 
 ## The body: lifecycle, privilege, and the stateless player
@@ -472,7 +472,7 @@ absolute gain at or below 10.0, percent lane capped at 200 percent,
 10000 percent only behind the explicit `--force-this`. Refusals are
 hard errors, never silent fallbacks. Files of truth:
 `src/session/preset.rs` and `src/commands/sound/tuning.rs`;
-twenty-five tests in `test/session/preset_tests.rs`.
+twenty-seven tests in `test/session/preset_tests.rs`.
 
 **28. The errno law for "not attached" verdicts.** The folded-error
 hole: `Path::exists` folds EACCES into `false`, so a mode-0700 bpffs
@@ -812,8 +812,8 @@ declaration).
 **45. The unsafe audit's score law (night-depth-hardening-3).**
 Every unsafe block names its own safety argument, and the discipline
 cannot rot back: `clippy::undocumented_unsafe_blocks` rides the
-three crate roots at deny, and all 64 unsafe blocks across the
-estate carry honest per-site `// SAFETY:` comments — the syscall
+three crate roots at deny, and all 95 unsafe sites across the
+estate carry honest per-site `// SAFETY:` arguments — the syscall
 attr laws and fd ownership in the bpf syscall layer, the FP
 control-register asm in the denormal policy, the ringbuf record
 casts, the pipe and sigaction wires, the test tree's env and
@@ -837,7 +837,7 @@ it, so every stop decision became a message: the watcher forwards one
 `ControlStop` on a channel (the cleared enabled gate, the read-
 failure verdict, the graceful signals, the wind-down), the graceful
 handler — the house's own sigaction lanes now, signal-hook left the
-dependency tree (12 → 11 direct dependencies, 129 lockfile crates) —
+dependency tree (12 → 11 direct dependencies, 132 lockfile crates) —
 writes one byte to the control wake pipe so SIGTERM wakes the parked
 watcher, and the post-run teardown pokes both parked threads (the
 flag is the decision, the byte is the wake) so no join can hang. The
@@ -945,10 +945,13 @@ the autorepeat filter, the exact record order (press, release,
 burst), the ring saturation with the capacity MEASURED in-run
 against its byte ceiling (the first guest leg caught the derived
 constant guessing the kernel's usable-byte math wrong — 1792 pinned,
-2047 measured, against a 2048 ceiling: the tap was right, the golden
+2047 measured, against the then-ring's 2048-record ceiling: the tap
+was right, the golden
 constant was not — so the contract pins the BEHAVIOR: fill-until-full,
 drop-after, ring-recover, with the overflow guaranteed by arithmetic
-since 2203 x 32 bytes exceed the reported 65536 on any kernel), and
+since the flood's 2203 drives at 32 bytes exceed the ring's byte
+size on any kernel (the retired 65,536-byte ring and the 32,768-byte
+ring alike), and
 the counter law — stats count EVERY press because the fetch-add
 rides BEFORE the ring reservation, so a dropped event degrades the
 sound, never the telemetry. Timestamps are masked (the kernel clock
@@ -1495,7 +1498,7 @@ in `test/commands/stats_tests.rs` and `test/info/clock_tests.rs`.
 
 ## The test tree that pins the ledger
 
-The ledger is not honored by prose alone: 43 test files carrying 356
+The ledger is not honored by prose alone: 45 test files carrying 363
 test functions pin the entries above, wired into the crate through
 `#[path]` modules (the sampled tier rides its own detached package
 beside this tree, per entry 56, and the Z8/Z9 shared law files —

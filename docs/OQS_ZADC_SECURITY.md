@@ -140,7 +140,7 @@ slots plus a total, `BPF_ATOMIC` fetch-add).
 
     rg -n 'scancode|keycode' src/ --type rust | rg 'log::|println!|eprintln!'
 
-returns exactly one hit: `src/commands/stats.rs:74`, the disclosed
+returns exactly one hit: `src/commands/stats.rs:91`, the disclosed
 `status --verbose` aggregate render. No new log line names a keycode;
 the player's new `force_no_coredump` warn path prints an errno string
 and a static message — no event field, no key identity.
@@ -383,7 +383,6 @@ fetched from an unsigned source.
 the workspace lock (150 packages), the ebpf crate lock (31), the
 audit harness lock (119), against 1314 RustSec advisories. Zero
 vulnerabilities, zero warnings. Counts reflect that pass; the
-night-audit-2 re-measure reads 129 root and 28 ebpf lockfile crates. Counts reflect that pass; the
 night-audit-2 re-measure reads 129 root and 28 ebpf lockfile crates.
 
 **The lockfile absences, re-verified:** `time`, `serde`, `serde_json`,

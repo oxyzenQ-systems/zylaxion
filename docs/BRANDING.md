@@ -87,7 +87,7 @@ permanently frozen for the project's lifetime:
 - **Provenance is time plus bytes** — the commit chain dates every
   change, and the three evidence sidecars
   (`assets/signature.b3sum`, `signature.sha512sum`,
-  `signature.shake256`) pin all seven tracked asset bytes including
+  `signature.shake256`) pin all four tracked asset bytes including
   the D5 GPG trust anchors; one `b3sum -c assets/signature.b3sum`
   run at the repo root names a swapped or re-encoded logo. The
   repository also carries the provenance record itself

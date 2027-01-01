@@ -74,7 +74,7 @@ Source: https://github.com/oxyzenQ-systems/zylaxion
 - Two surfaces, one body: the first-arg `-V`/`--version` intercept
   renders the brand header in purple on a TTY
   (`src/main.rs`), and clap's own version path shares
-  the same `version_body()` — the tests in `cli.rs` pin the line set
+  the same `version_body()` — the tests in `test/cli/version_report_tests.rs` pin the line set
   and the ordering so the surfaces cannot drift.
 
 ## Q3 — What does `doctor` check, and can it fail a script?

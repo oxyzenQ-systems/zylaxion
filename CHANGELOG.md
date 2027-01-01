@@ -640,6 +640,20 @@ v80.0.0-alpha.1
   anchoring the original declaration bytes — the owner-side re-stamp
   is the named follow-up.
 
+- night-cleaning-2: the living docs' truth pass — every stale count,
+  path and symbol re-verified against the tree and fixed: the events
+  ring's post-halving size (32 KiB, the notices ring beside it) in
+  INNOVATIONS, OQS_ZADC_LTS and the golden harness's era comments;
+  the frontier-3c tests' real home (`curve_anchor_tests.rs`); the
+  map statics' line range; the test-tree counts (45 files / 363
+  tests); the kernel- and preset-test counts; the unsafe-site count
+  (95); the lockfile count (132); the four tracked asset bytes; the
+  resolver's 19 sites over 10 workflows with `resource-contract.yml`
+  aboard; the address catalog's 9 active lines under the floor
+  warning; the 6.6 seat's Ubuntu mainline re-pin; the keycode
+  render's line drift; the version tests' home in QA; and a
+  twice-pasted sentence in OQS_ZADC_SECURITY.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

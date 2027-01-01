@@ -19,12 +19,15 @@
 //! saturation capacity is MEASURED in-run, not pinned: the exact
 //! usable-byte arithmetic is the kernel's own property (the first
 //! guest leg caught the derived constant guessing it wrong — 1792
-//! pinned, 2047 measured, against a 2048 byte ceiling), while the
+//! pinned, 2047 measured, against the then-ring's 2048-record
+//! ceiling), while the
 //! CONTRACT the lane pins is the behavior around it: the flood fills
 //! the ring to its capacity, the overflow presses are dropped, the
 //! ring recovers, and the counters count every press either way. The
-//! overflow is GUARANTEED by arithmetic, not tuning: 2203 drives at
-//! 32 bytes occupancy exceed the reported 65536 bytes on any kernel.
+//! overflow is GUARANTEED by arithmetic, not tuning: the flood's 2203
+//! drives at 32 bytes occupancy exceed the ring's byte size on any
+//! kernel (the retired 65,536-byte ring and the 32,768-byte ring the
+//! resource pass halved it to, alike).
 //! A kernel or a tap change that moves one record tuple or one stats
 //! delta fails this lane with the delta named; a capacity move lands
 //! as the named measured row.

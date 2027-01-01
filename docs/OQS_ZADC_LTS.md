@@ -394,9 +394,10 @@ printed beside it so no reader has to divide.
   absent, `/sys/fs/bpf/zylaxion` absent, `unprivileged_bpf_disabled = 0`
   but the filesystem not writable by this uid. DEFINITIONAL context,
   not a measurement — the compiled map definitions
-  (`ebpf/src/main.rs:164–176`): control `Array<u32>` × 8, keymap
-  `HashMap<u32,u32>` × 512, events `RingBuf` 65,536 B, stats
-  `Array<AtomicU64>` × 257 — about 76 KiB of map data, plus the
+  (`ebpf/src/main.rs:187–219`): control `Array<u32>` × 8, keymap
+  `HashMap<u32,u32>` × 512, events `RingBuf` 32,768 B, notices
+  `RingBuf` 4,096 B, stats `Array<AtomicU64>` × 257 — about 46 KiB
+  of map data, plus the
   program image, which is the part only real hardware can size.
 - **STATE B — sound on, 5 keys/s, 60 s.** 299 presses + 299 releases
   delivered; device rate 48000 Hz. RSS 3712 → 3712 → 3712 KiB at

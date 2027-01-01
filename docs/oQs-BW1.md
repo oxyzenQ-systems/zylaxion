@@ -130,9 +130,11 @@ repoint target is a hardcoded server anywhere anymore — the
 maintenance lane wired first, and the second pass (the same
 night-learning-into-darkness-1) landed the port across the rest of
 the estate: `ci.yml`, `codeql.yml`, `miri.yml`, both `kani.yml`
-seats, `proofs.yml`, `rates-parity-arm64.yml`, all seven
-`supermassive.yml` seats and both `supermassive-e2e.yml` seats —
-17 fallback sites over 9 workflows, every one swapping its hardcoded
+seats, `proofs.yml`, `rates-parity-arm64.yml`, both
+`resource-contract.yml` seats, all seven `supermassive.yml` seats
+and both `supermassive-e2e.yml` seats — 19 fallback sites over 10
+workflows (the maintenance lane's own apt fallback rides beside
+them), every one swapping its hardcoded
 address for a resolver call (no new machinery needed, that is the
 point of the pool) and failing loud when nothing alive answers, never
 a dead default. The open adoption surface is the in-container fixture
@@ -154,12 +156,13 @@ change must keep all four green.
 ## The honest edges
 
 - Probe verdicts are network-relative: the authoring sandbox verified
-  11 of the 12 shipped lines, and the first runner pass has since
-  judged the last one — on 2026-11-27 the maintenance run found
-  mirrors.kernel.org dark from the runner network and the catalog now
-  carries its dated tombstone (11 active lines, above the
-  10-address floor). A runner-region difference is exactly what the
-  weekly curation exists to reconcile.
+  11 of the 12 shipped lines, and the runner passes have since
+  judged the rest — the 2026-11-27 maintenance run found
+  mirrors.kernel.org dark from the runner network, and the two
+  2026-11-30 retirements tombstoned beside it leave 9 active lines,
+  under the refresher's 10-address floor warning (the CALL THE OWNER
+  state; the Sunday curation reconciles it). A runner-region
+  difference is exactly what the weekly curation exists to reconcile.
 - The fresh-index probe path is `dists/noble/InRelease` — the noble
   LTS the runner fleet runs. When the fleet moves to the next LTS,
   the probe path moves with it (one flag, both commands).

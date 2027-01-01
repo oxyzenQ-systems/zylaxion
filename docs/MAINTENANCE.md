@@ -247,7 +247,7 @@ ship lane (it exits 0 with its warnings recorded); when the catalog
 moved, its note rides the weekly commit body next to the sweep's
 note, so the one commit carries deps AND addresses. The apt fallback
 was the protocol's first consumer; every CI lane now walks the
-resolver too (17 fallback sites over 9 workflows, the port landed
+resolver too (19 fallback sites over 10 workflows, the port landed
 estate-wide the same night) — no repoint target is a hardcoded server
 anymore, and a catalog with nothing alive fails the lane loud.
 

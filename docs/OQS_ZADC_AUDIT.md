@@ -620,7 +620,7 @@ reports identical metric rows and grades on every preset. The
 cross-libm half of the boundary (per-target f64 libm answers) is
 unchanged by this law and stays the pure-Rust transcendental lane's
 endgame. Pinned by the `night_frontier_3c_*` tests in
-`test/profiles/mechanical_tests.rs`.
+`test/profiles/curve_anchor_tests.rs`.
 
 ## The cross-arch boundary, closed (night-frontier-Z5)
 

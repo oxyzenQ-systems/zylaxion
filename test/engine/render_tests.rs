@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+// SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 // render_tests.rs — the voice-pool RENDER OUTPUT pins (night-improve-24,

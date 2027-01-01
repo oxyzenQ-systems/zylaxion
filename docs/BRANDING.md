@@ -1,5 +1,5 @@
 <!--
-  SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+  SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
   SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 -->
 # zylaxion™ — Branding
@@ -153,7 +153,7 @@ the Ko-fi badge once used (night-cyber-blade-2).
 All files must carry:
 
 ```
-SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 ```
 
@@ -164,7 +164,7 @@ Forks and AGPL-compliant derivatives must adopt distinct branding
 
 ---
 
-© 2026 rezky_nightky (oxyzenQ). All rights reserved.
+© 2025-2027 rezky_nightky (oxyzenQ). All rights reserved.
 
 <!-- ZYLAXION-DISCLAIMER -->
 <!--

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+// SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 // version_report_tests.rs — the cli/mod.rs test pins, relocated from the inline module (night-improve-18,
@@ -43,7 +43,7 @@ fn version_report_carries_the_zelynic_line_contract() {
         "Signature: Pure eBPF builtin — Official Build by rezky_nightky (oxyzenQ)",
         "Depth-matrix: fp=",
         "layers=d0:masked-words,d1:masked-words,d2:dual-fingerprint,d3:blake3-anchor",
-        "Copyright (c) 2025-2026 rezky_nightky (oxyzenQ)",
+        "Copyright (c) 2025-2027 rezky_nightky (oxyzenQ)",
         "License: AGPL-3.0-only OR LicenseRef-Commercial",
         "Source: https://github.com/oxyzenQ-systems/zylaxion",
     ] {
@@ -93,13 +93,13 @@ fn license_line_is_the_contiguous_bytes_the_release_probe_greps() {
 /// night-ux-orion-2: the copyright line is the owner's masterclass
 /// form — ONE contiguous literal, no colon after the Copyright word
 /// (the Linux kernel / Rust compiler convention), the year range
-/// 2025-2026, the holder the manifest names. Pinned verbatim so a
+/// 2025-2027, the holder the manifest names. Pinned verbatim so a
 /// drift (a reintroduced colon, a year drop) fails in the unit run.
 #[test]
 fn copyright_line_is_the_masterclass_form() {
     assert_eq!(
         COPYRIGHT_LINE,
-        "Copyright (c) 2025-2026 rezky_nightky (oxyzenQ)"
+        "Copyright (c) 2025-2027 rezky_nightky (oxyzenQ)"
     );
     assert!(
         !COPYRIGHT_LINE.starts_with("Copyright:"),

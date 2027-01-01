@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+// SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 //! oQs-ZADC (Zenlysium Adaptive Dynamic Curiosity) Engine — polyphonic voice pool and DSP orchestration.

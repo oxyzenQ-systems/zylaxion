@@ -1,5 +1,5 @@
 <!--
-  SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+  SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
   SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 -->
 # zylaxion Trademark & Intellectual Property
@@ -217,7 +217,7 @@ the repository root.*
 
 ---
 
-© 2025-2026 rezky_nightky (oxyzenQ). All rights reserved.
+© 2025-2027 rezky_nightky (oxyzenQ). All rights reserved.
 zylaxion and the zylaxion logo are trademarks of rezky_nightky
 (oxyzenQ).
 

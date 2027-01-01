@@ -624,6 +624,22 @@ v80.0.0-alpha.1
 
 ## [Unreleased]
 
+### Changed
+
+- night-cleaning-1: the copyright year window names 2027 — every
+  maintained SPDX header (361 files), the header gate's own pin, the
+  `-V` report's `Copyright (c)` masterclass literal with its test
+  pins, the QA and RULES `-V` renderings, and the supermassive UX
+  probe's copy move from 2025-2026 to 2025-2027. The two hash chains
+  the sweep touches ride the same change: the IP-EVIDENCE manifests
+  regenerate over the five swept provenance records, and the prebuilt
+  eBPF lane re-pins its ebpf tree hash through the one writer (the
+  object bytes are unchanged — a comment-only edit is not codegen).
+  The frozen records keep their era by law: the root CHANGELOG
+  entries, and BRAND_ORIGIN.md's `.sha256sum` + `.ots` receipts keep
+  anchoring the original declaration bytes — the owner-side re-stamp
+  is the named follow-up.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

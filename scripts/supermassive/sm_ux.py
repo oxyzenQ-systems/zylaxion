@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+# SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 """The CLI, UX, and fatal-input battery (night-master-3).
 
@@ -101,7 +101,7 @@ def _identity(ledger: Ledger, binary: str) -> None:
         # names both license doors in one contiguous line and carries
         # the owner's masterclass Copyright form — no colon after the
         # word, the year range, the holder — each exactly once.
-        copyright_line = "Copyright (c) 2025-2026 rezky_nightky (oxyzenQ)"
+        copyright_line = "Copyright (c) 2025-2027 rezky_nightky (oxyzenQ)"
         license_line = "License: AGPL-3.0-only OR LicenseRef-Commercial"
         lines = out.splitlines()
         copy_rows = [line for line in lines if line.startswith("Copyright")]

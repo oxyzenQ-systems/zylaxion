@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only - zylaxion is a Linux keyboard-sound tool; no other OS is supported.
-# SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+# SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 #
 # Uninstall zylaxion: binary + the tap's boot oneshot (night-improve-23:
 # there is no daemon user service anymore) + the login hand-over units

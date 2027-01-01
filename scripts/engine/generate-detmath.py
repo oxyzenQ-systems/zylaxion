@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+# SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 """night-frontier-Z5: the certified bounded-domain transcendental generator.
 
@@ -419,7 +419,7 @@ def main():
 # ── emitters ─────────────────────────────────────────────────────────
 
 HEADER = """\
-// SPDX-FileCopyrightText: 2025-2026 rezky_nightky (oxyzenQ)
+// SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)
 // SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 
 // GENERATED FILE -- do not edit by hand. Regenerate with:

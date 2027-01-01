@@ -735,6 +735,17 @@ v80.0.0-alpha.1
   bytes (the documented anchor); the current record's divergence
   remains the named owner-side re-stamp.
 
+- night-cleaning-5: the six below-the-radar seats take the canonical
+  header — the two .githooks shims, the three systemd unit templates
+  under assets/ and the rates-parity baseline kept the retired
+  `Copyright (C) 2026` legacy form beside the bare AGPL identifier,
+  every one below the header gate's extension radar and so outside
+  the 361-file sweep; all six now carry the one house form,
+  `SPDX-FileCopyrightText: 2025-2027 rezky_nightky (oxyzenQ)` with
+  the dual `AGPL-3.0-only OR Commercial` disclosure — the same header
+  the sibling estates' hooks already carry, and no live file header
+  keeps a 2026-dated copyright line outside the frozen records.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

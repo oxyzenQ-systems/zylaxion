@@ -3,23 +3,32 @@
 # SPDX-License-Identifier: AGPL-3.0-only OR Commercial
 # OS: Linux only — zylaxion is a Linux sound keyboard; no other OS is supported.
 # =============================================================================
-# VERSION-TO-.SH CHANGELOG CARRY TEST BATTERY (night-ledger-1)
+# VERSION-TO-.SH CHANGELOG PRE-FLIGHT TEST BATTERY (night-cleaning-7)
 # =============================================================================
-# The changelog lane of scripts/dev/version-to.sh under test: the ledger
-# line and the detail carry (night-ledger-1) are extracted VERBATIM from
-# the shipped script at runtime — the battery runs the functions a bump
-# will actually run, never a copy that can drift. Ten fixtures:
-#   F1  the real ledger shape, a seeded running body — line, carry,
-#       emptied running section
-#   F2  no tagline — the minimal heading
-#   F3  an empty running section — nothing to carry, line alone
-#   F4  idempotence — a re-run at a recorded version writes nothing
-#   F5  no anchors at all — warn, write nothing
-#   F6  a foreign ## [Released] shape — warn, skip line AND carry
-#   F7  the running section last in file — carried at end of file
-#   F8  the carried body is byte-verbatim against its source
-#   F9  an ambiguous ledger — line writes, the carry refuses
-#   F10 a fresh ledger (no ## [Released] yet) — created AND carry fires
+# The changelog lane of scripts/dev/version-to.sh under test: the
+# ledger pre-flight (night-cleaning-7, the zyntralium law) is
+# extracted VERBATIM from the shipped script at runtime — the battery
+# runs the functions a bump will actually run, never a copy that can
+# drift. The law under proof, first word to last: a bump writes the
+# bare ledger line and NOTHING ELSE — the night-ledger-1 carry is
+# retired, and the running notes under "## [Unreleased]" survive
+# every splice byte-for-byte. Twelve fixtures:
+#   F1  the real ledger shape — the line splices in, the running
+#       body survives byte-verbatim, no version section appears
+#   F2  idempotence — a re-run at the recorded version writes nothing
+#   F3  the semver law — a bump below the ledger's top refuses
+#       before any file moves
+#   F4  --force — the deliberate release-line reset records
+#   F5  a fresh ledger — the section is created above [Unreleased],
+#       the running body untouched
+#   F6  no anchors at all — warn, write nothing
+#   F7  an ambiguous ledger (two [Released]) — refuse
+#   F8  a stray version line outside the ledger — heals in place
+#   F9  foreign content inside the ledger block — refuse
+#   F10 the missing spacer — refuse
+#   F11 a Released block stranded below [Unreleased] — relocates,
+#       the running body untouched
+#   F12 the ver_lt semver comparator — the precedence oracle
 # Usage: ./scripts/dev/test-version-to-changelog.sh   (exit 0 = all green)
 # =============================================================================
 set -uo pipefail
@@ -27,7 +36,9 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${SCRIPT_DIR}"
 
-# The shell brand palette (night-cafe-1), the same lane version-to.sh runs on.
+# The shell brand palette (night-cafe-1), the same lane version-to.sh
+# renders through — the extracted functions see the exact tiers a live
+# bump sees.
 # shellcheck disable=SC1091 source=scripts/lib/ux_palette.sh
 . "${SCRIPT_DIR}/scripts/lib/ux_palette.sh"
 
@@ -35,14 +46,12 @@ SCRIPT="${SCRIPT_DIR}/scripts/dev/version-to.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "${WORK}"' EXIT
 
-# Extract the three functions verbatim from the shipped script —
-# including heal_bare_ledger_anchors (night-release-2): the carry calls
-# it first, and an extraction without it made every fixture run carry a
-# command-not-found and skip the heal law the battery is supposed to
-# exercise (the Z-3 follow-up: the missing arm inside the battery).
-sed -n '/^changelog_release() {/,/^}/p;/^changelog_carry_detail() {/,/^}/p;/^heal_bare_ledger_anchors() {/,/^}/p' \
+# Extract the pre-flight functions verbatim from the shipped script —
+# the block reader and the row reader the pre-flight calls ride along,
+# and so do the comparator, the relocate heal and the history lane.
+sed -n '/^ledger_block() {/,/^}/p;/^ledger_versions() {/,/^}/p;/^ver_lt() {/,/^}/p;/^ledger_relocate_released_block() {/,/^}/p;/^git_release_history() {/,/^}/p;/^ledger_preflight() {/,/^}/p' \
     "${SCRIPT}" > "${WORK}/funcs.sh"
-if [ ! -s "${WORK}/funcs.sh" ]; then
+if ! grep -q '^ledger_preflight() {' "${WORK}/funcs.sh"; then
     echo "FATAL: the function extraction from ${SCRIPT} produced nothing" >&2
     exit 2
 fi
@@ -50,146 +59,141 @@ fi
 PASS=0
 FAIL=0
 ok() { PASS=$((PASS+1)); echo "  PASS: $1"; }
-bad() { FAIL=$((FAIL+1)); echo "  FAIL: $1"; printf '    expected: %s\n    actual:   %s\n' "$2" "$3"; }
+bad() { FAIL=$((FAIL+1)); echo "  FAIL: $1"; printf '    expected: %s\n    actual:   %s\n' "$2" "$3"; if [ -s "${WORK}/err.log" ]; then sed 's/^/    err: /' "${WORK}/err.log" | head -6; fi; }
 check() { if [ "$2" = "$3" ]; then ok "$1"; else bad "$1" "$2" "$3"; fi; }
 
-run_bump() { # run_bump <fixture-file> <version> [tagline]
-    local f="$1" ver="$2" tag="${3:-}"
+RUN_RC=0
+run_bump() { # run_bump <fixture-file> <version> [force]
+    local f="$1" ver="$2" force="${3:-}"
     cp "$f" "${WORK}/CHANGELOG.md"
-    (cd "${WORK}" && . "${WORK}/funcs.sh" && changelog_release "${ver}" "${tag}")
+    cp "${WORK}/CHANGELOG.md" "${WORK}/before.md"
+    # FORCE always rides the environment: the shipped script's arg
+    # parse always defines it, and the battery's set -u must never
+    # meet a reader's unbound variable.
+    (cd "${WORK}" \
+        && export FORCE="${force}" \
+        && . ./funcs.sh \
+        && ledger_preflight "${ver}") >"${WORK}/out.log" 2>"${WORK}/err.log"
+    RUN_RC=$?
 }
 
-# F1 rides the real ledger as it stands — the shape a bump actually meets.
-# The live running body rides the release cycle instead: empty right after
-# a bump, full mid-cycle. A body-less carry left this battery red on every
-# post-release commit (the v80.2.2 lesson: green mid-cycle, five failures
-# the day the next release shipped). The fixture keeps the real ledger and
-# versioned sections above it and SEEDS a known body under the live
-# ## [Unreleased] heading, so the carry fires deterministically on every
-# cycle state — the script under test still meets the real file's shape.
-# The bump rides 99.0.0 - a version the live ledger will not record in
-# this file's era: a recorded version no-ops (the F4 law) and the carry
-# would never fire (the v80.3.0-era constants went stale the day the
-# ledger outgrew them - night-depth-cleanup-2 retires the drift).
-if ! grep -q '^## \[Unreleased\]$' "${SCRIPT_DIR}/CHANGELOG.md"; then
-    echo "FATAL: the live CHANGELOG.md carries no ## [Unreleased] anchor — the F1 fixture cannot seed it" >&2
+# zone probes through the extracted block reader — the assertions
+# read the ledger exactly the way the code under test does (zero
+# drift between the probe and the law).
+zone_count() { # zone_count <exact-line>
+    (cd "${WORK}" && . ./funcs.sh && ledger_block | grep -cxF "$1") 2>/dev/null
+}
+file_count() { # file_count <exact-line>
+    grep -cxF "$1" "${WORK}/CHANGELOG.md" 2>/dev/null || true
+}
+body_of() { # body_of <file> — the running section's body, blank frame trimmed
+    awk '/^## \[Unreleased\]$/{f=1;next} f&&/^## /{exit} f{print}' "$1" |
+        awk 'NF && !s { s = NR } NF { e = NR } { l[NR] = $0 } END { for (i = s; i <= e; i++) print l[i] }'
+}
+unchanged() { cmp -s "${WORK}/before.md" "${WORK}/CHANGELOG.md"; }
+released_above_unreleased() {
+    awk '/^## \[Released\]$/{r=NR} /^## \[Unreleased\]$/{u=NR} END{print (r<u)?1:0}' "${WORK}/CHANGELOG.md"
+}
+
+# F1 rides the real ledger as it stands — the shape a bump actually
+# meets. The running body rides the fixture verbatim: under the
+# no-carry law the body is never drained, so the live section always
+# carries the cycle's real notes for the byte-verbatim proof.
+if ! grep -q '^## \[Released\]$' "${SCRIPT_DIR}/CHANGELOG.md" || ! grep -q '^## \[Unreleased\]$' "${SCRIPT_DIR}/CHANGELOG.md"; then
+    echo "FATAL: the live CHANGELOG.md lacks its [Released]/[Unreleased] anchors — the F1 fixture cannot ride it" >&2
     exit 2
 fi
-{
-    # Drop whatever body the live running section holds this cycle; the
-    # seeded body replaces it. The seed splices DIRECTLY under the
-    # anchored "## [Unreleased]" heading — night-cafe-mclaren-1: the
-    # live ledger carries historical sections below the running one
-    # (the Carried record and Frozen archives), so the old "append the
-    # seed at EOF" builder planted the body in the archive zone, the
-    # carry found the running section empty, and F1/F2 went red on the
-    # shipped tree while the carry itself was healthy (the failures
-    # were the fixture's, not the tool's — F7/F10 pass on the same
-    # extracted functions). A "## " heading at column zero still ends
-    # the drop (the running body ends where the next section starts).
-    awk '
-        /^## \[Unreleased\]$/ && !done {
-            drop = 1
-            print
-            print ""
-            print "### Changed"
-            print ""
-            print "- seed-alpha the carry rides a body the battery planted"
-            print "- seed-beta the second line rides along"
-            done = 1
-            next
-        }
-        drop && /^## / { drop = 0 }
-        drop { next }
-        { print }
-    ' "${SCRIPT_DIR}/CHANGELOG.md"
-} > "${WORK}/f1"
+cp "${SCRIPT_DIR}/CHANGELOG.md" "${WORK}/f1"
+body_of "${WORK}/f1" > "${WORK}/f1.body.expected"
+if [ ! -s "${WORK}/f1.body.expected" ]; then
+    echo "FATAL: the live [Unreleased] body is empty — the anti-carry proof needs a real body to survive the splice" >&2
+    exit 2
+fi
 
-echo "F1: real shape - ledger line, carry into own section, Unreleased emptied"
-run_bump "${WORK}/f1" "99.0.0" "growth naturally"
-check "F1 ledger line on top" "v99.0.0" \
-    "$(awk '/^## \[Released\]$/{getline; getline; print; exit}' "${WORK}/CHANGELOG.md")"
-check "F1 unreleased emptied" "1" \
-    "$(awk '/^## \[Unreleased\]$/{f=1;next} f&&/^## /{exit} f{c++} END{print c+0}' "${WORK}/CHANGELOG.md")"
-check "F1 section heading shape" "1" \
-    "$(grep -c '^## \[v99.0.0\] — growth naturally — [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$' "${WORK}/CHANGELOG.md")"
-check "F1 section order" "## [Released]|## [v99.0.0] — growth naturally" \
-    "$(grep -m2 '^## \[' "${WORK}/CHANGELOG.md" | sed 's/ — [0-9-]*$//' | paste -sd'|')"
-F1_UNREL_LINE="$(grep -n '^## \[Unreleased\]$' "${WORK}/CHANGELOG.md" | cut -d: -f1)"
-F1_SEC_LINE="$(grep -n '^## \[v99.0.0\]' "${WORK}/CHANGELOG.md" | cut -d: -f1)"
-if [ "${F1_SEC_LINE:-99999}" -lt "${F1_UNREL_LINE:-0}" ]; then ok "F1 carried above unreleased"; else bad "F1 carried above unreleased" "section line < unreleased line" "${F1_SEC_LINE:-?} vs ${F1_UNREL_LINE:-?}"; fi
-F1_MARKER="$(awk '/^## \[Unreleased\]$/{f=1;next} f&&/^## /{exit} f&&NF&&!/^### /{print; exit}' "${WORK}/f1")"
-check "F1 first bullet carried" "1" \
-    "$(awk '/^## \[v99.0.0\]/{f=1;next} f&&/^## /{exit} f{print}' "${WORK}/CHANGELOG.md" | grep -cF -- "${F1_MARKER}")"
-check "F1 last released intact" "1" \
-    "$(grep -c '^## \[v80.0.2\] — be honest — 2026-10-31$' "${WORK}/CHANGELOG.md")"
+echo "F1: real shape - the line splices in, the body survives, no section appears"
+run_bump "${WORK}/f1" "99.0.0"
+check "F1 pre-flight rc" "0" "${RUN_RC}"
+check "F1 line in ledger once" "1" "$(zone_count "v99.0.0")"
+check "F1 no version section written" "0" "$(grep -c '^## \[v99\.0\.0\]' "${WORK}/CHANGELOG.md" || true)"
+body_of "${WORK}/CHANGELOG.md" > "${WORK}/f1.body.actual"
+if cmp -s "${WORK}/f1.body.expected" "${WORK}/f1.body.actual"; then ok "F1 running body byte-verbatim"; else bad "F1 running body byte-verbatim" "byte-identical" "drifted"; fi
+check "F1 Released above Unreleased" "1" "$(released_above_unreleased)"
 cp "${WORK}/CHANGELOG.md" "${WORK}/f1.result"
 
-echo "F2: no tagline - minimal heading"
-run_bump "${WORK}/f1" "99.0.1"
-check "F2 heading without tagline" "1" \
-    "$(grep -c '^## \[v99.0.1\] — [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$' "${WORK}/CHANGELOG.md")"
+echo "F2: idempotence - a re-run at the recorded version writes nothing"
+run_bump "${WORK}/f1.result" "99.0.0"
+check "F2 pre-flight rc" "0" "${RUN_RC}"
+if unchanged; then ok "F2 no change"; else bad "F2 no change" "identical" "changed"; fi
 
-echo "F3: empty unreleased body - nothing to carry, ledger line only"
-printf '# Changelog\n\n## [Released]\n\nv80.2.1\n\n## [Unreleased]\n\n' > "${WORK}/f3"
-run_bump "${WORK}/f3" "80.2.2"
-check "F3 ledger written" "v80.2.2" \
-    "$(awk '/^## \[Released\]$/{getline; getline; print; exit}' "${WORK}/CHANGELOG.md")"
-check "F3 no carried section" "0" "$(grep -c '^## \[v80.2.2\] —' "${WORK}/CHANGELOG.md")"
+echo "F3: the semver law - a bump below the ledger's top refuses before any file moves"
+run_bump "${WORK}/f1.result" "88.0.0"
+check "F3 refusal rc" "1" "${RUN_RC}"
+if unchanged; then ok "F3 file untouched"; else bad "F3 file untouched" "identical" "changed"; fi
 
-echo "F4: idempotence - re-run at a recorded version writes nothing"
-cp "${WORK}/CHANGELOG.md" "${WORK}/f4.before"
-run_bump "${WORK}/f4.before" "80.2.2"
-if diff -q "${WORK}/f4.before" "${WORK}/CHANGELOG.md" > /dev/null; then ok "F4 no change"; else bad "F4 no change" "identical" "changed"; fi
+echo "F4: --force - the deliberate release-line reset records"
+run_bump "${WORK}/f1.result" "88.0.0" "true"
+check "F4 pre-flight rc" "0" "${RUN_RC}"
+check "F4 reset line in ledger once" "1" "$(zone_count "v88.0.0")"
+body_of "${WORK}/CHANGELOG.md" > "${WORK}/f4.body.actual"
+if cmp -s "${WORK}/f1.body.expected" "${WORK}/f4.body.actual"; then ok "F4 running body byte-verbatim"; else bad "F4 running body byte-verbatim" "byte-identical" "drifted"; fi
 
-echo "F5: no anchors at all - warn, write nothing"
-printf '# Changelog\n\nJust prose.\n' > "${WORK}/f5"
-cp "${WORK}/f5" "${WORK}/f5.before"
-run_bump "${WORK}/f5" "99.0.0"
-if diff -q "${WORK}/f5.before" "${WORK}/CHANGELOG.md" > /dev/null; then ok "F5 untouched"; else bad "F5 untouched" "identical" "changed"; fi
+echo "F5: fresh ledger - the section is created above [Unreleased], the body untouched"
+printf '# Changelog\n\n## [Unreleased]\n\n### Added\n\n- fresh cycle note that must survive\n' > "${WORK}/f5"
+run_bump "${WORK}/f5" "81.0.0"
+check "F5 pre-flight rc" "0" "${RUN_RC}"
+check "F5 line in ledger once" "1" "$(zone_count "v81.0.0")"
+check "F5 Released above Unreleased" "1" "$(released_above_unreleased)"
+check "F5 note preserved" "1" "$(grep -c 'fresh cycle note that must survive' "${WORK}/CHANGELOG.md" || true)"
 
-echo "F6: unexpected Released shape - warn, skip line AND carry"
-printf '# Changelog\n\n## [Released]\nv80.2.1\n\n## [Unreleased]\n\n### Added\n\n- one\n' > "${WORK}/f6"
-cp "${WORK}/f6" "${WORK}/f6.before"
+echo "F6: no anchors at all - warn, write nothing"
+printf '# Changelog\n\nJust prose.\n' > "${WORK}/f6"
 run_bump "${WORK}/f6" "99.0.0"
-if diff -q "${WORK}/f6.before" "${WORK}/CHANGELOG.md" > /dev/null; then ok "F6 untouched"; else bad "F6 untouched" "identical" "changed"; fi
+check "F6 pre-flight rc" "0" "${RUN_RC}"
+if unchanged; then ok "F6 untouched"; else bad "F6 untouched" "identical" "changed"; fi
 
-echo "F7: unreleased is the last section - carried under the Released ledger"
-printf '# Changelog\n\n## [Released]\n\nv80.1.0\n\n## [Unreleased]\n\n### Fixed\n\n- late note\n' > "${WORK}/f7"
-run_bump "${WORK}/f7" "80.1.1"
-check "F7 carried section exists" "1" \
-    "$(grep -c '^## \[v80.1.1\] — [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$' "${WORK}/CHANGELOG.md")"
-check "F7 unreleased emptied" "0" \
-    "$(awk '/^## \[Unreleased\]$/{f=1;next} f&&/^## /{exit} f{print}' "${WORK}/CHANGELOG.md" | grep -c 'late note')"
-check "F7 note preserved" "1" "$(grep -c 'late note' "${WORK}/CHANGELOG.md")"
+echo "F7: ambiguous ledger (two [Released]) - refuse"
+printf '# Changelog\n\n## [Released]\n\nv80.1.0\n\n## [Unreleased]\n\n- note\n\n## [Released]\n\nv80.0.1\n' > "${WORK}/f7"
+run_bump "${WORK}/f7" "80.2.0"
+check "F7 refusal rc" "1" "${RUN_RC}"
+if unchanged; then ok "F7 untouched"; else bad "F7 untouched" "identical" "changed"; fi
 
-echo "F8: carried body is byte-verbatim"
-awk '/^## \[Unreleased\]$/{f=1;next} f&&/^## /{exit} f{print}' "${WORK}/f1" |
-    awk 'NF && !s { s = NR } NF { e = NR } { l[NR] = $0 } END { for (i = s; i <= e; i++) print l[i] }' \
-    > "${WORK}/f8.expected"
-awk '/^## \[v99.0.0\]/{f=1;next} f&&/^## /{exit} f{print}' "${WORK}/f1.result" |
-    awk 'NF && !s { s = NR } NF { e = NR } { l[NR] = $0 } END { for (i = s; i <= e; i++) print l[i] }' \
-    > "${WORK}/f8.actual"
-if diff -q "${WORK}/f8.expected" "${WORK}/f8.actual" > /dev/null; then ok "F8 body verbatim"; else bad "F8 body verbatim" "byte-identical" "drifted"; fi
+echo "F8: a stray version line outside the ledger - heals in place"
+printf '# Changelog\n\n## [Released]\n\nv80.8.0\n\n## [v80.0.2] — 2026-10-31\n\n### Fixed\n\nv97.0.0\n\n## [Unreleased]\n\n- running note\n' > "${WORK}/f8"
+run_bump "${WORK}/f8" "97.0.0"
+check "F8 pre-flight rc" "0" "${RUN_RC}"
+check "F8 line in ledger once" "1" "$(zone_count "v97.0.0")"
+check "F8 line nowhere else" "1" "$(file_count "v97.0.0")"
+check "F8 host section intact" "1" "$(grep -c '^## \[v80.0.2\] — 2026-10-31$' "${WORK}/CHANGELOG.md" || true)"
 
-echo "F9: ambiguous ledger (two Unreleased headings) - line writes, carry refuses"
-printf '# Changelog\n\n## [Released]\n\nv80.0.1\n\n## [Unreleased]\n\n### Added\n\n- one\n\n## [Unreleased]\n\n### Fixed\n\n- two\n' > "${WORK}/f9"
-run_bump "${WORK}/f9" "80.0.2"
-check "F9 ledger written" "v80.0.2" \
-    "$(awk '/^## \[Released\]$/{getline; getline; print; exit}' "${WORK}/CHANGELOG.md")"
-check "F9 no section" "0" "$(grep -c '^## \[v80.0.2\] —' "${WORK}/CHANGELOG.md")"
-check "F9 bodies stay" "2" "$(grep -c '^- one\|^- two' "${WORK}/CHANGELOG.md")"
+echo "F9: foreign content inside the ledger block - refuse"
+printf '# Changelog\n\n## [Released]\n\nv80.8.0\nthis line is junk\n\n## [Unreleased]\n\n- note\n' > "${WORK}/f9"
+run_bump "${WORK}/f9" "80.9.0"
+check "F9 refusal rc" "1" "${RUN_RC}"
+if unchanged; then ok "F9 untouched"; else bad "F9 untouched" "identical" "changed"; fi
 
-echo "F10: fresh ledger (no Released yet) - section created AND carry fires"
-printf '# Changelog\n\n## [Unreleased]\n\n### Added\n\n- first cycle\n' > "${WORK}/f10"
-run_bump "${WORK}/f10" "81.0.0"
-check "F10 ledger created" "v81.0.0" \
-    "$(awk '/^## \[Released\]$/{getline; getline; print; exit}' "${WORK}/CHANGELOG.md")"
-check "F10 carry fired" "1" \
-    "$(grep -c '^## \[v81.0.0\] — [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$' "${WORK}/CHANGELOG.md")"
-check "F10 note preserved once" "1" "$(grep -c 'first cycle' "${WORK}/CHANGELOG.md")"
-check "F10 unreleased clean" "0" \
-    "$(awk '/^## \[Unreleased\]$/{f=1;next} f&&/^## /{exit} f&&NF{c++} END{print c+0}' "${WORK}/CHANGELOG.md")"
+echo "F10: the missing spacer under [Released] - refuse"
+printf '# Changelog\n\n## [Released]\nv80.8.0\n\n## [Unreleased]\n\n- note\n' > "${WORK}/f10"
+run_bump "${WORK}/f10" "80.9.0"
+check "F10 refusal rc" "1" "${RUN_RC}"
+if unchanged; then ok "F10 untouched"; else bad "F10 untouched" "identical" "changed"; fi
+
+echo "F11: a Released block stranded below [Unreleased] - relocates, the body untouched"
+printf '# Changelog\n\n## [Unreleased]\n\n### Added\n\n- a running note that must survive the relocation\n\n## [Released]\n\nv80.8.0\n' > "${WORK}/f11"
+run_bump "${WORK}/f11" "80.9.0"
+check "F11 pre-flight rc" "0" "${RUN_RC}"
+check "F11 line in ledger once" "1" "$(zone_count "v80.9.0")"
+check "F11 Released above Unreleased" "1" "$(released_above_unreleased)"
+check "F11 note preserved" "1" "$(grep -c 'a running note that must survive the relocation' "${WORK}/CHANGELOG.md" || true)"
+
+echo "F12: the ver_lt semver comparator - the precedence oracle"
+vlt() { (cd "${WORK}" && . ./funcs.sh && ver_lt "$1" "$2" && echo true || echo false); }
+check "F12 promotion: 1.0.0-rc.3 < 1.0.0" "true" "$(vlt 1.0.0-rc.3 1.0.0)"
+check "F12 prerelease order: 1.0.0-rc.2 < 1.0.0-rc.3" "true" "$(vlt 1.0.0-rc.2 1.0.0-rc.3)"
+check "F12 prerelease order (reverse)" "false" "$(vlt 1.0.0-rc.3 1.0.0-rc.2)"
+check "F12 equal is not less" "false" "$(vlt 1.0.0 1.0.0)"
+check "F12 longer identifier list first: 1.0.0-alpha < 1.0.0-alpha.1" "true" "$(vlt 1.0.0-alpha 1.0.0-alpha.1)"
+check "F12 numeric < alphanumeric: 1.0.0-2 < 1.0.0-rc" "true" "$(vlt 1.0.0-2 1.0.0-rc)"
+check "F12 numeric core compare: 2.0.0 < 10.0.0" "true" "$(vlt 2.0.0 10.0.0)"
 
 echo ""
 echo "RESULT: ${PASS} passed, ${FAIL} failed"

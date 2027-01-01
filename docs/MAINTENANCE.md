@@ -36,23 +36,29 @@ What it does (all lanes verified in-situ):
    then verifies every member's lock entry actually moved (third-
    party entries untouched). Each touched sibling's own detached lock
    resyncs the same way (night-improve-27).
-4. Writes the `[Released]` ledger entry into CHANGELOG.md — honestly:
-   an absent file, an already-recorded version, or a missing
-   `[Unreleased]` anchor is a warning and a no-op, never a fabricated
-   entry.
-5. Carries the release detail (night-ledger-1, placement fixed by
-   night-ledger-3): the notes the cycle accumulated under
-   `[Unreleased]` move verbatim into the version's own section —
-   `## [vX.Y.Z] — tagline — date` — spliced directly under the
-   `[Released]` ledger and above the running section, so everything
-   released sits above `[Unreleased]` and a shipped change is never
-   read from the unreleased zone (nine releases piled up there before
-   this: v80.0.3 through v80.2.1 shipped with no section of their
-   own). The date comes from the system clock in UTC; the tagline is
-   optional and rides the release commit subject when given. An
-   ambiguous ledger (more than one `[Released]` or `[Unreleased]`
-   heading) refuses the carry; an empty running section is the
-   expected steady state after a clean carry, not a failure.
+4. Writes the `[Released]` ledger entry into CHANGELOG.md — as a
+   PRE-FLIGHT before any file mutates, under the reference's four
+   laws (night-cleaning-7, the zyntralium shape): shape (exactly one
+   `[Released]` and one `[Unreleased]` heading, Released first, the
+   pure ledger block — blank spacers + bare version lines down to
+   the next `## ` heading, the zone law this changelog needs for the
+   hand-authored version sections below the ledger; the two
+   repairable shapes heal in place: a Released block stranded below
+   `[Unreleased]` relocates, a version line stranded outside the
+   ledger re-splices), semver (a bump below the ledger's top refuses
+   unless `--force` records the deliberate release-line reset),
+   verification (the splice is re-parsed — the line inside the
+   ledger exactly once, Released above Unreleased — and any other
+   outcome restores the backup and fails the run), and history (the
+   commits since the previous release commit print with the line
+   they release).
+5. Moves NOTHING else: the running notes under `[Unreleased]` stay
+   exactly where they sit — the night-ledger-1 carry that relocated
+   them into a `## [vX.Y.Z] — date` section is retired
+   (night-cleaning-7; the owner's verdict on the carry's v80.8.2 dry
+   run was "wrong dumped garbage", and the zyntralium reference never
+   carried). A version section below the ledger is a hand-authored
+   record, never a bump output.
 6. Leaves the tree auditable (night-cafe-mclaren-1):
    `scripts/gates/check-version-parity.sh` — gate-keepers section 11,
    the read-only CI arm — asserts between bumps that every own-version
@@ -61,7 +67,7 @@ What it does (all lanes verified in-situ):
    the bump's own scan functions verbatim, so the gate and the bump can
    never disagree about what a lane is. The bump lane itself is
    regression-tested by `scripts/dev/test-version-to-changelog.sh`
-   (the ledger and carry battery) and
+   (the ledger pre-flight battery) and
    `scripts/dev/test-version-to-sibling-scan.sh` (the discovery
    battery: any lane the repo authors rides the bump, generated trees
    stay invisible) — gate-keepers sections 12-13.

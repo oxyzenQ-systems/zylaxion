@@ -84,9 +84,9 @@
 #       scripts/gates/check-version-parity.sh: the root version vs
 #       every own-version sibling manifest and lock, discovered the
 #       way the bump discovers them)
-#   12. Version-to changelog battery (night-ledger-1 —
-#       scripts/dev/test-version-to-changelog.sh: the carry lane of
-#       scripts/dev/version-to.sh under test)
+#   12. Version-to changelog battery (night-cleaning-7 —
+#       scripts/dev/test-version-to-changelog.sh: the ledger
+#       pre-flight lane of scripts/dev/version-to.sh under test)
 #   13. Version-to sibling-scan battery (night-cafe-mclaren-1 —
 #       scripts/dev/test-version-to-sibling-scan.sh: the adaptive
 #       discovery lane's own battery)
@@ -355,7 +355,8 @@ run_section 10 "Documentation disclaimer" \
 run_section 11 "Version parity" \
         bash scripts/gates/check-version-parity.sh
 
-# ── 12. Version-to changelog battery (night-ledger-1: the carry lane) ──────
+# ── 12. Version-to changelog battery (night-cleaning-7: the ledger ─────────
+#        pre-flight lane — the line only, the running body untouched)
 run_section 12 "Version-to changelog battery" \
         bash scripts/dev/test-version-to-changelog.sh
 

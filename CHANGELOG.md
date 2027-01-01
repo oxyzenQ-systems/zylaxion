@@ -810,6 +810,37 @@ What shipped:
   commit's own 2026-12-31, its facts the shipped commit subjects
   and its detail deferred once to the audit seats that hold it.
 
+- night-cleaning-7: the bump script returns to the reference's whole
+  changelog law — a bump writes the bare ledger line and NOTHING
+  else; the night-ledger-1 carry that relocated the running
+  [Unreleased] notes into a version section is retired (the owner's
+  verdict on its v80.8.2 dry run: "wrong dumped garbage", 134 lines
+  a one-line bump should never write; the zyntralium reference never
+  carried). The ledger work now runs as a pre-flight before any file
+  mutates, under the reference's four laws: the shape law (exactly
+  one [Released] and one [Unreleased] heading, Released first, the
+  pure ledger block down to the next ## heading — the zone law this
+  changelog needs for its hand-authored version sections below the
+  ledger — with the two repairable shapes healing in place), the
+  semver law (a bump below the ledger's top refuses unless --force
+  records the deliberate reset; ver_lt is SemVer 2.0.0 precedence
+  hand-rolled because sort -V orders a release before its own
+  pre-release), the verification law (the splice is re-parsed; any
+  other outcome restores the backup and fails the run), and the
+  history law (the commits since the previous release commit print
+  with the ledger line). The render joins the reference too: the
+  "Version surfaces riding" block with every detected surface's
+  old → new, the per-lane OK lines naming the crate and the
+  transition, the "Already at vN across N detected surface(s)"
+  idempotence verdict, and the reconcile law — a partial match
+  proceeds through the drifted surfaces (the night-release-2
+  recovery door, now structural), with every sibling's lock syncing
+  on every run so a drifted lock on an already-at-target manifest
+  heals instead of hiding. The changelog battery is rewritten for
+  the new law — twelve fixtures, the anti-carry byte-verbatim proof
+  first; the sibling-scan battery is untouched (the discovery lane
+  did not move).
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

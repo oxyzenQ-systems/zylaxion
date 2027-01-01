@@ -682,6 +682,17 @@ v80.0.0-alpha.1
   the security and address notes they land between body and sign-off,
   and the trailer gate passes on both.
 
+- night-twilight-1: PUBLICATION_POLICY.md — the official channels by
+  pointer (commercial licensing in COMMERCIAL_LICENSE section 9,
+  security in SECURITY.md's private channel, conduct in the
+  Enforcement section, trademark in TRADEMARK section 6, everything
+  else business the owner's email) and the declines by name
+  (unsolicited investment, acquisition and equity offers; physical
+  visits and location inquiries; partnership claims outside the
+  channels; DMs, Telegram, Discord and social media as non-channels).
+  Versioned 1.0 with the estate's revision grammar; the documentation
+  map and CONTRIBUTING's reporting list carry the pointers.
+
 ## [v80.5.8] — 2026-11-27
 
 ### Added

@@ -132,6 +132,9 @@ push:
   a public issue.
 - Licensing: [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
 - Trademark and naming: [TRADEMARK.md](TRADEMARK.md).
+- Business inquiries: the official channels, and the approaches
+  declined by design, live in
+  [PUBLICATION_POLICY.md](PUBLICATION_POLICY.md).
 
 <!-- ZYLAXION-DISCLAIMER -->
 <!--

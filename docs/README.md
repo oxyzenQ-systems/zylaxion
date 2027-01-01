@@ -114,7 +114,9 @@ open use; the commercial lane exists for the uses copyleft cannot
 honestly cover. [TRADEMARK.md](../TRADEMARK.md) — the trademark and
 intellectual property contract beside the license: the owner row,
 the name and mark usage, and the fork/derivative boundary branding
-and redistribution must respect.
+and redistribution must respect. [PUBLICATION_POLICY.md](../PUBLICATION_POLICY.md)
+— the official channels for business contact and the approaches
+this project declines by design.
 
 ### ...maintain the project
 
